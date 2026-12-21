@@ -11,7 +11,12 @@ from typing import Any
 
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import InterfaceError, OperationalError
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 from sqlalchemy.orm import DeclarativeBase
 from tenacity import (
     AsyncRetrying,
@@ -120,27 +125,12 @@ async def get_db() -> AsyncIterator[AsyncSession]:
     """Provide one database session per request (FastAPI dependency).
 
     The session connects lazily. /health uses it directly (it has its own
-    short timeout); every other route uses `get_connected_db`. Tests override
-    this one function to swap in a fake or the Neon test branch.
+    short timeout); every other route goes through `app.deps.SessionDep`,
+    which connects it first with retries. Tests override this one function
+    to swap in a fake or the Neon test branch.
 
     Yields:
         An `AsyncSession`, closed automatically when the request finishes.
     """
     async with SessionLocal() as session:
         yield session
-
-
-async def get_connected_db(session: AsyncSession) -> AsyncSession:
-    """Connect the request's session up front, with retries.
-
-    Args:
-        session: The session from `get_db` (wired in `app.deps`).
-
-    Returns:
-        The same session, now holding a live connection.
-
-    Raises:
-        UpstreamUnavailableError: If Neon cannot be reached (503).
-    """
-    await connect_with_retries(session)
-    return session
