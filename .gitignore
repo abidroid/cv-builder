@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Never commit real CVs or user uploads
+uploads/
+private/
+*.real.pdf
+*.real.docx
+
+# Frontend
+node_modules/
+frontend/.next/
+frontend/out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+docs/brief/*.pdf
+docs/brief/*.xlsx

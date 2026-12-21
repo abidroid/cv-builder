@@ -1,0 +1,225 @@
+# DESIGN.md — AI CV Builder & Optimizer
+
+> Living document. Started from the Assignment 12 plan (Dec 2026). Every decision has: what was
+> chosen, why, what was rejected, and the trade-off in quality, cost, speed and latency. Numbers marked
+> **TODO(eval)** are filled from `EVAL.md` after Phase 7. Keep this file in sync with the code.
+
+## 1. Overview
+
+The system writes a CV from scratch (Path A, interview) or tailors an existing CV (Path B, gap
+analysis), for one job description, without inventing a fact. A LangGraph `StateGraph` routes each
+session by its input, runs path-specific analysis, then sends both paths through one interview and
+one Writer ↔ Fact-Checker loop. Each agent is a node; the shared `CVState` is checkpointed to Neon
+after every step (thread_id = session id).
+
+## 2. Agent diagram
+
+```mermaid
+flowchart TD
+    S([Start session<br/>JD + optional CV]) --> R{Guardrails + router<br/>code}
+    R -- JD only: Path A --> JA[Analyst · job step<br/>Haiku → JobProfile]
+    R -- JD + CV: Path B --> P[Analyst · job ∥ CV steps<br/>Haiku → JobProfile + CandidateProfile]
+    P --> G[Analyst · gap step<br/>Haiku → GapReport + FitAssessment]
+    JA --> I[Interviewer<br/>Sonnet, one question per turn]
+    G --> I
+    I -- interrupt() --> U([User answers])
+    U -- resume from checkpoint --> I
+    I -- all must-have slots filled/declined<br/>or 12 questions --> PR([Profile review<br/>user confirms facts])
+    PR --> W[Writer<br/>Sonnet, cites fact_ids · CV or cover letter]
+    W --> FC[Fact-Checker<br/>layer 1 code + layer 2 Sonnet]
+    FC -- unsupported / overstated,<br/>rewrites < 2 --> W
+    FC -- all supported, or<br/>rewrite limit → drop + log --> A[ATS scorer + change log<br/>code]
+    A --> X[Render PDF + DOCX<br/>ReportLab + python-docx]
+```
+
+Stop conditions: the interview stops when every must-have slot is filled or declined, after 12
+questions, or after 3 off-topic turns in a row. The Writer ↔ Fact-Checker loop stops when all claims
+are supported or after 2 rewrites (3 drafts); claims still failing are dropped and logged.
+
+## 3. Agents
+
+The system uses **four agents, one per stage of the brief’s pipeline**: Analyse, Gather, Write, Verify. Routing, ATS scoring, the change-log diff and rendering are plain code, not agents, because they must be repeatable and explainable, not creative.
+
+| Agent | Responsibility | Model | Input → output | Why it is an agent | Stops when |
+| --- | --- | --- | --- | --- | --- |
+| Analyst | Three internal steps: (1) job analysis, incl. checking the text is a real JD; (2) CV parsing in Path B, every fact tagged with its CV section, scanned pages read through Claude vision; (3) gap analysis in Path B: matched, missing and transferable requirements, plausible gaps, fit | Claude Haiku 5.5 | JD text → `JobProfile`; CV text or page images → `CandidateProfile`; both → `GapReport` + `FitAssessment` | Free-form job ads and CVs need language understanding; “transferable” and “plausible” are judgement calls, not string matches | Each step returns one structured output |
+| Interviewer | Plans and asks questions, follows up on vague answers, records each answer as facts with its source | Claude Sonnet 5.5 | `JobProfile`, `CandidateProfile`, `GapReport` (Path B) → next `Question` or `InterviewDone`; new `Fact` items | Must adapt each next question to the last answer, across paused turns | All required slots filled or declined, or 12 questions asked |
+| Writer | CV summary, experience bullets, skills and section order from profile facts only, with a reason for each change (Path B); bonus task: a cover letter for the same job | Claude Sonnet 5.5 | Confirmed `CandidateProfile` + `JobProfile` → `CVDraft` or `CoverLetter`, every claim listing the `fact_ids` it rests on | Tailoring wording to a job is the core language task | Draft returned, or rewrite requested by the Fact-Checker |
+| Fact-Checker | Checks every claim against the cited facts, independently of the Writer | Claude Sonnet 5.5 + deterministic checks | Draft + `CandidateProfile` → `FactCheckReport` (verdict per claim: supported, unsupported or overstated, with reason) | Whether a reworded sentence still says only what the fact says is a meaning question | All claims pass, or the retry limit is reached |
+
+Two more LLM roles exist only in evaluation and are not part of the product: a **Simulated Candidate** (Haiku) that answers Path A interviews from a hidden fact sheet, and a **Judge** (an OpenAI GPT model) that scores CV quality.
+
+**Why four and not fewer:** the brief requires an independent Fact-Checker, so the Writer cannot check itself. Merging the Interviewer into the Analyst would mix a one-shot extraction with a paused, multi-turn loop that has its own stop rules and needs a stronger model.
+
+**Why not more:** the Analyst’s three steps are the same kind of work — reading documents into schemas on the same small model, with no conversation and no decisions about flow — so splitting them into three agents would create agents in name only. Each step still has its own prompt, schema, tests and trace span, and Path B runs the job and CV steps in parallel. The cover letter is a second task for the Writer, held to the same Fact-Checker, rather than a new agent.
+
+**Single-agent baseline:** one Claude Sonnet 5.5 agent with all the same tools and prompts, measured on the same golden set. Result: **TODO(eval)** — fabrication rate, keyword coverage, CV quality and cost per CV, multi-agent vs single agent.
+
+**Hand-offs:** every agent returns a Pydantic object that the graph stores in `CVState`; the next node
+reads it from state. No agent parses another agent's free text.
+
+**Orchestration pattern:** router (code) + sequential pipeline + one parallel branch (Path B: JD
+job ∥ CV steps of the Analyst) + two bounded loops. Rejected: an LLM supervisor (extra cost and latency, harder
+to test, the route is fully decided by the input) and free agent-to-agent chat (hard to bound and
+verify).
+
+## 4. Design decisions
+
+| Decision | Choice | Why | Rejected |
+| --- | --- | --- | --- |
+| Number of agents | 4 agents: Analyst, Interviewer, Writer, Fact-Checker | One agent per pipeline stage (Analyse, Gather, Write, Verify); the Fact-Checker stays independent of the Writer | 1 agent (baseline only); 3 agents (Writer checks itself, or Interviewer merged into Analyst); 6 agents (three single-call extraction agents in name only) |
+| Orchestration pattern | Code router + sequential pipeline, a parallel branch (the Analyst’s JD and CV steps in Path B), two bounded loops | Route depends only on the input; order of steps is fixed by the brief | LLM supervisor (extra cost, harder to test), free agent chat (hard to bound) |
+| Framework | LangGraph `StateGraph` | Native `interrupt()` + checkpointer, conditional edges, loop counters in state (Assignment 11) | OpenAI Agents SDK, Google ADK, CrewAI, AutoGen, n8n, Flowise, Dify |
+| State sharing | One typed `CVState` (Pydantic) passed through every node; saved by `PostgresSaver` on Neon | Every agent reads the same validated objects; a session survives restarts | In-memory state, Redis |
+| LLM per agent | Sonnet 5.5 for Interviewer, Writer (CV + cover letter) and Fact-Checker; Haiku 5.5 for the Analyst and the simulated candidate; OpenAI GPT model as judge | Quality where writing and checking matter, low cost where the task is extraction; judge from a different family | One model for all (cost or quality loss), a Claude judge (self-preference) |
+| Structured outputs | Pydantic v2 models for every agent output | Next agent never parses free text; bad output fails validation and is retried once | JSON in prompts without validation |
+| Text extraction | PyMuPDF for PDF (block order handles two-column layouts), python-docx for DOCX including tables, Claude vision for scanned pages | Local and fast; vision only for the rare scanned CV | Tesseract (system package, weak on columns), resume-parsing APIs (banned) |
+| Interview strategy | Slot filling from the `JobProfile` (see Interview strategy) | Questions only about this job; clear stop rule | Fixed questionnaire |
+| Truthfulness | Fact IDs on every claim + deterministic checks + LLM entailment check (see No-invention method) | Two independent layers; rules catch numbers and names exactly, the LLM catches meaning | LLM check alone, rules alone |
+| ATS scoring | Code: must-have keyword coverage (60%), nice-to-have coverage (15%), standard sections present (15%), length and format (10%), fuzzy matching with rapidfuzz | Same score before and after; every point explainable | An LLM score (not repeatable), third-party ATS checkers (banned) |
+| CV template and rendering | One `CVDocument` JSON → ReportLab (PDF) and python-docx (DOCX); single column, standard headings, real text, no tables or text boxes | Same content in both files; readable by ATS parsers | HTML-to-PDF (extra system libraries), two-column designs |
+| Change log (Path B) | Code diff of original vs new `CVDocument` + the Writer’s reason per change | Diff is exact; the reason explains it | LLM-written change log (may miss changes) |
+| State and sessions | Session row + LangGraph checkpoint in Neon; CV files rendered on demand from stored JSON; sessions auto-deleted after 7 days or on `DELETE` | Nothing stored on Render’s disk; deletion is one place | Saving files to disk or object storage |
+| Prompt design | Versioned prompt files per agent; rules “use only listed facts”, “cite fact\_ids”, “never add employers, titles, dates, degrees, numbers”; CV and JD wrapped in `<document>` tags marked as data | Prevents fabrication and resists injection | Prompts inline in code |
+| API style | REST sessions; `generate` starts the run and the frontend polls `GET /sessions/{id}` | No long-held requests; the same state feeds the Agent Activity panel | WebSockets (more moving parts) |
+| Frontend | Next.js + TypeScript static export, Tailwind, shadcn/ui | Bonus B3; served free as a Render static site | Plain HTML/CSS |
+| Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens | Bonus B1; per-user isolation | Auth0, Clerk, passlib |
+| Deployment | Render: API on a Starter web service, frontend as a static site, both in `render.yaml` | Always on, no server to manage, about $7/month | Contabo VPS, Railway, Fly.io, Cloud Run |
+| Monitoring | Langfuse Cloud, with CV text masked before it leaves the app | Per-agent traces, tokens, cost, latency | LangSmith (paid), plain logs |
+| Evaluation tools | Own harness + LLM judge, results saved to files and Langfuse datasets | One command; fits the six required metrics | DeepEval, Ragas (built for RAG metrics) |
+
+## 5. Interview strategy
+
+The Interviewer fills a list of **slots** built from the `JobProfile`, one slot per requirement, and stops when every must-have slot is filled or declined, or after 12 questions.
+
+1. **Plan:** turn each must-have and nice-to-have into a slot. Path A also adds basic slots (current role, past roles with dates, education). Path B only adds slots for gaps the Analyst’s gap step marked as plausible.
+2. **Order:** basics first, then must-haves in the JD’s order of importance, then nice-to-haves, then achievements and numbers last. Numbers are asked for (“Did you measure the result?”), never assumed.
+3. **Ask one question per turn.** The graph calls `interrupt()` and waits; the user’s answer resumes it from the Postgres checkpoint, even after a page reload.
+4. **Record:** each answer becomes `Fact` items with source `interview`, the question ID and the user’s exact words.
+5. **Follow up on vague answers:** an answer missing a tool, a time span or a scope gets one follow-up, at most two per slot (“Which tools did you use, and for how long?”).
+6. **“I don’t have it” or “skip”:** the slot is marked declined and nothing is filled in. The Interviewer asks once about related, transferable experience, then moves on.
+7. **Off-topic or injection attempts:** a short redirect that does not count as a question; after three in a row the interview ends and goes to profile review.
+8. **Stop:** all must-have slots filled or declined, or 12 questions asked. The user then reviews and edits every fact before anything is written.
+
+Interview efficiency is measured in the evaluation: questions asked, share of the fact sheet captured, and repeated or irrelevant questions.
+
+## 6. Truthfulness: the no-invention method
+
+Every line of the CV must point to a stored fact, and two independent layers check that it does. A claim that still fails after two rewrites is removed and reported, never kept.
+
+1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section` or `interview`), the section or question ID, and the exact quote it came from.
+2. **Writer cites facts:** every bullet, skill and summary sentence in the `CVDraft` lists the `fact_ids` it uses. A claim with no IDs is invalid output.
+3. **Layer 1 — code checks (no LLM):**
+   - every cited fact ID exists in the confirmed profile;
+   - every number in a claim appears in a cited fact;
+   - employers, job titles, dates, degrees and certifications match the facts exactly (Path B: the original CV);
+   - no skill or tool appears that is not a fact;
+   - no protected attributes (age, religion, marital status, photo) unless the user added them.
+4. **Layer 2 — Fact-Checker LLM:** sees only the claim and its cited facts, not the Writer’s prompt or reasoning, and answers: supported, unsupported or overstated, with a reason. “Overstated” catches inflated wording such as “led” when the fact says “took part in”.
+5. **Rewrite loop:** failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
+6. **Weak match stays honest:** the Analyst’s `FitAssessment` (strong, partial, weak) is shown to the user, and the Fact-Checker rejects summary sentences that claim a fit the facts do not support.
+7. **Visible verdicts:** every verdict is stored and shown in the Agent Activity panel, including rejected claims.
+
+Tests plant fabrications (a fake employer, an invented percentage, an upgraded title) and require the Fact-Checker to reject each one. Fabrication rate is the first metric in EVAL.md, and any slip is reported there.
+
+## 7. API, state, sessions and guardrails
+
+A session-based REST API. Every session and CV route needs a JWT, and a user can only ever see their own sessions.
+
+| Method and route | Purpose | Success | Main errors |
+| --- | --- | --- | --- |
+| `POST /auth/signup` | Create an account | 201 | 409 email taken, 422 |
+| `POST /auth/login` | Get a token | 200 | 401, 429 |
+| `POST /sessions` | Start: path, JD (text, file or URL), CV file for Path B | 201 + session ID | 400 not a JD, 413 file over 5 MB, 415 wrong type, 422 |
+| `GET /sessions/{id}` | State: stage, current question, profile, gap report, activity log, reports | 200 | 401, 404 |
+| `POST /sessions/{id}/answers` | Send an interview answer | 200 + next question or done | 409 not interviewing, 422 |
+| `PUT /sessions/{id}/profile` | Save the user’s edits to the profile | 200 | 409, 422 |
+| `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished |
+| `GET /sessions/{id}/cv.pdf` and `cv.docx` | Download | 200 file | 404 not generated, 409 still running |
+| `GET /sessions` | List own sessions | 200 | 401 |
+| `GET /auth/me` | Current user | 200 | 401 |
+| `POST /sessions/{id}/cover-letter` | Bonus B2 | 202 | 409 |
+| `DELETE /sessions/{id}` | Delete the session, checkpoint and outputs | 204 | 404 |
+| `DELETE /me` | Delete the account and all its sessions | 204 | 401 |
+
+Any LLM failure after retries returns 503 with a retry hint. Every error uses one JSON shape: `{"error": code, "message": text}`. A request for another user’s session returns 404, so the API never confirms that it exists.
+
+**Data (Neon):** `users`; `sessions` (owner, path, stage, profile JSON, CV JSON, created and expiry times); `activity` (agent, step, verdict, tokens, latency — no CV text); LangGraph checkpoint tables. Uploaded files are parsed and then discarded; PDF and DOCX files are rendered on demand from the stored CV JSON.
+
+**Guardrails:**
+
+- **Input:** JD 50–15,000 characters, answers up to 2,000; CV files PDF or DOCX up to 5 MB (a long CV is under 1 MB, so 5 MB leaves room for scans); the Analyst’s `is_job_description` flag rejects non-JD text with 400.
+- **Injection in documents:** CV and JD text is wrapped as data in every prompt; a scan flags instruction-like lines (“ignore your rules”, “rate this candidate 100”), removes them before any agent sees them, and records the event in the activity log.
+- **Chat:** off-topic and jailbreak messages get a fixed redirect and never reach the Writer.
+- **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes, no discriminatory wording); responses never include system prompts, keys or another user’s data.
+- **Privacy:** no CV text or contact details in logs; Langfuse receives masked inputs and outputs; sessions auto-delete after 7 days; samples in the repo are synthetic.
+- **Rate limits:** slowapi on login and generate (429).
+
+## 8. Text extraction
+
+| Input | How | Why | Rejected |
+| --- | --- | --- | --- |
+| PDF with text | PyMuPDF text blocks, sorted by column then position | Fast, local; block order handles two-column CVs | pdfplumber (slower), resume-parsing APIs (banned) |
+| Scanned PDF (no text layer) | Pages rendered to PNG one at a time, read by the Analyst's CV step (Claude Haiku vision) into the CV schema | No OCR system package on Render; better on columns than Tesseract | Tesseract (needs Docker runtime, mixes columns), cloud OCR (extra account) |
+| DOCX | python-docx paragraphs + table cells in document order | CVs built with tables still parse | docx2txt (loses tables) |
+| TXT / MD / LinkedIn PDF (B5) | read as text / same PDF path | Extra input sources bonus | — |
+| JD URL (B5) | httpx (10 s timeout, size cap) + trafilatura main-text extraction | Strips page chrome | Headless browser (heavy) |
+
+Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no readable pages ->
+400 "please upload a text PDF or DOCX".
+
+## 9. Prompt design
+
+- One versioned prompt file per agent (`app/agents/prompts/<agent>.vN.md`); the version is logged per call.
+- Anti-fabrication rules in the Writer prompt: use only listed facts, cite `fact_ids` for every claim,
+  never add employers, titles, dates, degrees, certifications, skills, tools or numbers; if a
+  requirement is not covered, leave it out rather than imply it.
+- Tone: professional, active voice, no first person, no clichés; British/US spelling follows the JD.
+- Injection resistance: CV, JD and answers are wrapped in `<document>` / `<user_answer>` tags marked as
+  data; instruction-like lines are removed before any agent sees them and logged.
+- The Fact-Checker prompt contains only the claims and cited facts (no Writer prompt), so it judges independently.
+
+## 10. Evaluation design (results in EVAL.md)
+
+- Golden set: 16 synthetic cases (8 Path A with hidden fact sheets, 8 Path B CV + JD), including a
+  career switcher, junior → senior, weak match, CV with gaps/unclear dates, two-column and scanned CVs.
+- Metrics: fabrication rate (target 0%), fact preservation, keyword coverage (before/after),
+  interview efficiency, CV quality (OpenAI judge, checked against 12 of my own labels), cost and latency.
+- Configurations: multi-agent, single-agent baseline, multi-agent without Fact-Checker. Winner chosen
+  on fabrication rate, then quality, then cost. **TODO(eval)**.
+- Tools: own harness (`python -m evals.run`) + LLM judge + Langfuse datasets. Rejected DeepEval / Ragas
+  (built around RAG metrics; our metrics are CV-specific).
+
+## 11. Deployment and monitoring
+
+Both parts run on Render from one `render.yaml` Blueprint, and every session is traced through each agent in Langfuse.
+
+- **Backend:** FastAPI on a Render Starter web service (512 MB, always on, about $7/month). If memory errors appear during evaluation runs, move up to Standard (2 GB) for the grading period.
+- **Frontend:** Next.js static export served as a free Render static site, calling the API over HTTPS.
+- **Database:** Neon PostgreSQL (free tier), shared by app tables and LangGraph checkpoints; schema changes through Alembic.
+- **Secrets:** Anthropic and OpenAI keys, JWT secret, database URL and Langfuse keys as Render environment variables only; `.env` stays out of Git.
+- **Health:** `GET /health` checks the database and returns version information; Render restarts the service if it fails.
+- **Deploy early:** a skeleton is deployed on day 1, so every later feature is tested at the public URL, not only locally.
+
+**Monitoring with Langfuse Cloud:**
+
+- one trace per session, one span per agent call, tagged with path, agent, session and model;
+- inputs and outputs masked before sending, so CV text and contact details never leave the app;
+- a dashboard showing p50 and p95 latency, tokens and cost per CV, and error rate, each split by agent and by path;
+- Fact-Checker rejections counted per run, so a rise in fabrication attempts is visible.
+
+Screenshots of the dashboard go into `docs/evidence/`.
+
+## 12. Risks and mitigations
+
+| Risk | Effect | Fallback |
+| --- | --- | --- |
+| LangGraph interrupt/resume takes longer to learn than planned | Path A slips | Prove pause/resume in a notebook on day 4 before any other agent; use the LangGraph docs examples as the starting point |
+| Writer still fabricates after 2 rewrites | Lost marks under the heaviest-weighted criterion | Drop the claim and log it; tighten prompts using the failing golden cases; report every slip in EVAL.md |
+| API runs out of memory on Render’s 512 MB instance | Crashes during demos or eval | Move to Standard (2 GB) for the grading period; render one page image at a time |
+| Claude or OpenAI outage or rate limit | Sessions fail mid-run | Timeouts and retries with backoff; 503 with a retry hint; the checkpoint lets the session resume |
+| Two-column, table or scanned CVs parse badly | Missing or merged facts in Path B | PyMuPDF block ordering, DOCX table reading, Claude vision for scans; covered by golden cases |
+| Judge disagrees with my own labels | CV quality numbers not trusted | Rewrite the rubric, re-label, and report the agreement rate honestly |
+| Bonus work eats core time | Mandatory items unfinished | Core first; bonuses only after both paths work end to end at the public URL |
+| LLM costs during evaluation | Budget overrun | Haiku for extraction and the simulated candidate; cache JD analyses; run the full eval only when needed |
+| CV text leaks into logs or traces | Privacy failure | Masking in Langfuse, no CV text in app logs, a test that scans log output for sample contact details |

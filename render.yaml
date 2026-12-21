@@ -1,0 +1,52 @@
+# Render Blueprint for the AI CV Builder & Optimizer.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
+# Secrets marked `sync: false` are entered once in the Render Dashboard (never committed).
+services:
+  # ---------- Backend: FastAPI + LangGraph ----------
+  - type: web
+    name: cv-builder-api
+    runtime: python
+    plan: 0.5c-512mb            # Starter: 0.5 CPU, 512 MB, $7/month, always on. Upgrade to 1c-2g only on OOM.
+    region: singapore           # close to Pakistan; keep the same region as the Neon database
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true     # Render creates a random secret once
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
+      - key: CORS_ORIGINS
+        sync: false             # e.g. https://cv-builder-web.onrender.com
+
+  # ---------- Frontend: Next.js static export ----------
+  - type: web
+    name: cv-builder-web
+    runtime: static
+    rootDir: frontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    autoDeploy: true
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false             # e.g. https://cv-builder-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
