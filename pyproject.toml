@@ -55,8 +55,9 @@ convention = "google"
 [tool.ruff.lint.per-file-ignores]
 # Test names already say what they check; a docstring on each would repeat it.
 "tests/**" = ["D103"]
-# Alembic writes migration files from a template; their docstring is the message.
-"alembic/versions/**" = ["D103"]
+# Alembic writes migration files from a template; the docstring's first line is
+# the migration message, which has no closing period.
+"alembic/versions/**" = ["D415"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
