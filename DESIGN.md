@@ -70,6 +70,7 @@ verify).
 | Number of agents | 4 agents: Analyst, Interviewer, Writer, Fact-Checker | One agent per pipeline stage (Analyse, Gather, Write, Verify); the Fact-Checker stays independent of the Writer | 1 agent (baseline only); 3 agents (Writer checks itself, or Interviewer merged into Analyst); 6 agents (three single-call extraction agents in name only) |
 | Orchestration pattern | Code router + sequential pipeline, a parallel branch (the Analyst’s JD and CV steps in Path B), two bounded loops | Route depends only on the input; order of steps is fixed by the brief | LLM supervisor (extra cost, harder to test), free agent chat (hard to bound) |
 | Framework | LangGraph `StateGraph` | Native `interrupt()` + checkpointer, conditional edges, loop counters in state (Assignment 11) | OpenAI Agents SDK, Google ADK, CrewAI, AutoGen, n8n, Flowise, Dify |
+| Database access | SQLAlchemy 2.0 async + psycopg 3 + Alembic migrations; `pool_pre_ping` and 5-minute `pool_recycle` | psycopg 3 is also the driver of the LangGraph Postgres checkpointer, so one driver serves both; the pool settings survive Neon suspending idle computes | asyncpg (a second driver just for app tables), raw SQL without migrations |
 | State sharing | One typed `CVState` (Pydantic) passed through every node; saved by `PostgresSaver` on Neon | Every agent reads the same validated objects; a session survives restarts | In-memory state, Redis |
 | LLM per agent | Sonnet 5.5 for Interviewer, Writer (CV + cover letter) and Fact-Checker; Haiku 5.5 for the Analyst and the simulated candidate; OpenAI GPT model as judge | Quality where writing and checking matter, low cost where the task is extraction; judge from a different family | One model for all (cost or quality loss), a Claude judge (self-preference) |
 | Structured outputs | Pydantic v2 models for every agent output | Next agent never parses free text; bad output fails validation and is retried once | JSON in prompts without validation |
@@ -142,9 +143,9 @@ A session-based REST API. Every session and CV route needs a JWT, and a user can
 | `DELETE /sessions/{id}` | Delete the session, checkpoint and outputs | 204 | 404 |
 | `DELETE /me` | Delete the account and all its sessions | 204 | 401 |
 
-Any LLM failure after retries returns 503 with a retry hint. Every error uses one JSON shape: `{"error": code, "message": text}`. A request for another user’s session returns 404, so the API never confirms that it exists.
+Any LLM failure after retries returns 503 with a retry hint. Every error, including 422 validation errors and unexpected 500s, uses one JSON shape: `{"error": {"code": ..., "message": ..., "request_id": ...}}`; the same request id is in the `X-Request-ID` header and on every log line for that request, so a reported id leads straight to its logs. A request for another user’s session returns 404, so the API never confirms that it exists.
 
-**Data (Neon):** `users`; `sessions` (owner, path, stage, profile JSON, CV JSON, created and expiry times); `activity` (agent, step, verdict, tokens, latency — no CV text); LangGraph checkpoint tables. Uploaded files are parsed and then discarded; PDF and DOCX files are rendered on demand from the stored CV JSON.
+**Data (Neon):** `users`; `cv_sessions` (owner, path, stage, profile JSON, CV JSON, created and expiry times); `activity_events` (agent, step, verdict, tokens, latency — no CV text); LangGraph checkpoint tables. Uploaded files are parsed and then discarded; PDF and DOCX files are rendered on demand from the stored CV JSON.
 
 **Guardrails:**
 

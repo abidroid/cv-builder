@@ -1,0 +1,24 @@
+# AI usage
+
+How AI tools were used to build this project.
+
+## Tools
+
+| Tool | Used for |
+| --- | --- |
+| Claude Code (Claude Opus 5.5) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
+
+## How I worked
+
+- One phase at a time, in plan mode: concept briefing and plan first, my approval before any file changed.
+- I asked "why" for every new library, pattern and config value, and explained each phase back in
+  my own words (`docs/LEARNING_LOG.md`).
+- No keys, `.env` values or real CVs were ever pasted into a session.
+
+## Session logs
+
+Complete exported sessions, one per phase, in `docs/ai-logs/`:
+
+| Phase | Log |
+| --- | --- |
+| 0 — Scaffold and skeleton deploy | `docs/ai-logs/phase-00.md` |
