@@ -163,11 +163,20 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 
 | Input | How | Why | Rejected |
 | --- | --- | --- | --- |
-| PDF with text | PyMuPDF text blocks, sorted by column then position | Fast, local; block order handles two-column CVs | pdfplumber (slower), resume-parsing APIs (banned) |
-| Scanned PDF (no text layer) | Pages rendered to PNG one at a time, read by the Analyst's CV step (Claude Haiku vision) into the CV schema | No OCR system package on Render; better on columns than Tesseract | Tesseract (needs Docker runtime, mixes columns), cloud OCR (extra account) |
-| DOCX | python-docx paragraphs + table cells in document order | CVs built with tables still parse | docx2txt (loses tables) |
+| PDF with text | PyMuPDF text blocks. Find the vertical gap that the fewest characters cross, with at least 15% of the text on each side; full-width blocks split the page into bands; read left, then right in each band | Fast, local; keeps two-column CVs in order, while right-aligned dates (little text) are not mistaken for a column | pdfplumber (slower), resume-parsing APIs (banned) |
+| Scanned PDF (no text layer) | Pages rendered to PNG (150 DPI) one at a time and transcribed to plain text by Claude Haiku vision; at most 10 pages. The text then takes the same route as any CV | No OCR system package on Render; one page at a time fits 512 MB. Plain text costs one extra cheap call, but scans get the same injection scan and quote check as every other CV | Vision straight into the CV schema (no text to check quotes against, a second parsing route); Tesseract (needs Docker runtime, mixes columns), cloud OCR (extra account) |
+| DOCX | python-docx page headers, paragraphs and table cells in document order | CVs built with tables, or with contact details in the header, still parse. Not read: text inside Word text boxes | docx2txt (loses tables) |
 | TXT / MD / LinkedIn PDF (B5) | read as text / same PDF path | Extra input sources bonus | — |
-| JD URL (B5) | httpx (10 s timeout, size cap) + trafilatura main-text extraction | Strips page chrome | Headless browser (heavy) |
+| JD URL (B5) | httpx (10 s timeout, size cap) + trafilatura main-text extraction | Strips page chrome. Pages that need JavaScript cannot be read: the user is asked to paste the text | Headless browser (heavy) |
+
+**Upload checks:** size, extension and magic bytes must agree (a renamed `.exe` gets 415); a DOCX that
+would unpack to over 50 MB (zip bomb) gets 413. PyMuPDF is not thread-safe, so a lock lets one worker
+thread use it at a time. Scanned pages that cannot be read are listed, not silently dropped.
+
+**URL safety (SSRF):** a user could make our server open internal addresses. Only `http`/`https` on
+standard ports is allowed, every address behind the host name must be public, and each redirect is
+checked again. Known limit: a hostile DNS server could change its answer between our check and the
+fetch; pinning the address would close that gap at the cost of more complex TLS code.
 
 Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no readable pages ->
 400 "please upload a text PDF or DOCX".

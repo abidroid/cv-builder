@@ -86,14 +86,14 @@ app/
   models.py               SQLAlchemy ORM: User, CVSession, ActivityEvent
   schemas/                Pydantic models: api.py (requests/responses), profile.py (Fact, CandidateProfile),
                           job.py (JobProfile), gap.py (GapReport, FitAssessment), interview.py (Slot, Question),
-                          cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport), state.py (CVState)
+                          cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport), documents.py (ParsedDocument), state.py (CVState)
   security.py             argon2 hashing, JWT encode/decode
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
   deps.py                 SessionDep, CurrentUser, GraphDep, LLM provider dependencies
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
   services/               auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
-  parsing/                validate.py (type, size, magic bytes), pdf.py, docx.py, vision.py (scanned pages), jd_source.py (text/file/URL), text.py (TXT/MD)
+  parsing/                extract.py (entry point: file in, text out), validate.py (type, size, magic bytes), pdf.py, docx.py, vision.py (scanned pages), jd_source.py (text/file/URL), text.py (TXT/MD)
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
@@ -108,6 +108,7 @@ app/
 alembic/  alembic.ini
 evals/
   cases/                  golden cases: path_a/*.json (JD + hidden fact sheet), path_b/*.json (+ synthetic CV files)
+  make_sample_cvs.py      generates the synthetic CV files in cases/path_b/files/
   simulated_candidate.py  answers only from the hidden fact sheet
   metrics.py              fabrication rate, fact preservation, keyword coverage, interview efficiency (pure, unit tested)
   judge.py                LLM-as-judge rubric + agreement vs my labels (labels/*.json)
