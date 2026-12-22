@@ -21,4 +21,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 
 | Phase | Log |
 | --- | --- |
-| 0 — Scaffold and skeleton deploy | `docs/ai-logs/phase-00.md` |
+| 0 — Scaffold and skeleton deploy | `docs/ai-logs/scafolding-phase-00.md` |
