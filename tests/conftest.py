@@ -27,6 +27,7 @@ from collections.abc import AsyncIterator  # noqa: E402
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402
+from dotenv import dotenv_values  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker  # noqa: E402
@@ -98,6 +99,19 @@ async def client(app: FastAPI) -> AsyncIterator[httpx.AsyncClient]:
     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as http:
         yield http
+
+
+@pytest.fixture
+def live_api_key() -> str:
+    """Return the real Anthropic key from .env, for ``-m live`` tests only.
+
+    Everything else keeps the dummy key set above, so a test that forgets to
+    use `FakeLLM` fails instead of spending money.
+    """
+    key = dotenv_values(".env").get("ANTHROPIC_API_KEY")
+    if not key:
+        pytest.skip("ANTHROPIC_API_KEY is not set in .env; skipping live tests.")
+    return key
 
 
 # --- Real database (Neon test branch) -----------------------------------------
