@@ -11,6 +11,8 @@ from typing import Annotated, Literal
 from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
 
 class Settings(BaseSettings):
     """Typed configuration for the whole application.
@@ -43,6 +45,12 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr
     model_sonnet: str = "claude-sonnet-5-5"
     model_haiku: str = "claude-haiku-5-5"
+    # How much a model thinks before answering. These models reject a temperature,
+    # so effort is the setting that trades quality for cost and speed.
+    effort_sonnet: Effort = "medium"
+    effort_haiku: Effort = "low"
+    # Room for thinking plus the longest answer (a full CV transcription or draft).
+    llm_max_output_tokens: int = 16_000
     # Only the evaluation judge uses OpenAI, so the API runs without it.
     openai_api_key: SecretStr | None = None
     judge_model: str | None = None
@@ -71,8 +79,19 @@ class Settings(BaseSettings):
     max_offtopic_in_a_row: int = 3
     max_rewrites: int = 2
     max_upload_mb: int = 5
+    # A DOCX is a zip: refuse one that would unpack to far more than it weighs.
+    max_docx_unpacked_mb: int = 50
+    # Each scanned page is one paid vision call; a real CV is under 10 pages.
+    max_scanned_pages: int = 10
+    # Sharp enough to read 9 pt text, about 1 MB per A4 page image.
+    scan_dpi: int = 150
+    # A page with fewer characters than this has no usable text layer.
+    min_page_chars: int = 50
     jd_min_chars: int = 50
     jd_max_chars: int = 15_000
+    jd_url_timeout_s: float = 10.0
+    jd_url_max_mb: int = 2
+    jd_url_max_redirects: int = 3
     answer_max_chars: int = 2_000
     session_ttl_days: int = 7
     rate_limit_login: str = "5/minute"

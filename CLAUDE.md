@@ -58,8 +58,8 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | Orchestration | LangGraph `StateGraph`; code router (not an LLM supervisor); sequential pipeline + parallel branch in Path B (Analyst job step ∥ CV step); two bounded loops |
 | Agents (4) | One per pipeline stage: **Analyst** (3 internal steps: job analysis, CV parsing, gap analysis), **Interviewer**, **Writer** (CV; bonus task: cover letter), **Fact-Checker**. Eval-only tools, not counted as product agents: Simulated Candidate, Judge. Do not add agents without asking |
 | Not agents (plain code) | Router, guardrails, Fact-Checker layer-1 rules, ATS scorer, change-log diff, rendering |
-| LLMs | `claude-sonnet-5-5`: Interviewer, Writer (CV + cover letter), Fact-Checker. `claude-haiku-5-5`: Analyst (all three steps, incl. vision for scanned pages), Simulated Candidate, injection/off-topic classifier. Judge: an OpenAI GPT model (`JUDGE_MODEL` in .env). Temperature 0 except the Interviewer (0.3) |
-| LLM access | `langchain-anthropic` `ChatAnthropic(...).with_structured_output(<PydanticModel>)`; `langchain-openai` for the judge only. 60 s timeout, 2 retries; after that raise `UpstreamUnavailableError` -> 503 |
+| LLMs | `claude-sonnet-5-5`: Interviewer, Writer (CV + cover letter), Fact-Checker. `claude-haiku-5-5`: Analyst (all three steps, incl. vision for scanned pages), Simulated Candidate, injection/off-topic classifier. Judge: an OpenAI GPT model (`JUDGE_MODEL` in .env). No temperature (Sonnet 5.5 and Haiku 5.5 reject any non-default value); effort instead: `EFFORT_SONNET=medium`, `EFFORT_HAIKU=low`, tuned in Phase 7 |
+| LLM access | `langchain-anthropic` `ChatAnthropic(...).with_structured_output(<PydanticModel>, method="json_schema")`, always through `app/llm.py`; `langchain-openai` for the judge only. 60 s timeout, 2 retries; after that raise `UpstreamUnavailableError` -> 503 |
 | Structured outputs | Pydantic v2 models for every agent input/output (`app/schemas/`). Invalid output -> retry once with the validation error -> fail |
 | State | One typed `CVState` passed through all nodes; checkpointed to Neon after every step (thread_id = session id) |
 | Loop limits | `MAX_INTERVIEW_QUESTIONS=12`, max 2 follow-ups per slot, `MAX_REWRITES=2` (3 drafts); 3 off-topic turns in a row end the interview |
@@ -94,10 +94,10 @@ app/
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
   services/               auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
   parsing/                validate.py (type, size, magic bytes), pdf.py, docx.py, vision.py (scanned pages), jd_source.py (text/file/URL), text.py (TXT/MD)
-  agents/                 one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
+  agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer.v1.md, writer_cv.v1.md, writer_letter.v1.md, fact_checker.v1.md (never edit a released version; add v2)
+                          interviewer.v1.md, writer_cv.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md (never edit a released version; add v2)
   truth.py                Fact-Checker layer 1: deterministic checks (fact ids exist, numbers, names/dates exact, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
