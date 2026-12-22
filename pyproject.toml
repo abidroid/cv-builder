@@ -33,3 +33,39 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.8",
 ]
+
+# This is an application, not a library to publish: uv should not try to build
+# and install the project itself, only its dependencies.
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# Notebook outputs are submitted as-is; linting them would only add noise.
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, UP: modern syntax, B: likely bugs, D: docstrings.
+select = ["E", "F", "I", "UP", "B", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Test names already say what they check; a docstring on each would repeat it.
+"tests/**" = ["D103"]
+# Alembic writes migration files from a template; the docstring's first line is
+# the migration message, which has no closing period.
+"alembic/versions/**" = ["D415"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+# Tests share the fixtures' event loop: a database connection belongs to the
+# loop that opened it and fails if used from another one.
+asyncio_default_test_loop_scope = "session"
+markers = ["live: calls a real LLM (costs money); run with -m live"]
+# The default run never spends API credit; live tests run only on request.
+addopts = "-m 'not live'"

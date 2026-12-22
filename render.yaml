@@ -35,18 +35,20 @@ services:
         sync: false             # e.g. https://cv-builder-web.onrender.com
 
   # ---------- Frontend: Next.js static export ----------
-  - type: web
-    name: cv-builder-web
-    runtime: static
-    rootDir: frontend
-    branch: main
-    buildCommand: npm ci && npm run build
-    staticPublishPath: out
-    autoDeploy: true
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        sync: false             # e.g. https://cv-builder-api.onrender.com
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
+  # Enabled in Phase 6. Until frontend/package.json exists its build would fail
+  # and block the whole Blueprint, so the service stays commented out.
+  # - type: web
+  #   name: cv-builder-web
+  #   runtime: static
+  #   rootDir: frontend
+  #   branch: main
+  #   buildCommand: npm ci && npm run build
+  #   staticPublishPath: out
+  #   autoDeploy: true
+  #   envVars:
+  #     - key: NEXT_PUBLIC_API_URL
+  #       sync: false             # e.g. https://cv-builder-api.onrender.com
+  #   headers:
+  #     - path: /*
+  #       name: X-Frame-Options
+  #       value: DENY
