@@ -150,7 +150,7 @@ def read_pdf(data: bytes) -> list[PdfPage]:
         for number, page in enumerate(document, start=1):
             # Each raw block is (x0, y0, x1, y1, text, index, type); type 0 is text.
             blocks = [
-                Block(*raw[:4], text=raw[4].strip())
+                Block(raw[0], raw[1], raw[2], raw[3], text=raw[4].strip())
                 for raw in page.get_text("blocks")
                 if raw[6] == 0 and raw[4].strip()
             ]

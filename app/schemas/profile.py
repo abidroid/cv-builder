@@ -8,6 +8,7 @@ Fact-Checker compares each claim with the facts it cites.
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic.config import JsonDict
 
 FactType = Literal[
     "employer",
@@ -22,6 +23,24 @@ FactType = Literal[
     "achievement",
     "language",
 ]
+
+# Swagger examples, named here because larger schemas reuse them in their own examples.
+FACT_EXAMPLE: JsonDict = {
+    "id": "f1",
+    "type": "title",
+    "value": "Data Analyst",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present",
+}
+CONTACT_EXAMPLE: JsonDict = {
+    "full_name": "Sana Example",
+    "email": "sana@example.com",
+    "phone": "+00 000 0000000",
+    "location": "Lahore, Pakistan",
+    "links": ["https://example.com/sana"],
+}
 
 
 class Fact(BaseModel):
@@ -38,21 +57,7 @@ class Fact(BaseModel):
         quote: The candidate's exact words that support the fact.
     """
 
-    model_config = ConfigDict(
-        json_schema_extra={
-            "examples": [
-                {
-                    "id": "f1",
-                    "type": "title",
-                    "value": "Data Analyst",
-                    "entry_id": "exp1",
-                    "source": "cv_section",
-                    "source_ref": "Experience",
-                    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present",
-                }
-            ]
-        }
-    )
+    model_config = ConfigDict(json_schema_extra={"examples": [FACT_EXAMPLE]})
 
     id: str = Field(min_length=1, description="Unique fact id, e.g. f1.")
     type: FactType = Field(description="Kind of fact.")
@@ -72,19 +77,7 @@ class ContactInfo(BaseModel):
     details go straight from here to the rendered CV.
     """
 
-    model_config = ConfigDict(
-        json_schema_extra={
-            "examples": [
-                {
-                    "full_name": "Sana Example",
-                    "email": "sana@example.com",
-                    "phone": "+00 000 0000000",
-                    "location": "Lahore, Pakistan",
-                    "links": ["https://example.com/sana"],
-                }
-            ]
-        }
-    )
+    model_config = ConfigDict(json_schema_extra={"examples": [CONTACT_EXAMPLE]})
 
     full_name: str | None = Field(description="Full name; null if not given.")
     email: str | None = Field(description="Email address; null if not given.")
@@ -97,14 +90,7 @@ class CandidateProfile(BaseModel):
     """Everything known about the candidate; the only source the Writer may use."""
 
     model_config = ConfigDict(
-        json_schema_extra={
-            "examples": [
-                {
-                    "contact": ContactInfo.model_config["json_schema_extra"]["examples"][0],
-                    "facts": [Fact.model_config["json_schema_extra"]["examples"][0]],
-                }
-            ]
-        }
+        json_schema_extra={"examples": [{"contact": CONTACT_EXAMPLE, "facts": [FACT_EXAMPLE]}]}
     )
 
     contact: ContactInfo

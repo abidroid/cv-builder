@@ -13,7 +13,7 @@ from docx.document import Document
 from docx.opc.exceptions import OpcError
 from docx.section import _Header
 from docx.table import Table, _Cell
-from lxml.etree import XMLSyntaxError
+from lxml.etree import XMLSyntaxError  # type: ignore[import-untyped]  # lxml has no type hints
 
 from app.exceptions import NoReadableTextError
 

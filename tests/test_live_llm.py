@@ -7,6 +7,7 @@ image format, and vision really reads the scanned sample.
 from pathlib import Path
 
 import pytest
+from pydantic import SecretStr
 
 from app.agents.prompt_loader import Prompt
 from app.config import settings
@@ -19,7 +20,7 @@ SCANNED = Path(__file__).parents[1] / "evals" / "cases" / "path_b" / "files" / "
 
 
 @pytest.fixture
-def haiku(live_api_key: str) -> LLMClient:
+def haiku(live_api_key: SecretStr) -> LLMClient:
     """Return a real Haiku client."""
     return create_llm(settings.model_haiku, settings.effort_haiku, api_key=live_api_key)
 

@@ -21,10 +21,10 @@ import anthropic
 from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import ModelError
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 
 from app.agents.prompt_loader import Prompt, wrap_inputs
-from app.config import settings
+from app.config import Effort, settings
 from app.exceptions import LLMOutputError, UpstreamUnavailableError
 
 logger = logging.getLogger(__name__)
@@ -199,7 +199,7 @@ class LLMClient:
         return result
 
 
-def create_llm(model: str, effort: str, api_key: str | None = None) -> LLMClient:
+def create_llm(model: str, effort: Effort, api_key: SecretStr | None = None) -> LLMClient:
     """Build a client with the timeout, retries and limits from the settings.
 
     No temperature is sent: Sonnet 5.5 and Haiku 5.5 reject any value but the
@@ -214,13 +214,14 @@ def create_llm(model: str, effort: str, api_key: str | None = None) -> LLMClient
         A ready-to-use client with an empty call log.
     """
     return LLMClient(
-        ChatAnthropic(
+        # LangChain documents these argument names but declares others to type checkers.
+        ChatAnthropic(  # type: ignore[call-arg]
             model=model,
             effort=effort,
             max_tokens=settings.llm_max_output_tokens,
             timeout=settings.llm_timeout_seconds,
             max_retries=settings.llm_max_retries,
-            api_key=api_key or settings.anthropic_api_key.get_secret_value(),
+            api_key=api_key or settings.anthropic_api_key,
         )
     )
 

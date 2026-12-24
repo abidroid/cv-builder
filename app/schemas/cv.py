@@ -10,7 +10,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.schemas.profile import ContactInfo
+from app.schemas.profile import CONTACT_EXAMPLE, ContactInfo
 
 SectionName = Literal["summary", "experience", "education", "skills", "certifications", "languages"]
 
@@ -143,7 +143,7 @@ class CVDocument(BaseModel):
         json_schema_extra={
             "examples": [
                 {
-                    "contact": ContactInfo.model_config["json_schema_extra"]["examples"][0],
+                    "contact": CONTACT_EXAMPLE,
                     "summary": "Data analyst with retail experience.",
                     "experience": [
                         {
