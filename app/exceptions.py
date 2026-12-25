@@ -40,3 +40,44 @@ class UpstreamUnavailableError(DomainError):
     status_code = 503
     code = "upstream_unavailable"
     default_message = "A required service is temporarily unavailable. Please try again."
+
+
+class LLMOutputError(DomainError):
+    """The model refused, was cut off, or gave invalid output twice."""
+
+    # 503, not 500: nothing is wrong with the request, and trying again may work.
+    status_code = 503
+    code = "llm_output_invalid"
+    default_message = "The AI service gave an unusable answer. Please try again."
+
+
+class UnsupportedFileTypeError(DomainError):
+    """The upload is not an accepted type, or its content does not match its name."""
+
+    status_code = 415
+    code = "unsupported_file_type"
+    default_message = "Unsupported file type. Please upload a PDF, DOCX, TXT or MD file."
+
+
+class FileTooLargeError(DomainError):
+    """The upload is over the size limit."""
+
+    status_code = 413
+    code = "file_too_large"
+    default_message = "The file is too large."
+
+
+class NoReadableTextError(DomainError):
+    """The file is valid but no text could be read from it."""
+
+    status_code = 400
+    code = "no_readable_text"
+    default_message = "No readable text found. Please upload a text PDF or DOCX."
+
+
+class JobUrlError(DomainError):
+    """The job posting could not be read from the given link."""
+
+    status_code = 400
+    code = "job_url_unreadable"
+    default_message = "Could not read that link. Please paste the job description instead."

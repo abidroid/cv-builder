@@ -73,9 +73,12 @@ verify).
 | Database access | SQLAlchemy 2.0 async + psycopg 3 + Alembic migrations; `pool_pre_ping` and 5-minute `pool_recycle` | psycopg 3 is also the driver of the LangGraph Postgres checkpointer, so one driver serves both; the pool settings survive Neon suspending idle computes | asyncpg (a second driver just for app tables), raw SQL without migrations |
 | State sharing | One typed `CVState` (Pydantic) passed through every node; saved by `PostgresSaver` on Neon | Every agent reads the same validated objects; a session survives restarts | In-memory state, Redis |
 | LLM per agent | Sonnet 5.5 for Interviewer, Writer (CV + cover letter) and Fact-Checker; Haiku 5.5 for the Analyst and the simulated candidate; OpenAI GPT model as judge | Quality where writing and checking matter, low cost where the task is extraction; judge from a different family | One model for all (cost or quality loss), a Claude judge (self-preference) |
-| Structured outputs | Pydantic v2 models for every agent output | Next agent never parses free text; bad output fails validation and is retried once | JSON in prompts without validation |
+| Model settings | No temperature; effort `medium` for Sonnet and `low` for Haiku, set in `config.py` | Both models reject a non-default temperature, so runs cannot be made repeatable that way; repeatability comes from schemas, code checks and the evaluation. Effort trades quality for cost and speed: extraction needs little thinking, writing and checking need more. **TODO(eval)** confirm the levels | Temperature 0 on older models (Sonnet 4.6, Haiku 4.5: higher price per token); API default effort (`high` on Sonnet: slower and dearer) |
+| Structured outputs | Pydantic v2 models for every agent output, through the API's JSON-schema mode | Next agent never parses free text; bad output fails validation and is retried once with the error, then 503 | JSON in prompts without validation; a forced tool call (LangChain's default, but Sonnet 5.5 does not support forcing) |
 | Text extraction | PyMuPDF for PDF (block order handles two-column layouts), python-docx for DOCX including tables, Claude vision for scanned pages | Local and fast; vision only for the rare scanned CV | Tesseract (system package, weak on columns), resume-parsing APIs (banned) |
 | Interview strategy | Slot filling from the `JobProfile` (see Interview strategy) | Questions only about this job; clear stop rule | Fixed questionnaire |
+| Fact grouping and draft shape | Each fact has an `entry_id` (`exp1`) tying together one job's employer, title, dates and achievements; the Writer's `CVDraft` holds only that id plus bullets, and code copies employer, title, dates and degree from the facts | The Writer has no field in which to change them; layer 1 still checks the bullet text | The Writer outputs the whole CV (every name and date must then be compared again) |
+| Contact details | `ContactInfo`, separate from the facts | The Writer and Fact-Checker do not need a phone number, so prompts leave it out | Contact details as ordinary facts |
 | Truthfulness | Fact IDs on every claim + deterministic checks + LLM entailment check (see No-invention method) | Two independent layers; rules catch numbers and names exactly, the LLM catches meaning | LLM check alone, rules alone |
 | ATS scoring | Code: must-have keyword coverage (60%), nice-to-have coverage (15%), standard sections present (15%), length and format (10%), fuzzy matching with rapidfuzz | Same score before and after; every point explainable | An LLM score (not repeatable), third-party ATS checkers (banned) |
 | CV template and rendering | One `CVDocument` JSON → ReportLab (PDF) and python-docx (DOCX); single column, standard headings, real text, no tables or text boxes | Same content in both files; readable by ATS parsers | HTML-to-PDF (extra system libraries), two-column designs |
@@ -160,11 +163,20 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 
 | Input | How | Why | Rejected |
 | --- | --- | --- | --- |
-| PDF with text | PyMuPDF text blocks, sorted by column then position | Fast, local; block order handles two-column CVs | pdfplumber (slower), resume-parsing APIs (banned) |
-| Scanned PDF (no text layer) | Pages rendered to PNG one at a time, read by the Analyst's CV step (Claude Haiku vision) into the CV schema | No OCR system package on Render; better on columns than Tesseract | Tesseract (needs Docker runtime, mixes columns), cloud OCR (extra account) |
-| DOCX | python-docx paragraphs + table cells in document order | CVs built with tables still parse | docx2txt (loses tables) |
+| PDF with text | PyMuPDF text blocks. Find the vertical gap that the fewest characters cross, with at least 15% of the text on each side; full-width blocks split the page into bands; read left, then right in each band | Fast, local; keeps two-column CVs in order, while right-aligned dates (little text) are not mistaken for a column | pdfplumber (slower), resume-parsing APIs (banned) |
+| Scanned PDF (no text layer) | Pages rendered to PNG (150 DPI) one at a time and transcribed to plain text by Claude Haiku vision; at most 10 pages. The text then takes the same route as any CV | No OCR system package on Render; one page at a time fits 512 MB. Plain text costs one extra cheap call, but scans get the same injection scan and quote check as every other CV | Vision straight into the CV schema (no text to check quotes against, a second parsing route); Tesseract (needs Docker runtime, mixes columns), cloud OCR (extra account) |
+| DOCX | python-docx page headers, paragraphs and table cells in document order | CVs built with tables, or with contact details in the header, still parse. Not read: text inside Word text boxes | docx2txt (loses tables) |
 | TXT / MD / LinkedIn PDF (B5) | read as text / same PDF path | Extra input sources bonus | — |
-| JD URL (B5) | httpx (10 s timeout, size cap) + trafilatura main-text extraction | Strips page chrome | Headless browser (heavy) |
+| JD URL (B5) | httpx (10 s timeout, size cap) + trafilatura main-text extraction | Strips page chrome. Pages that need JavaScript cannot be read: the user is asked to paste the text | Headless browser (heavy) |
+
+**Upload checks:** size, extension and magic bytes must agree (a renamed `.exe` gets 415); a DOCX that
+would unpack to over 50 MB (zip bomb) gets 413. PyMuPDF is not thread-safe, so a lock lets one worker
+thread use it at a time. Scanned pages that cannot be read are listed, not silently dropped.
+
+**URL safety (SSRF):** a user could make our server open internal addresses. Only `http`/`https` on
+standard ports is allowed, every address behind the host name must be public, and each redirect is
+checked again. Known limit: a hostile DNS server could change its answer between our check and the
+fetch; pinning the address would close that gap at the cost of more complex TLS code.
 
 Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no readable pages ->
 400 "please upload a text PDF or DOCX".

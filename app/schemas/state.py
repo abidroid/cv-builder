@@ -1,0 +1,58 @@
+"""The shared state passed through every graph node and saved after each one."""
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.schemas.checks import FactCheckReport
+from app.schemas.cv import CVDocument, CVDraft
+from app.schemas.gap import GapReport
+from app.schemas.interview import Question, Slot
+from app.schemas.job import JobProfile
+from app.schemas.profile import CandidateProfile
+
+
+class CVState(BaseModel):
+    """Everything one session knows so far, like a folder passed desk to desk.
+
+    Fields start empty and are filled as the steps run. Uploaded files are not
+    kept here, only their text: the state is written to the database after
+    every step, and we promise not to store uploads.
+    """
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "session_id": "3f2a9c1e-5b7d-4e0f-8a6b-2c4d1e3f5a7b",
+                    "path": "A",
+                    "jd_text": "We are hiring a Data Analyst with SQL...",
+                }
+            ]
+        }
+    )
+
+    session_id: str
+    path: Literal["A", "B"] = Field(description="A: build from scratch. B: optimise a CV.")
+    jd_text: str
+    cv_text: str | None = Field(default=None, description="Path B only.")
+
+    # Analyse
+    job: JobProfile | None = None
+    profile: CandidateProfile | None = None
+    gap_report: GapReport | None = None
+
+    # Gather (the counters enforce the loop limits in config)
+    slots: list[Slot] = []
+    current_question: Question | None = None
+    questions_asked: int = 0
+    offtopic_in_a_row: int = 0
+
+    # Write and verify
+    draft: CVDraft | None = None
+    fact_check: FactCheckReport | None = None
+    rewrites: int = 0
+
+    # Results
+    original_document: CVDocument | None = Field(default=None, description="Path B only.")
+    document: CVDocument | None = None
