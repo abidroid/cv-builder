@@ -6,11 +6,14 @@ can be checked exactly, so an answer is never trusted just because it has the
 right shape.
 """
 
+import json
 import logging
 
 from app.agents.prompt_loader import load_prompt
 from app.config import settings
+from app.exceptions import LLMOutputError
 from app.llm import StructuredLLM
+from app.schemas.gap import GapReport
 from app.schemas.job import JobProfile
 from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, ExtractedFact, Fact
 from app.truth import contains_verbatim, normalise
@@ -220,4 +223,83 @@ def _find_cv_problems(cv: ExtractedCV, lines: list[str]) -> list[str]:
     ]
     if _keep_real_contact(cv.contact, lines) != cv.contact:
         problems.append("A contact detail is not in the CV; copy it exactly or use null.")
+    return problems
+
+
+async def analyse_gaps(job: JobProfile, profile: CandidateProfile, llm: StructuredLLM) -> GapReport:
+    """Compare the candidate's facts with every requirement of the job.
+
+    Args:
+        job: Result of `analyse_job`.
+        profile: Result of `parse_cv`.
+        llm: The Analyst's model (Haiku).
+
+    Returns:
+        One item per requirement and an honest overall fit.
+
+    Raises:
+        UpstreamUnavailableError: If the model cannot be reached (503).
+        LLMOutputError: If the report is still inconsistent after the retry (503).
+    """
+
+    def check(report: GapReport) -> list[str]:
+        return _find_gap_problems(report, job, profile)
+
+    inputs = {
+        "job": job.model_dump_json(
+            include={"role", "seniority", "must_have", "nice_to_have"}, indent=1
+        ),
+        "candidate_facts": _facts_for_prompt(profile),
+    }
+    report = await llm.structured(GapReport, load_prompt("analyst_gap"), inputs, check=check)
+    if check(report):
+        # Unlike a CV fact, a missing requirement cannot simply be left out: the
+        # user would never learn about that gap.
+        raise LLMOutputError()
+    return report
+
+
+def _facts_for_prompt(profile: CandidateProfile) -> str:
+    """List the facts without contact details, quotes or sources.
+
+    Args:
+        profile: The candidate.
+
+    Returns:
+        One JSON object per line with id, type, value and entry_id.
+    """
+    return "\n".join(
+        json.dumps(fact.model_dump(include={"id", "type", "value", "entry_id"}), ensure_ascii=False)
+        for fact in profile.facts
+    )
+
+
+def _find_gap_problems(report: GapReport, job: JobProfile, profile: CandidateProfile) -> list[str]:
+    """Check a gap report against the job and the facts it talks about.
+
+    Args:
+        report: The model's answer.
+        job: The requirements that must each appear once.
+        profile: The facts that may be cited.
+
+    Returns:
+        One sentence per problem; empty if the report is consistent.
+    """
+    expected = [requirement.id for requirement in job.requirements()]
+    reported = [item.requirement_id for item in report.items]
+    known_facts = {fact.id for fact in profile.facts}
+
+    problems = []
+    if sorted(reported) != sorted(expected):
+        problems.append(f"Give exactly one item for each of these ids: {', '.join(expected)}.")
+    for item in report.items:
+        unknown = [fact_id for fact_id in item.fact_ids if fact_id not in known_facts]
+        if unknown:
+            problems.append(f"{item.requirement_id}: unknown fact ids {', '.join(unknown)}.")
+        if (item.status == "missing") == bool(item.fact_ids):
+            problems.append(
+                f"{item.requirement_id}: matched and transferable need fact_ids; missing has none."
+            )
+        if item.status == "matched" and item.plausible:
+            problems.append(f"{item.requirement_id}: a matched requirement is not a gap.")
     return problems
