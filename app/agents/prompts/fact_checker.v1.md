@@ -15,4 +15,5 @@ Notes:
 - Praise that no fact states ("proven", "highly skilled", "results-driven", "ideal for this role") is not a matter of style. It is `unsupported`.
 - A claim that is only the name of a skill or tool is supported if a fact lists it or says the person used it.
 - What a job title plainly means is supported ("teacher" for "Mathematics Teacher"). Tasks that people with such a title usually do are not.
+- "Experience in X" is supported if a fact shows the person did X at work. "Experienced", "strong" or "extensive" is a level and needs a fact that states it.
 - If you are not sure, the claim is not supported.

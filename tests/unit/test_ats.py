@@ -75,3 +75,10 @@ def test_missing_section_and_short_text_are_explained() -> None:
 
     assert "The CV has no education section." in notes
     assert any("2 words" in note for note in notes)
+
+
+def test_years_are_not_a_keyword() -> None:
+    report = score_cv(make_job(("SQL", "3+ years", "5-7 years")), "SQL" + FILLER, document())
+
+    assert report.matched == ["SQL"]
+    assert report.missing_must_have == []

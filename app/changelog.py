@@ -11,7 +11,7 @@ from app.schemas.checks import RejectedClaim
 from app.schemas.cv import Claim, CVDraft
 from app.schemas.profile import CandidateProfile, section_of
 from app.schemas.results import Change
-from app.truth import normalise
+from app.truth import contains_verbatim, normalise
 
 _NOT_VERIFIED = "The new wording could not be verified, so the line was left out."
 _DELETED = "You removed it at the profile review."
@@ -95,7 +95,6 @@ def _compare_skills(original: CandidateProfile, draft: CVDraft) -> list[Change]:
     """
     old = [fact.value for fact in original.facts if fact.type in ("skill", "tool")]
     old_names = {normalise(skill) for skill in old}
-    new_names = {normalise(claim.text) for claim in draft.skills}
     added = [
         Change(
             kind="added",
@@ -110,6 +109,7 @@ def _compare_skills(original: CandidateProfile, draft: CVDraft) -> list[Change]:
     removed = [
         Change(kind="removed", section="skills", before=skill, after="", reason=_LESS_RELEVANT)
         for skill in dict.fromkeys(old)
-        if normalise(skill) not in new_names
+        # "Python" is not gone if "Python (pandas)" is still there.
+        if not any(contains_verbatim(claim.text, skill) for claim in draft.skills)
     ]
     return added + removed

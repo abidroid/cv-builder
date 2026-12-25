@@ -16,5 +16,5 @@ Rules:
 - Keep the strength of the fact: "helped with" does not become "led". Add no results, purposes or praise.
 - A bullet cites facts of its own `entry_id`, plus facts without an entry. It never uses another entry's facts.
 - A skill is copied word for word from one fact.
-- No "I" or "my". At most 30 words.
+- No "I" or "my". At most 30 words. The result is one natural, grammatical sentence in one tense; if two facts do not fit together, keep only the more useful one.
 - Keep `change_reason` as it is, unless it no longer fits the new text.

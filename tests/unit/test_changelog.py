@@ -4,7 +4,7 @@ from app.changelog import build_change_log
 from app.schemas.checks import RejectedClaim, Verdict
 from app.schemas.cv import DraftEntry
 from app.schemas.profile import CandidateProfile
-from tests.builders import claim, make_draft, make_profile
+from tests.builders import claim, make_draft, make_fact, make_profile
 
 
 def test_unchanged_cv_has_no_text_changes() -> None:
@@ -60,3 +60,13 @@ def test_every_kind_of_change_is_listed_with_its_reason() -> None:
     assert "could not be verified" in log[2].reason
     assert "You removed it" in log[3].reason
     assert "less relevant" in log[4].reason
+
+
+def test_skill_kept_in_a_longer_form_is_not_reported_as_removed() -> None:
+    profile = make_profile()
+    profile.facts += [make_fact(20, "tool", "Python"), make_fact(21, "tool", "Python (pandas)")]
+    draft = make_draft(skills=[claim("c1", "Python (pandas)", "f21")])
+
+    log = build_change_log(profile, profile, draft, [])
+
+    assert [c.before for c in log if c.section == "skills"] == ["Power BI", "Excel"]

@@ -20,10 +20,10 @@ Rules for every claim (a summary sentence, a bullet or a skill):
 - Code prints employer, title, dates and degree above the bullets, so do not repeat them there.
 - A bullet cites facts of its own entry, plus tools or skills without an entry if they were used there according to a fact. Never move something from one job to another.
 - Start with a strong, true verb, past tense for finished work. At most 30 words. One idea per bullet; you may join two facts of the same entry that belong together.
-- Most relevant bullet first. Give the most relevant and recent jobs the most bullets. Leave out what does not help for this job when space is short, but keep every achievement that shows a requirement.
+- Most relevant bullet first. Give the most relevant and recent jobs the most bullets, but give every job that has achievements at least one while the limit allows. Leave out what does not help for this job when space is short, but keep every achievement that shows a requirement.
 - For a project, the first bullet says what the project is. For a course, write bullets only if there are facts such as a grade or a thesis.
 
-`skills`: one skill or tool per claim, copied word for word from a fact, most relevant first, at most 15. Do not join two, and do not list a soft skill that no fact names.
+`skills`: one skill or tool per claim, copied word for word from a fact, most relevant first, at most 15. Certificates and languages have their own section, so never list them here. Do not join two, and do not list a soft skill that no fact names.
 
 `section_order`: the sections in the best order for this job. Start with `summary`. For somebody with little work experience, put education and projects before experience.
 

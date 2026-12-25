@@ -20,6 +20,9 @@ _MIN_WORDS, _MAX_WORDS = 120, 1000
 # one letter makes another word there ("Java", "Lava").
 _FUZZY_SCORE = 90
 _FUZZY_MIN_CHARS = 6
+# "3+ years" is a condition, not a search word. We never add a calculated number to a
+# CV, so counting it would take points nobody could earn.
+_YEARS = re.compile(r"\d+\s*(?:\+|-\s*\d+)?\s*(?:years?|yrs?)\b", re.IGNORECASE)
 
 
 def score_cv(job: JobProfile, text: str, document: CVDocument) -> AtsReport:
@@ -65,8 +68,9 @@ def score_cv(job: JobProfile, text: str, document: CVDocument) -> AtsReport:
 
 
 def _keywords(requirements: list[Requirement]) -> list[str]:
-    """Collect the keywords of some requirements, each once, in order."""
-    return list(dict.fromkeys(word for r in requirements for word in r.keywords))
+    """Collect the keywords of some requirements, each once, in order, without years."""
+    words = (word for r in requirements for word in r.keywords)
+    return list(dict.fromkeys(word for word in words if not _YEARS.match(word)))
 
 
 def _is_in(text: str, keyword: str) -> bool:
