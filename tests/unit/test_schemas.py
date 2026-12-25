@@ -50,6 +50,14 @@ def test_duplicate_fact_ids_are_rejected() -> None:
         CandidateProfile.model_validate(data)
 
 
+def test_duplicate_requirement_ids_are_rejected() -> None:
+    data = example(JobProfile)
+    data["nice_to_have"][0]["id"] = data["must_have"][0]["id"]
+
+    with pytest.raises(ValidationError, match="Requirement ids must be unique"):
+        JobProfile.model_validate(data)
+
+
 def test_duplicate_claim_ids_are_rejected() -> None:
     data = example(CVDraft)
     data["skills"][0]["id"] = data["summary"][0]["id"]
