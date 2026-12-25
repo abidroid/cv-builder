@@ -23,3 +23,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | --- | --- |
 | 0 — Scaffold and skeleton deploy | `docs/ai-logs/scafolding-phase-00.md` |
 | 1 — Schemas, LLM helper and parsing | `docs/ai-logs/phase-01.md` |
+| 2 — The Analyst agent | `docs/ai-logs/analyst-agent-phase-02.md` |
