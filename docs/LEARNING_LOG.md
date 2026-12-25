@@ -92,3 +92,24 @@ should be asked in the interview.
 _Added in review:_ the quote is like a receipt: code can check the fact against it, and the user can see
 where the fact came from. An unproven fact gets one retry, then it is dropped. A gap is plausible when
 this person could well have the skill and forgot to write it down; it becomes a question, never a fact.
+
+## Phase 3 — Interviewer and the graph
+
+**1. What exactly does `interrupt()` do, and why does it need a checkpointer and a thread_id?**
+`interrupt()` waits for the user, and the checkpointer is used to save the state.
+_Added in review:_ the program does not keep waiting. The graph stops completely, so even a server
+restart does no harm; `Command(resume=answer)` starts it again and `interrupt()` returns the answer.
+The checkpointer holds many interviews, and the `thread_id` says which one to load.
+
+**2. A resumed node runs again from its start. What must you avoid doing before the interrupt?**
+(I asked for this answer; it is not in my own words yet.)
+_Explained in review:_ avoid anything that costs money or changes something: a model call, a database
+write, an email. It would happen twice, and a second model call could even word the question
+differently from the one the user answered. So `wait_for_answer` only calls `interrupt()`; the
+question is made in the node before it and the answer is read in the node after it.
+
+**3. Why is the router plain code and not an LLM?**
+(I asked for this answer; it is not in my own words yet.)
+_Explained in review:_ the path is already known: the session is Path A (no CV) or Path B (CV
+uploaded). One `if` answers that for free, at once, the same way every time, and a test can prove it.
+An LLM would add cost and delay, and could sometimes choose wrong.
