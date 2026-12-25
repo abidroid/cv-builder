@@ -62,8 +62,8 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | LLM access | `langchain-anthropic` `ChatAnthropic(...).with_structured_output(<PydanticModel>, method="json_schema")`, always through `app/llm.py`; `langchain-openai` for the judge only. 60 s timeout, 2 retries; after that raise `UpstreamUnavailableError` -> 503 |
 | Structured outputs | Pydantic v2 models for every agent input/output (`app/schemas/`). Invalid output -> retry once with the validation error -> fail |
 | State | One typed `CVState` passed through all nodes; checkpointed to Neon after every step (thread_id = session id) |
-| Loop limits | `MAX_INTERVIEW_QUESTIONS=12`, max 2 follow-ups per slot, `MAX_REWRITES=2` (3 drafts); 3 off-topic turns in a row end the interview |
-| Interview | Slot filling from the JobProfile (see DESIGN.md "Interview strategy"); one question per `interrupt()` |
+| Loop limits | `MAX_INTERVIEW_QUESTIONS=12`, max 2 follow-ups per slot (a "related experience" question counts as one), `MAX_REWRITES=2` (3 drafts); 3 off-topic turns in a row end the interview |
+| Interview | Slot filling from the JobProfile (see DESIGN.md "Interview strategy"); one question per `interrupt()`; ends when no slot is open. "skip" = code, no LLM; "I don't have it" on a must-have = one related question. Contact details only at profile review |
 | Truthfulness | Fact store with ids + sources; Writer cites fact_ids; layer 1 = deterministic checks; layer 2 = Fact-Checker LLM verdict per claim (supported / unsupported / overstated); failing claims rewritten, then dropped and logged |
 | PDF / DOCX parsing | PyMuPDF (text blocks, sorted for two-column layouts) and python-docx (paragraphs + tables). Scanned PDF (no text layer) -> pages rendered to PNG -> Claude Haiku vision. No Tesseract, no resume-parsing APIs (banned) |
 | JD from URL (B5) | `httpx` (10 s timeout, size cap) + `trafilatura` to extract text |
@@ -82,22 +82,22 @@ Missing information becomes a question to the user, never a guess. Concretely:
 app/
   main.py                 create_app(): middleware, routers, exception handlers, lifespan (pools, checkpointer, graph). No business logic
   config.py               Settings (pydantic-settings); ALL constants, limits and model names live here
-  db.py                   async engine, async_sessionmaker(expire_on_commit=False), Base, get_db()
+  db.py                   async engine, async_sessionmaker(expire_on_commit=False), Base, get_db(), open_checkpointer()
   models.py               SQLAlchemy ORM: User, CVSession, ActivityEvent
   schemas/                Pydantic models: api.py (requests/responses), profile.py (Fact, CandidateProfile),
                           job.py (JobProfile), gap.py (GapReport, FitAssessment), interview.py (Slot, Question),
-                          cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport), documents.py (ParsedDocument), state.py (CVState)
+                          cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
   security.py             argon2 hashing, JWT encode/decode
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
   deps.py                 SessionDep, CurrentUser, GraphDep, LLM provider dependencies
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
-  services/               auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
+  services/               activity_service.py (saves the activity log), auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
   parsing/                extract.py (entry point: file in, text out), validate.py (type, size, magic bytes), pdf.py, docx.py, vision.py (scanned pages), jd_source.py (text/file/URL), text.py (TXT/MD)
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer.v1.md, writer_cv.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md (never edit a released version; add v2)
+                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md (never edit a released version; add v2)
   truth.py                Fact-Checker layer 1: deterministic checks (fact ids exist, numbers, names/dates exact, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
@@ -117,7 +117,7 @@ evals/
   baseline.py             single-agent baseline (one Sonnet agent, same tools and prompts)
   run.py                  one command: runs configs over all cases, saves results
   results/                dated JSON + Markdown reports (committed)
-notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker 05_rendering_ats 06_full_graph
+notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker 05_rendering_ats 06_full_graph; resume_demo.py (interview survives a restart)
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
                           test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py
 samples/                  3+ generated CVs per path (synthetic personas only) + their inputs

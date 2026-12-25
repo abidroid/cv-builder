@@ -24,7 +24,7 @@ flowchart TD
     G --> I
     I -- interrupt() --> U([User answers])
     U -- resume from checkpoint --> I
-    I -- all must-have slots filled/declined<br/>or 12 questions --> PR([Profile review<br/>user confirms facts])
+    I -- no open slot left,<br/>12 questions or 3 off-topic --> PR([Profile review<br/>user confirms facts])
     PR --> W[Writer<br/>Sonnet, cites fact_ids · CV or cover letter]
     W --> FC[Fact-Checker<br/>layer 1 code + layer 2 Sonnet]
     FC -- unsupported / overstated,<br/>rewrites < 2 --> W
@@ -32,7 +32,7 @@ flowchart TD
     A --> X[Render PDF + DOCX<br/>ReportLab + python-docx]
 ```
 
-Stop conditions: the interview stops when every must-have slot is filled or declined, after 12
+Stop conditions: the interview stops when no slot is open (each is filled or declined), after 12
 questions, or after 3 off-topic turns in a row. The Writer ↔ Fact-Checker loop stops when all claims
 are supported or after 2 rewrites (3 drafts); claims still failing are dropped and logged.
 
@@ -43,7 +43,7 @@ The system uses **four agents, one per stage of the brief’s pipeline**: Analys
 | Agent | Responsibility | Model | Input → output | Why it is an agent | Stops when |
 | --- | --- | --- | --- | --- | --- |
 | Analyst | Three internal steps: (1) job analysis, incl. checking the text is a real JD; (2) CV parsing in Path B, every fact tagged with its CV section, scanned pages read through Claude vision; (3) gap analysis in Path B: matched, missing and transferable requirements, plausible gaps, fit | Claude Haiku 5.5 | JD text → `JobProfile`; CV text or page images → `CandidateProfile`; both → `GapReport` + `FitAssessment` | Free-form job ads and CVs need language understanding; “transferable” and “plausible” are judgement calls, not string matches | Each step returns one structured output |
-| Interviewer | Plans and asks questions, follows up on vague answers, records each answer as facts with its source | Claude Sonnet 5.5 | `JobProfile`, `CandidateProfile`, `GapReport` (Path B) → next `Question` or `InterviewDone`; new `Fact` items | Must adapt each next question to the last answer, across paused turns | All required slots filled or declined, or 12 questions asked |
+| Interviewer | Plans and asks questions, follows up on vague answers, records each answer as facts with its source | Claude Sonnet 5.5 | `JobProfile`, `CandidateProfile`, `GapReport` (Path B) → next `Question` or `InterviewDone`; new `Fact` items | Must adapt each next question to the last answer, across paused turns | No slot open, 12 questions asked, or 3 off-topic turns in a row |
 | Writer | CV summary, experience bullets, skills and section order from profile facts only, with a reason for each change (Path B); bonus task: a cover letter for the same job | Claude Sonnet 5.5 | Confirmed `CandidateProfile` + `JobProfile` → `CVDraft` or `CoverLetter`, every claim listing the `fact_ids` it rests on | Tailoring wording to a job is the core language task | Draft returned, or rewrite requested by the Fact-Checker |
 | Fact-Checker | Checks every claim against the cited facts, independently of the Writer | Claude Sonnet 5.5 + deterministic checks | Draft + `CandidateProfile` → `FactCheckReport` (verdict per claim: supported, unsupported or overstated, with reason) | Whether a reworded sentence still says only what the fact says is a meaning question | All claims pass, or the retry limit is reached |
 
@@ -97,16 +97,18 @@ verify).
 
 ## 5. Interview strategy
 
-The Interviewer fills a list of **slots** built from the `JobProfile`, one slot per requirement, and stops when every must-have slot is filled or declined, or after 12 questions.
+The Interviewer fills a list of **slots** built from the `JobProfile`, one slot per requirement, and stops when no slot is open or after 12 questions. Must-haves come before nice-to-haves, so they get the limited questions first. (Changed in Phase 3: stopping after the must-haves would mean nice-to-haves and achievements were never asked.)
 
-1. **Plan:** turn each must-have and nice-to-have into a slot. Path A also adds basic slots (current role, past roles with dates, education). Path B only adds slots for gaps the Analyst’s gap step marked as plausible.
+1. **Plan:** turn each must-have and nice-to-have into a slot. Path A also adds basic slots (current role, past roles with dates, education) and one achievement slot; a job without must-haves adds “main skills and tools”. Contact details are not asked: the user types them at profile review, so no model sees them. Path B only adds slots for gaps the Analyst’s gap step marked as plausible.
 2. **Order:** basics first, then must-haves in the JD’s order of importance, then nice-to-haves, then achievements and numbers last. Numbers are asked for (“Did you measure the result?”), never assumed.
-3. **Ask one question per turn.** The graph calls `interrupt()` and waits; the user’s answer resumes it from the Postgres checkpoint, even after a page reload.
-4. **Record:** each answer becomes `Fact` items with source `interview`, the question ID and the user’s exact words.
+3. **Ask one question per turn.** The graph calls `interrupt()` and waits; the user’s answer resumes it from the Postgres checkpoint, even after a page reload. Opening questions are all written in one call when the interview is planned, so a turn needs one model call (reading the answer; typically 1–2 s, at most about 4 s in the notebook) instead of two. The price: an opening cannot refer to an earlier answer. Follow-ups, and skipping topics an earlier answer covered, do adapt.
+4. **Record:** each answer becomes `Fact` items with source `interview`, the question ID and the user’s exact words. Code checks the proof: the quote must stand in the answer, and the value in the quote or in the question the user confirmed (“Have you used Mailchimp?” “Yes”). After “I don’t have it”, a value named in the question is never stored. An unproven fact gets one retry, then is dropped.
 5. **Follow up on vague answers:** an answer missing a tool, a time span or a scope gets one follow-up, at most two per slot (“Which tools did you use, and for how long?”).
-6. **“I don’t have it” or “skip”:** the slot is marked declined and nothing is filled in. The Interviewer asks once about related, transferable experience, then moves on.
+6. **“I don’t have it”:** the slot is marked declined and nothing is filled in. For a must-have, the Interviewer asks once about related, transferable experience, then moves on. **“Skip”** is handled by code without a model call and moves straight on: a related question after every skip would annoy the user and use up the 12 questions.
 7. **Off-topic or injection attempts:** a short redirect that does not count as a question; after three in a row the interview ends and goes to profile review.
-8. **Stop:** all must-have slots filled or declined, or 12 questions asked. The user then reviews and edits every fact before anything is written.
+8. **Stop:** no open slot, or 12 questions asked. The user then reviews and edits every fact before anything is written.
+
+**Who decides what:** the model says what an answer means (answered, vague, declined, off-topic) and which facts it holds; a pure function, `next_step`, applies every rule and limit. The limits are therefore exact and tested without a model.
 
 Interview efficiency is measured in the evaluation: questions asked, share of the fact sheet captured, and repeated or irrelevant questions.
 
@@ -132,6 +134,12 @@ Tests plant fabrications (a fake employer, an invented percentage, an upgraded t
 **Gap analysis rules.** Every requirement gets exactly one status: *matched* (the facts show it, including the years or level asked for), *transferable* (something close) or *missing*. A gap is *plausible* when somebody with this work history could well have the skill and not have written it down (Docker user, job asks for Kubernetes); only plausible gaps become interview questions. Fit is **strong** when no must-have is missing and at most one is only transferable, **weak** when most must-haves or the core experience are missing, **partial** otherwise. The gap step receives today's date, because a model cannot otherwise count the years of a job that lasts until "Present", and it never receives contact details. Known limit: the level of a skill is a judgement, so plain "Excel" is sometimes accepted for "Advanced Excel".
 
 ## 7. API, state, sessions and guardrails
+
+**Pause and resume.** Each question takes two nodes: `wait_for_answer` holds only `interrupt()`, and `read_answer` calls the model. LangGraph runs an interrupted node again from its first line, so a model call before the pause would be paid for twice and could change the question. Because the answer is saved between the two nodes, a model outage does not lose it: the graph continues from `read_answer`. The profile review is a second pause; nothing is written before the user confirms the facts.
+
+**Checkpointer.** `AsyncPostgresSaver` on its own small psycopg pool that keeps nothing open while idle and tests each connection, because Neon suspends. Saved states may only contain our own listed types, so a tampered row cannot load other classes. LangGraph manages its tables itself; Alembic is told to ignore them, otherwise the next generated migration would drop them.
+
+**Activity log.** The graph receives a `record` function instead of a database, so it can be tested without one. `seq` is numbered by the database because the two parallel Path B steps could otherwise get the same number. A log line that cannot be saved is a warning, not an error: the user’s answer matters more.
 
 A session-based REST API. Every session and CV route needs a JWT, and a user can only ever see their own sessions.
 
