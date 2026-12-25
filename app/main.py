@@ -19,11 +19,14 @@ from sqlalchemy.exc import InterfaceError, OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import settings
-from app.db import engine
+from app.db import SessionLocal, engine, open_checkpointer
 from app.exceptions import DomainError, UpstreamUnavailableError
+from app.graph import build_graph
+from app.llm import haiku, sonnet
 from app.observability import REQUEST_ID_HEADER, RequestIdMiddleware, setup_logging
 from app.routes import health
 from app.schemas.api import ErrorDetail, ErrorResponse
+from app.services.activity_service import create_activity_recorder
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +35,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Run startup work once before serving and cleanup once at shutdown.
 
-    Later phases open the LangGraph checkpointer pool and build the graph here.
+    The graph is built once and shared by all requests: it holds no session data,
+    which lives in Neon under each session's thread_id.
 
     Args:
         app: The application being started.
@@ -40,9 +44,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     Yields:
         Control back to FastAPI while the app serves requests.
     """
-    logger.info("Startup complete (env=%s, version=%s)", settings.app_env, settings.app_version)
     try:
-        yield
+        async with open_checkpointer(settings.database_url.get_secret_value()) as checkpointer:
+            app.state.graph = build_graph(
+                checkpointer, haiku, sonnet, create_activity_recorder(SessionLocal)
+            )
+            logger.info(
+                "Startup complete (env=%s, version=%s)", settings.app_env, settings.app_version
+            )
+            yield
     finally:
         # Close pooled Neon connections cleanly instead of letting them be dropped.
         await engine.dispose()

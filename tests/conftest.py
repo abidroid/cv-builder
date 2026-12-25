@@ -29,6 +29,9 @@ import httpx  # noqa: E402
 import pytest  # noqa: E402
 from dotenv import dotenv_values  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
+from langchain_core.runnables import RunnableConfig  # noqa: E402
+from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
+from langgraph.types import Command  # noqa: E402
 from pydantic import SecretStr  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker  # noqa: E402
@@ -36,8 +39,12 @@ from sqlalchemy.pool import NullPool  # noqa: E402
 
 from app import models  # noqa: E402, F401  # registers the tables on Base.metadata
 from app.config import settings  # noqa: E402
-from app.db import Base, create_db_engine, get_db  # noqa: E402
+from app.db import Base, checkpoint_serializer, create_db_engine, get_db  # noqa: E402
+from app.graph import build_graph  # noqa: E402
+from app.llm import FakeLLM  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.schemas.activity import ActivityEntry  # noqa: E402
+from app.schemas.state import CVState  # noqa: E402
 
 
 class FakeSession:
@@ -144,3 +151,57 @@ async def db_sessionmaker(db_engine: AsyncEngine) -> async_sessionmaker[AsyncSes
     async with db_engine.begin() as conn:
         await conn.execute(text("TRUNCATE users RESTART IDENTITY CASCADE"))
     return async_sessionmaker(db_engine, expire_on_commit=False)
+
+
+# --- The graph with scripted models -------------------------------------------
+
+
+class GraphHarness:
+    """The real graph with scripted models, saving to memory.
+
+    Attributes:
+        haiku: The Analyst's script.
+        sonnet: The Interviewer's script.
+        activity: Every activity entry, in order.
+        graph: The compiled graph.
+    """
+
+    def __init__(self, haiku: FakeLLM, sonnet: FakeLLM) -> None:
+        """Build the graph around two scripts."""
+        self.haiku = haiku
+        self.sonnet = sonnet
+        self.activity: list[ActivityEntry] = []
+        self.graph = build_graph(
+            InMemorySaver(serde=checkpoint_serializer()),
+            lambda: haiku,
+            lambda: sonnet,
+            self._record,
+        )
+        self._config: RunnableConfig = {"configurable": {"thread_id": "t"}}
+
+    async def _record(self, entry: ActivityEntry) -> None:
+        """Collect an entry instead of saving it to a database."""
+        self.activity.append(entry)
+
+    async def send(self, value: CVState | Command | None) -> CVState:
+        """Run the graph until it pauses, and return the saved state."""
+        await self.graph.ainvoke(value, self._config)
+        return await self.state()
+
+    async def answer(self, text: str) -> CVState:
+        """Answer the current question."""
+        return await self.send(Command(resume=text))
+
+    async def state(self) -> CVState:
+        """Load the state from the checkpoint."""
+        return CVState.model_validate((await self.graph.aget_state(self._config)).values)
+
+    async def waiting_in(self) -> tuple[str, ...]:
+        """Name the node(s) the graph will continue with; empty when finished."""
+        return (await self.graph.aget_state(self._config)).next
+
+
+@pytest.fixture
+def harness() -> type[GraphHarness]:
+    """Return the harness class; a test creates it with its own scripts."""
+    return GraphHarness
