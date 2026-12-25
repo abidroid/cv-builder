@@ -1,5 +1,6 @@
 """Small builders shared by the tests."""
 
+from app.schemas.checks import Judgements
 from app.schemas.cv import Claim, CVDraft, DraftEntry
 from app.schemas.gap import FitAssessment, GapItem, GapReport
 from app.schemas.interview import (
@@ -148,4 +149,16 @@ def make_draft(
         entries=entries or [],
         skills=skills or [],
         section_order=["summary", "experience", "skills", "education"],
+    )
+
+
+def judge(**verdicts: str) -> Judgements:
+    """Build the Fact-Checker model's answer, e.g. ``judge(c1="supported")``."""
+    return Judgements.model_validate(
+        {
+            "judgements": [
+                {"claim_id": claim_id, "reason": f"{verdict} because", "verdict": verdict}
+                for claim_id, verdict in verdicts.items()
+            ]
+        }
     )
