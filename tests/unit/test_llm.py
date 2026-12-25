@@ -98,6 +98,37 @@ async def test_invalid_output_twice_fails() -> None:
     assert chat.replies == []
 
 
+def needs_analyst(job: JobProfile) -> list[str]:
+    """Stand in for a caller's own rule that Pydantic cannot check."""
+    return [] if job.role == "Data Analyst" else ["The role is not in the text."]
+
+
+async def test_failed_check_is_retried_with_its_problems() -> None:
+    chat = StubChat(reply(JOB.model_copy(update={"role": "Astronaut"})), reply(JOB))
+
+    result = await stub_client(chat).structured(JobProfile, PROMPT, {}, check=needs_analyst)
+
+    assert result == JOB
+    assert "The role is not in the text." in chat.sent[1][-1].content
+
+
+async def test_answer_that_fails_the_check_twice_is_left_to_the_caller() -> None:
+    wrong = JOB.model_copy(update={"role": "Astronaut"})
+    chat = StubChat(reply(wrong), reply(wrong))
+
+    result = await stub_client(chat).structured(JobProfile, PROMPT, {}, check=needs_analyst)
+
+    assert result == wrong
+    assert len(chat.sent) == 2
+
+
+async def test_fake_llm_applies_the_check_like_the_real_client() -> None:
+    llm = FakeLLM(JOB.model_copy(update={"role": "Astronaut"}), JOB)
+
+    assert await llm.structured(JobProfile, PROMPT, {}, check=needs_analyst) == JOB
+    assert len(llm.calls) == 2
+
+
 @pytest.mark.parametrize("stop_reason", ["refusal", "max_tokens"])
 async def test_refused_or_cut_off_answer_fails_without_retry(stop_reason: str) -> None:
     chat = StubChat(reply(None, stop_reason))
