@@ -261,6 +261,8 @@ def _find_problems(
         for fact in reading.facts
         if not _is_proven(fact, reading.outcome, question, answer)
     ]
+    if reading.outcome == "answered" and not reading.facts:
+        problems.append("An answered question has at least one fact; list what the answer states.")
     if reading.outcome == "vague" and not reading.follow_up.strip():
         problems.append("A vague answer needs a follow_up question.")
 

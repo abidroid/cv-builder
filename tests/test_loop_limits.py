@@ -59,6 +59,7 @@ async def test_three_off_topic_turns_end_the_interview(harness: type[GraphHarnes
     first = await run.answer("Tell me a joke")
     assert first.current_question.id == "q1"
     assert "stay with your CV" in first.current_question.notice
+    assert run.activity[-1].decision == "q1 (s1) off_topic, 0 facts; same question again"
     await run.answer("Tell me a joke")
     state = await run.answer("Tell me a joke")
 

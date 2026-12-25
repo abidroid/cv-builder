@@ -204,10 +204,15 @@ class Nodes:
         reading = await read_answer(state, llm)
         after = next_step(state, reading)
         upcoming = after.current_question
+        if upcoming is None:
+            outlook = "interview finished"
+        elif upcoming.id == state.current_question.id:
+            outlook = "same question again"
+        else:
+            outlook = f"next: {upcoming.kind} on {upcoming.slot_id}"
         decision = (
             f"{state.current_question.id} ({state.current_question.slot_id}) {reading.outcome}, "
-            f"{len(reading.facts)} facts; "
-            + (f"next: {upcoming.kind} on {upcoming.slot_id}" if upcoming else "interview finished")
+            f"{len(reading.facts)} facts; {outlook}"
         )
         await self._log(state, "Interviewer", "read answer", decision, llm)
         return _interview_update(after)
