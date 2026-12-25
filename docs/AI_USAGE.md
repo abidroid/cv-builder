@@ -6,13 +6,13 @@ How AI tools were used to build this project.
 
 | Tool | Used for |
 | --- | --- |
-| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 and 2) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
+| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 to 3) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
 
 ## How I worked
 
 - One phase at a time, in plan mode: concept briefing and plan first, my approval before any file changed.
 - I asked "why" for every new library, pattern and config value, and explained each phase back in
-  my own words (`docs/LEARNING_LOG.md`).
+  my own words (`docs/LEARNING_LOG.md`). Answers I asked for instead are marked there.
 - No keys, `.env` values or real CVs were ever pasted into a session.
 
 ## Session logs
@@ -24,3 +24,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | 0 — Scaffold and skeleton deploy | `docs/ai-logs/scafolding-phase-00.md` |
 | 1 — Schemas, LLM helper and parsing | `docs/ai-logs/phase-01.md` |
 | 2 — The Analyst agent | `docs/ai-logs/analyst-agent-phase-02.md` |
+| 3 — Interviewer and the graph | `docs/ai-logs/interviewer-agent-phase-03.md` |
