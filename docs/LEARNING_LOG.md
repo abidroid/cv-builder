@@ -69,3 +69,26 @@ To save memory, because each page becomes a big image.
 _Added in review:_ the server has 512 MB and one A4 page at 150 DPI is about 6.5 MB of raw pixels.
 One unreadable page also does not spoil the others. The trade-off is speed, which is one reason for
 the limit of 10 scanned pages.
+
+## Phase 2 — The Analyst agent
+
+**1. Why are the Analyst's steps on Haiku but the Writer on Sonnet?**
+Job analysis is easy compared to writing, so we kept Haiku for analysis and Sonnet for writing.
+_Added in review:_ the Analyst finds what is already on the page, and code can check much of its work.
+The Writer must word things well without overstating, and the user sees the result directly. Haiku is
+also cheaper and faster (most Analyst calls took 2–7 seconds).
+
+**2. Why is the Analyst one agent with three steps instead of three agents?**
+The jobs are related, so we don't need separate agents.
+_Added in review:_ they are the same kind of work: read a document and fill in a form, on the same
+model, with no conversation. Each step still has its own prompt, schema and tests. The Fact-Checker is
+different: it must be separate because the Writer should not check its own work.
+
+**3. Why does each fact store the exact quote it came from? What makes a gap "plausible"?**
+(I was not sure at first; answered with two examples after an explanation.)
+If the model says "Java" but the line says "JavaScript", it is not a match, because Java is different
+from JavaScript. If an accountant's CV does not mention sales tax returns, the gap is plausible and
+should be asked in the interview.
+_Added in review:_ the quote is like a receipt: code can check the fact against it, and the user can see
+where the fact came from. An unproven fact gets one retry, then it is dropped. A gap is plausible when
+this person could well have the skill and forgot to write it down; it becomes a question, never a fact.

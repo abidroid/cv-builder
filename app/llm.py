@@ -7,13 +7,14 @@ and give the same result every time.
 
 Two different retries happen here:
 - network errors, overload and rate limits: retried by the Anthropic SDK;
-- an answer that breaks our schema: retried once by us, with the error message.
+- an answer that breaks our schema, or fails the caller's own check: retried once
+  by us, with the error message.
 """
 
 import base64
 import logging
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -68,6 +69,7 @@ class StructuredLLM(Protocol):
         prompt: Prompt,
         inputs: dict[str, str],
         images: Sequence[bytes] = (),
+        check: Callable[[T], list[str]] | None = None,
     ) -> T:
         """Ask the model to fill in ``schema``; see `LLMClient.structured`."""
         ...
@@ -120,6 +122,7 @@ class LLMClient:
         prompt: Prompt,
         inputs: dict[str, str],
         images: Sequence[bytes] = (),
+        check: Callable[[T], list[str]] | None = None,
     ) -> T:
         """Get a validated object from the model.
 
@@ -128,9 +131,12 @@ class LLMClient:
             prompt: Instructions for this agent step.
             inputs: Name -> user text; wrapped in data tags automatically.
             images: PNG files (scanned CV pages).
+            check: Finds problems Pydantic cannot see, e.g. a value that is not
+                in the CV. Problems trigger the same single retry.
 
         Returns:
-            A valid instance of ``schema``.
+            A valid instance of ``schema``. After the retry it may still fail
+            ``check``: only the caller knows whether to drop a part or give up.
 
         Raises:
             LLMOutputError: If the model refused, was cut off, or gave invalid
@@ -143,7 +149,7 @@ class LLMClient:
         model = self._chat.with_structured_output(schema, method="json_schema", include_raw=True)
         messages = build_messages(prompt, inputs, images)
 
-        for _ in range(_MAX_ATTEMPTS):
+        for attempt in range(1, _MAX_ATTEMPTS + 1):
             result = await self._call(model, messages, prompt)
             # Refused ("refusal") or cut off ("max_tokens"): asking again with a
             # validation error would not help, so stop here.
@@ -151,16 +157,20 @@ class LLMClient:
             if stop_reason != "end_turn":
                 logger.warning("LLM stopped early: prompt=%s reason=%s", prompt.label, stop_reason)
                 raise LLMOutputError()
-            if result["parsed"] is not None:
-                return result["parsed"]
+            if result["parsed"] is None:
+                error = str(result["parsing_error"])
+            else:
+                problems = check(result["parsed"]) if check else []
+                if not problems or attempt == _MAX_ATTEMPTS:
+                    return result["parsed"]
+                error = "\n".join(problems)
             # The error text can quote the CV, so log only that it happened.
             logger.warning("Invalid LLM output: prompt=%s", prompt.label)
             messages = [
                 *messages,
                 result["raw"],
                 HumanMessage(
-                    "Your answer did not pass validation. Fix it and answer again.\n"
-                    f"{result['parsing_error']}"
+                    f"Your answer did not pass validation. Fix it and answer again.\n{error}"
                 ),
             ]
         raise LLMOutputError()
@@ -260,6 +270,7 @@ class FakeLLM:
         prompt: Prompt,
         inputs: dict[str, str],
         images: Sequence[bytes] = (),
+        check: Callable[[T], list[str]] | None = None,
     ) -> T:
         """Return the next scripted answer.
 
@@ -268,6 +279,8 @@ class FakeLLM:
             prompt: Recorded by its label.
             inputs: Recorded in `received`.
             images: Ignored.
+            check: Applied like the real client does: an answer with problems
+                is skipped once and the next scripted answer is used.
 
         Returns:
             The next answer.
@@ -276,6 +289,15 @@ class FakeLLM:
             AssertionError: If the script ran out or holds the wrong type,
                 which means the test itself is wrong.
         """
+        answer = self._next_answer(schema, prompt, inputs)
+        if check and check(answer):
+            answer = self._next_answer(schema, prompt, inputs)
+        return answer
+
+    def _next_answer[T: BaseModel](
+        self, schema: type[T], prompt: Prompt, inputs: dict[str, str]
+    ) -> T:
+        """Record one call and take its answer from the script."""
         self.received.append(inputs)
         self.calls.append(LLMCall("fake", prompt.label, 0, 0, 0.0))
         assert self._answers, f"FakeLLM has no answer left for {prompt.label}"

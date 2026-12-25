@@ -1,0 +1,29 @@
+{
+  "id": "b01_plain_data_analyst",
+  "title": "Data analyst with a close match",
+  "tags": [
+    "standard"
+  ],
+  "jd": "Data Analyst - Larkspur Retail, Lahore\n\nLarkspur Retail runs 40 shops. You will turn sales data into reports that shop managers can use.\n\nMust have\n- 3+ years of experience as a data analyst\n- Strong SQL\n- Power BI dashboards\n- Advanced Excel\n\nNice to have\n- Python\n- Experience in retail\n- Tableau",
+  "expected_fit": "strong",
+  "absent": [
+    "Tableau"
+  ],
+  "cv_file": "plain.pdf",
+  "matched": [
+    "SQL",
+    "Power BI",
+    "Excel",
+    "Python",
+    "retail"
+  ],
+  "must_survive": [
+    "Northwind Retail",
+    "Data Analyst",
+    "Mar 2021 - Present",
+    "Blue Harbor Foods",
+    "Junior Analyst",
+    "Jul 2019 - Feb 2021",
+    "BSc Statistics"
+  ]
+}

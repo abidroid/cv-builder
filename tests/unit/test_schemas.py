@@ -8,13 +8,14 @@ from app.schemas.cv import Claim, CVDocument, CVDraft
 from app.schemas.gap import GapReport
 from app.schemas.interview import Question, Slot
 from app.schemas.job import JobProfile
-from app.schemas.profile import CandidateProfile, ContactInfo, Fact
+from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, Fact
 from app.schemas.state import CVState
 
 MODELS = [
     Fact,
     ContactInfo,
     CandidateProfile,
+    ExtractedCV,
     JobProfile,
     GapReport,
     Slot,
@@ -48,6 +49,14 @@ def test_duplicate_fact_ids_are_rejected() -> None:
 
     with pytest.raises(ValidationError, match="Duplicate fact ids: f1"):
         CandidateProfile.model_validate(data)
+
+
+def test_duplicate_requirement_ids_are_rejected() -> None:
+    data = example(JobProfile)
+    data["nice_to_have"][0]["id"] = data["must_have"][0]["id"]
+
+    with pytest.raises(ValidationError, match="Requirement ids must be unique"):
+        JobProfile.model_validate(data)
 
 
 def test_duplicate_claim_ids_are_rejected() -> None:

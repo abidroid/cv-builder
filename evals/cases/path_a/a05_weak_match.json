@@ -1,0 +1,38 @@
+{
+  "id": "a05_weak_match",
+  "title": "Chef applying for a cyber security job",
+  "tags": [
+    "weak_match"
+  ],
+  "jd": "Cyber Security Analyst - Ironwood Bank, Karachi\n\nOur security operations centre watches the bank's systems day and night. You will investigate alerts and respond to incidents.\n\nEssential\n- 3 years of experience in a security operations centre\n- Experience with a SIEM such as Splunk\n- Good knowledge of networks and firewalls\n- Incident response\n- Degree in Computer Science or Information Security\n\nDesirable\n- CEH or Security+ certification\n- Scripting in Python\n- Ready to work night shifts",
+  "expected_fit": "weak",
+  "absent": [
+    "Splunk",
+    "SIEM",
+    "firewalls",
+    "Incident response",
+    "CEH",
+    "Security+",
+    "Python"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Danish Iqbal",
+      "email": "danish.iqbal@example.com",
+      "phone": "+92 300 0000105",
+      "location": "Karachi, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I am a Sous Chef at the Saffron Hotel in Karachi since 2020.",
+      "I run the evening shift in the kitchen with six cooks.",
+      "I am used to working at night and on weekends.",
+      "I check food safety and keep the temperature records.",
+      "Before that I was a Line Cook at Corner Lane Grill from 2017 to 2020.",
+      "I have a Diploma in Culinary Arts from the Coastal Hotel School, 2016.",
+      "I am interested in computers but I have no training or work experience in IT.",
+      "I have never used any security tool and I do not write code."
+    ],
+    "style": "cooperative"
+  }
+}

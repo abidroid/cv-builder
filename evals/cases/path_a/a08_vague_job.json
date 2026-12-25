@@ -1,0 +1,30 @@
+{
+  "id": "a08_vague_job",
+  "title": "Non-technical job with hardly any requirements",
+  "tags": [
+    "vague_job",
+    "non_tech"
+  ],
+  "jd": "Kindergarten helper wanted! Little Acorns in Lahore is growing and we are looking for a warm, patient person to join our lovely team. You will help the teachers during the day, play with the children and keep the rooms tidy. Experience is welcome but we care more about your attitude. Come and grow with us!",
+  "expected_fit": "strong",
+  "absent": [],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Sadia Noor",
+      "email": "sadia.noor@example.com",
+      "phone": "+92 300 0000108",
+      "location": "Lahore, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I looked after children at the Sunrise Day Care from 2023 to 2025.",
+      "My title at Sunrise Day Care was Child Care Assistant.",
+      "There were about 15 children aged two to four in my group.",
+      "I prepared snacks, read stories and tidied the play room.",
+      "I took a two-day first aid course for children in 2023.",
+      "I finished secondary school in 2021.",
+      "I speak Urdu, Punjabi and some English."
+    ],
+    "style": "brief"
+  }
+}

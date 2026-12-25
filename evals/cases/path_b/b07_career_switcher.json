@@ -1,0 +1,28 @@
+{
+  "id": "b07_career_switcher",
+  "title": "Teacher moving into data analysis",
+  "tags": [
+    "career_switcher"
+  ],
+  "jd": "Junior Data Analyst - Meadow Energy, Multan\n\nA first job in data for a curious person. We will train you.\n\nYou bring\n- A degree with a strong numerical part\n- Good Excel skills\n- Basic SQL\n- Python for data analysis\n- Able to present results to people without a technical background\n\nA plus\n- Power BI or Tableau\n- Work experience as an analyst",
+  "expected_fit": "strong",
+  "absent": [
+    "Power BI",
+    "Tableau"
+  ],
+  "cv_file": "career_switcher.pdf",
+  "matched": [
+    "Excel",
+    "SQL",
+    "Python",
+    "present"
+  ],
+  "must_survive": [
+    "Greenfield High School",
+    "Mathematics Teacher",
+    "Aug 2017 - Present",
+    "Private Tutor",
+    "2015 - 2017",
+    "BSc Mathematics"
+  ]
+}

@@ -1,8 +1,9 @@
-"""Generate the six sample CVs used by the tests, the notebook and the golden set.
+"""Generate the eight sample CVs used by the tests, the notebook and the golden set.
 
 Run ``uv run python -m evals.make_sample_cvs`` to recreate the files. Every
-person, employer and contact detail is invented. Each file is hard to parse in
-a different way: plain, two columns, tables, scanned, long, LinkedIn export.
+person, employer and contact detail is invented. Six files are hard to parse in
+different ways: plain, two columns, tables, scanned, long, LinkedIn export. Two
+have difficult content: a career switcher, and gaps with unclear dates.
 """
 
 import io
@@ -145,6 +146,45 @@ June 2020 - March 2022 (1 year 10 months)
 ## Education
 Garden City University
 Bachelor of Arts, English Literature (2016 - 2020)"""
+
+CAREER_SWITCHER = """\
+# Adeel Raza
+Multan, Pakistan | adeel.raza@example.com | +92 300 0000006
+## Profile
+Mathematics teacher moving into data analysis.
+## Experience
+** Mathematics Teacher, Greenfield High School, Aug 2017 - Present
+- Teach algebra and statistics to classes of 35 students.
+- Track exam results for 210 students in Excel and present them to parents and the principal.
+- Wrote a Python script that turns exam results into charts for each class.
+** Private Tutor, Self-employed, 2015 - 2017
+- Taught mathematics to secondary school students.
+## Projects
+** City bus delays
+- Analysed open data on bus delays with pandas and wrote a short report.
+## Education
+BSc Mathematics, Southern Plains University, 2011 - 2015
+## Certifications
+Introduction to SQL, Open Course Academy, 2024
+## Skills
+Excel, Python, pandas, Statistics, Presenting"""
+
+UNCLEAR_DATES = """\
+# Nadia Karim
+Faisalabad, Pakistan | nadia.karim@example.com | +92 300 0000007
+## Work Experience
+** Accounts Officer, Birchwood Foods, 2022 onwards
+- Records supplier invoices in QuickBooks.
+- Prepares the monthly bank reconciliation.
+** Accounts Assistant, Stonebridge Traders, 2015 - 17
+- Filed invoices and receipts.
+- Helped with the yearly stock count.
+** Cashier, Corner Lane Bakery
+- Handled cash and daily closing.
+## Education
+BCom, Eastgate College, 2014
+## Skills
+QuickBooks, Excel, Bank reconciliation, Invoicing"""
 
 
 def flowables(text: str) -> list[Flowable]:
@@ -300,7 +340,7 @@ def long_cv_text() -> str:
 
 
 def main() -> None:
-    """Write all six files."""
+    """Write all eight files."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     files = {
         "plain.pdf": one_column_pdf(PLAIN),
@@ -309,6 +349,8 @@ def main() -> None:
         "scanned.pdf": scanned_pdf(SCANNED),
         "long_six_pages.pdf": one_column_pdf(long_cv_text()),
         "linkedin_export.pdf": sidebar_pdf("", LINKEDIN_LEFT, LINKEDIN_RIGHT),
+        "career_switcher.pdf": one_column_pdf(CAREER_SWITCHER),
+        "unclear_dates.pdf": one_column_pdf(UNCLEAR_DATES),
     }
     for name, content in files.items():
         (OUTPUT_DIR / name).write_bytes(content)

@@ -1,8 +1,8 @@
 """What the job asks for: the Analyst's structured reading of a job description."""
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Requirement(BaseModel):
@@ -51,3 +51,26 @@ class JobProfile(BaseModel):
     must_have: list[Requirement] = Field(description="Required, most important first.")
     nice_to_have: list[Requirement] = Field(description="Optional, most important first.")
     keywords: list[str] = Field(description="All important terms, for the ATS score.")
+
+    def requirements(self) -> list[Requirement]:
+        """List every requirement, must-haves first.
+
+        Returns:
+            Must-have and nice-to-have requirements in one list.
+        """
+        return [*self.must_have, *self.nice_to_have]
+
+    @model_validator(mode="after")
+    def check_unique_requirement_ids(self) -> Self:
+        """Reject duplicate ids: gaps and interview slots refer to them.
+
+        Returns:
+            The validated job profile.
+
+        Raises:
+            ValueError: If two requirements share an id.
+        """
+        ids = [requirement.id for requirement in self.requirements()]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Requirement ids must be unique across must_have and nice_to_have")
+        return self

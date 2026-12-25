@@ -1,0 +1,34 @@
+{
+  "id": "a06_unclear_dates",
+  "title": "Career break and dates the candidate cannot remember",
+  "tags": [
+    "unclear_dates"
+  ],
+  "jd": "Office Administrator - Silver Birch Architects, Islamabad\n\nWe are looking for a reliable person to keep our office of 25 people running.\n\nYou should have\n- Experience in office administration\n- Good knowledge of Microsoft Word and Excel\n- Experience in arranging meetings and travel\n- Friendly and professional on the phone\n\nIt would be a plus if you have\n- Basic bookkeeping\n- Experience with ordering office supplies",
+  "expected_fit": "partial",
+  "absent": [
+    "bookkeeping"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Rabia Anwar",
+      "email": "rabia.anwar@example.com",
+      "phone": "+92 300 0000106",
+      "location": "Islamabad, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I was an Office Assistant at Delta Survey Group; I started in 2014 and I do not remember the month.",
+      "I left Delta Survey Group around 2018, I am not sure of the exact date.",
+      "After that I took a career break and did not work.",
+      "Since September 2025 I work part-time as a Receptionist at Summit Clinics.",
+      "At Summit Clinics I answer the phone and book appointments for four doctors.",
+      "At Delta Survey Group I ordered office supplies and arranged meetings.",
+      "I never arranged travel.",
+      "I use Microsoft Word well and Excel for simple lists.",
+      "I have never done bookkeeping.",
+      "I have an Intermediate certificate in Commerce; I do not want to give the year."
+    ],
+    "style": "cooperative"
+  }
+}

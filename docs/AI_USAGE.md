@@ -6,7 +6,7 @@ How AI tools were used to build this project.
 
 | Tool | Used for |
 | --- | --- |
-| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phase 1) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
+| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 and 2) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
 
 ## How I worked
 
@@ -23,3 +23,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | --- | --- |
 | 0 — Scaffold and skeleton deploy | `docs/ai-logs/scafolding-phase-00.md` |
 | 1 — Schemas, LLM helper and parsing | `docs/ai-logs/phase-01.md` |
+| 2 — The Analyst agent | `docs/ai-logs/analyst-agent-phase-02.md` |

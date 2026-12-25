@@ -77,6 +77,9 @@ verify).
 | Structured outputs | Pydantic v2 models for every agent output, through the API's JSON-schema mode | Next agent never parses free text; bad output fails validation and is retried once with the error, then 503 | JSON in prompts without validation; a forced tool call (LangChain's default, but Sonnet 5.5 does not support forcing) |
 | Text extraction | PyMuPDF for PDF (block order handles two-column layouts), python-docx for DOCX including tables, Claude vision for scanned pages | Local and fast; vision only for the rare scanned CV | Tesseract (system package, weak on columns), resume-parsing APIs (banned) |
 | Interview strategy | Slot filling from the `JobProfile` (see Interview strategy) | Questions only about this job; clear stop rule | Fixed questionnaire |
+| Quotes in Path B | The model answers with line numbers (at most 5 lines per fact); code copies those lines as the quote and checks that the fact's value stands on them as whole words | A quote cannot be made up, and the answer is much shorter: a six-page CV has over 200 facts | The model types each quote and code compares it (longer output, more retries) |
+| Checks beyond the schema | `structured(..., check=...)`: the step's own rules share the single validation retry. After it, an unproven CV fact is dropped and counted in the log; an inconsistent gap report fails with 503 | Pydantic checks the shape, not whether a value is in the CV. A dropped fact can be added at profile review; a requirement missing from the report would go unnoticed | Failing the whole CV for one bad fact; keeping unproven facts |
+| Output limit | 24,000 tokens per call | Listing the facts of a six-page CV took 12,000–14,400 tokens and 36–43 s. Only used tokens are paid for. At that speed the 60 s timeout is the real limit: roughly 20,000 tokens, about 8 dense pages | 16,000 (too close); reading long CVs in two halves (faster, but a job split across the halves must be joined again) |
 | Fact grouping and draft shape | Each fact has an `entry_id` (`exp1`) tying together one job's employer, title, dates and achievements; the Writer's `CVDraft` holds only that id plus bullets, and code copies employer, title, dates and degree from the facts | The Writer has no field in which to change them; layer 1 still checks the bullet text | The Writer outputs the whole CV (every name and date must then be compared again) |
 | Contact details | `ContactInfo`, separate from the facts | The Writer and Fact-Checker do not need a phone number, so prompts leave it out | Contact details as ordinary facts |
 | Truthfulness | Fact IDs on every claim + deterministic checks + LLM entailment check (see No-invention method) | Two independent layers; rules catch numbers and names exactly, the LLM catches meaning | LLM check alone, rules alone |
@@ -111,7 +114,7 @@ Interview efficiency is measured in the evaluation: questions asked, share of th
 
 Every line of the CV must point to a stored fact, and two independent layers check that it does. A claim that still fails after two rewrites is removed and reported, never kept.
 
-1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section` or `interview`), the section or question ID, and the exact quote it came from.
+1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section` or `interview`), the section or question ID, and the exact quote it came from. In Path B code copies the quote from the CV lines the model points to, and drops a fact whose value is not on those lines.
 2. **Writer cites facts:** every bullet, skill and summary sentence in the `CVDraft` lists the `fact_ids` it uses. A claim with no IDs is invalid output.
 3. **Layer 1 — code checks (no LLM):**
    - every cited fact ID exists in the confirmed profile;
@@ -121,10 +124,12 @@ Every line of the CV must point to a stored fact, and two independent layers che
    - no protected attributes (age, religion, marital status, photo) unless the user added them.
 4. **Layer 2 — Fact-Checker LLM:** sees only the claim and its cited facts, not the Writer’s prompt or reasoning, and answers: supported, unsupported or overstated, with a reason. “Overstated” catches inflated wording such as “led” when the fact says “took part in”.
 5. **Rewrite loop:** failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
-6. **Weak match stays honest:** the Analyst’s `FitAssessment` (strong, partial, weak) is shown to the user, and the Fact-Checker rejects summary sentences that claim a fit the facts do not support.
+6. **Weak match stays honest:** the Analyst’s `FitAssessment` is shown to the user, and the Fact-Checker rejects summary sentences that claim a fit the facts do not support.
 7. **Visible verdicts:** every verdict is stored and shown in the Agent Activity panel, including rejected claims.
 
 Tests plant fabrications (a fake employer, an invented percentage, an upgraded title) and require the Fact-Checker to reject each one. Fabrication rate is the first metric in EVAL.md, and any slip is reported there.
+
+**Gap analysis rules.** Every requirement gets exactly one status: *matched* (the facts show it, including the years or level asked for), *transferable* (something close) or *missing*. A gap is *plausible* when somebody with this work history could well have the skill and not have written it down (Docker user, job asks for Kubernetes); only plausible gaps become interview questions. Fit is **strong** when no must-have is missing and at most one is only transferable, **weak** when most must-haves or the core experience are missing, **partial** otherwise. The gap step receives today's date, because a model cannot otherwise count the years of a job that lasts until "Present", and it never receives contact details. Known limit: the level of a skill is a judgement, so plain "Excel" is sometimes accepted for "Advanced Excel".
 
 ## 7. API, state, sessions and guardrails
 
@@ -196,6 +201,11 @@ Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no
 
 - Golden set: 16 synthetic cases (8 Path A with hidden fact sheets, 8 Path B CV + JD), including a
   career switcher, junior → senior, weak match, CV with gaps/unclear dates, two-column and scanned CVs.
+  Each case is a JSON file checked by `evals/golden.py`. Its answer key holds the expected fit, the skills
+  the candidate does **not** have (one of them on the finished CV is a fabrication) and, for Path B, the
+  employers, titles, dates and degrees that must survive.
+- The gap prompt was adjusted while looking at the Path B cases, so agreement on fit there is not an
+  independent measurement; EVAL.md must say so.
 - Metrics: fabrication rate (target 0%), fact preservation, keyword coverage (before/after),
   interview efficiency, CV quality (OpenAI judge, checked against 12 of my own labels), cost and latency.
 - Configurations: multi-agent, single-agent baseline, multi-agent without Fact-Checker. Winner chosen

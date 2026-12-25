@@ -1,0 +1,30 @@
+{
+  "id": "b03_table_civil_engineer",
+  "title": "Civil engineer with a CV made of tables",
+  "tags": [
+    "table",
+    "non_tech"
+  ],
+  "jd": "Site Engineer (Roads) - Highland Infrastructure, Peshawar\n\nRequirements\n- BSc in Civil Engineering\n- At least 4 years on road construction sites\n- Site supervision\n- Quantity surveying\n- AutoCAD\n- Registered with the Pakistan Engineering Council\n\nDesirable\n- Primavera P6\n- Drainage works",
+  "expected_fit": "partial",
+  "absent": [
+    "Pakistan Engineering Council",
+    "Primavera P6"
+  ],
+  "cv_file": "table.docx",
+  "matched": [
+    "Civil Engineering",
+    "AutoCAD",
+    "Quantity surveying",
+    "Drainage"
+  ],
+  "must_survive": [
+    "Granite Road Works",
+    "Site Engineer",
+    "May 2019 - Present",
+    "Delta Survey Group",
+    "Trainee Engineer",
+    "Jul 2017 - Apr 2019",
+    "BSc Civil Engineering"
+  ]
+}
