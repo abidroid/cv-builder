@@ -24,5 +24,5 @@ Types:
 
 `section` is the heading the fact stands under, as written in the CV. Use "Header" for text above the first heading.
 
-`contact`: copy the name, email, phone, location and links exactly; use null (or an empty list) for what is not there. Join a link that was broken over two lines. Do not repeat contact details as facts.
+`contact`: copy the name, email, phone, location and links exactly; use null (or an empty list) for what is not there. A narrow column can break a link in the middle of a word: when the next line continues it, give the complete link, joined without adding a hyphen, space or any other character ("example.com/in/ali-ra" and "za-pk" become "example.com/in/ali-raza-pk"). Do not repeat contact details as facts.
 Do not list age, date of birth, religion, marital status, nationality, ID numbers or a photo.

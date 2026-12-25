@@ -8,6 +8,7 @@ right shape.
 
 import json
 import logging
+from datetime import date
 
 from app.agents.prompt_loader import load_prompt
 from app.config import settings
@@ -226,12 +227,16 @@ def _find_cv_problems(cv: ExtractedCV, lines: list[str]) -> list[str]:
     return problems
 
 
-async def analyse_gaps(job: JobProfile, profile: CandidateProfile, llm: StructuredLLM) -> GapReport:
+async def analyse_gaps(
+    job: JobProfile, profile: CandidateProfile, today: date, llm: StructuredLLM
+) -> GapReport:
     """Compare the candidate's facts with every requirement of the job.
 
     Args:
         job: Result of `analyse_job`.
         profile: Result of `parse_cv`.
+        today: A model does not know the date, so it could not count the years of
+            a job that lasts until "Present".
         llm: The Analyst's model (Haiku).
 
     Returns:
@@ -250,6 +255,7 @@ async def analyse_gaps(job: JobProfile, profile: CandidateProfile, llm: Structur
             include={"role", "seniority", "must_have", "nice_to_have"}, indent=1
         ),
         "candidate_facts": _facts_for_prompt(profile),
+        "today": today.isoformat(),
     }
     report = await llm.structured(GapReport, load_prompt("analyst_gap"), inputs, check=check)
     if check(report):

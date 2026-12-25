@@ -4,6 +4,7 @@ The fake plays a model that makes mistakes; the tests prove that code catches th
 """
 
 import logging
+from datetime import date
 
 import pytest
 
@@ -15,6 +16,7 @@ from app.schemas.job import JobProfile, Requirement
 from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, ExtractedFact, Fact
 from app.truth import contains_verbatim
 
+TODAY = date(2026, 12, 25)
 JD = "Data Analyst wanted. You need 3+ years of SQL. Power BI is a plus."
 
 CV = """\
@@ -244,17 +246,18 @@ GOOD_REPORT = report(gap("r1", "matched", "f1"), gap("r2", "missing", plausible=
 async def test_consistent_gap_report_is_returned() -> None:
     llm = FakeLLM(GOOD_REPORT)
 
-    assert await analyse_gaps(job_profile(), candidate(), llm) == GOOD_REPORT
+    assert await analyse_gaps(job_profile(), candidate(), TODAY, llm) == GOOD_REPORT
     assert llm.calls[0].prompt == "analyst_gap.v1"
 
 
 async def test_gap_step_never_sees_contact_details() -> None:
     llm = FakeLLM(GOOD_REPORT)
 
-    await analyse_gaps(job_profile(), candidate(), llm)
+    await analyse_gaps(job_profile(), candidate(), TODAY, llm)
 
     sent = " ".join(llm.received[0].values())
     assert "SQL" in sent
+    assert "2026-12-25" in sent
     for private in ("Sana", "sana@example.com", "Lahore"):
         assert private not in sent
 
@@ -281,7 +284,10 @@ async def test_gap_step_never_sees_contact_details() -> None:
     ],
 )
 async def test_inconsistent_gap_report_is_retried_then_fails(bad: GapReport) -> None:
-    assert await analyse_gaps(job_profile(), candidate(), FakeLLM(bad, GOOD_REPORT)) == GOOD_REPORT
+    assert (
+        await analyse_gaps(job_profile(), candidate(), TODAY, FakeLLM(bad, GOOD_REPORT))
+        == GOOD_REPORT
+    )
 
     with pytest.raises(LLMOutputError):
-        await analyse_gaps(job_profile(), candidate(), FakeLLM(bad, bad))
+        await analyse_gaps(job_profile(), candidate(), TODAY, FakeLLM(bad, bad))
