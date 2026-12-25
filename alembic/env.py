@@ -32,6 +32,23 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
+def include_name(name: str | None, type_: str, parent_names: dict[str, str | None]) -> bool:
+    """Hide LangGraph's checkpoint tables from autogenerate.
+
+    They are in our database but not in our models, so Alembic would think they
+    are left over and write a migration that drops them, with every session.
+
+    Args:
+        name: Name of the object found in the database.
+        type_: ``table``, ``index``, ``column``, ...
+        parent_names: Schema and table the object belongs to.
+
+    Returns:
+        False for the checkpoint tables, True for everything else.
+    """
+    return not (type_ == "table" and name is not None and name.startswith("checkpoint"))
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode: print the SQL instead of executing it.
 
@@ -57,7 +74,9 @@ def do_run_migrations(connection: Connection) -> None:
     Args:
         connection: A sync-style connection handed over by ``run_sync``.
     """
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection, target_metadata=target_metadata, include_name=include_name
+    )
 
     with context.begin_transaction():
         context.run_migrations()
