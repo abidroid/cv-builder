@@ -6,10 +6,19 @@ can be checked exactly, so an answer is never trusted just because it has the
 right shape.
 """
 
+import logging
+
 from app.agents.prompt_loader import load_prompt
+from app.config import settings
 from app.llm import StructuredLLM
 from app.schemas.job import JobProfile
-from app.truth import contains_verbatim
+from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, ExtractedFact, Fact
+from app.truth import contains_verbatim, normalise
+
+logger = logging.getLogger(__name__)
+
+# What PDF, Word and plain-text CVs put in front of a list item.
+_BULLETS = "•◦▪‣·*- \t"
 
 
 async def analyse_job(jd_text: str, llm: StructuredLLM) -> JobProfile:
@@ -57,3 +66,158 @@ def _keep_real_keywords(job: JobProfile, jd_text: str) -> JobProfile:
             "keywords": real(job.keywords),
         }
     )
+
+
+async def parse_cv(cv_text: str, llm: StructuredLLM) -> CandidateProfile:
+    """Turn a CV into facts, each with the exact words that prove it.
+
+    The model sees numbered lines and answers with line numbers; code copies the
+    quotes. A fact whose value is not on its lines is sent back once, then
+    dropped: no proof, no fact.
+
+    Args:
+        cv_text: The CV's text from `extract_text`.
+        llm: The Analyst's model (Haiku).
+
+    Returns:
+        The candidate's contact details and facts (``f1``, ``f2``, ...).
+
+    Raises:
+        UpstreamUnavailableError: If the model cannot be reached (503).
+        LLMOutputError: If the model gives no usable answer (503).
+    """
+    lines = [line.strip() for line in cv_text.splitlines() if line.strip()]
+    numbered = "\n".join(f"{number}: {line}" for number, line in enumerate(lines, start=1))
+    answer = await llm.structured(
+        ExtractedCV,
+        load_prompt("analyst_cv"),
+        {"cv": numbered},
+        check=lambda cv: _find_cv_problems(cv, lines),
+    )
+    proven = [fact for fact in answer.facts if _is_proven(fact, lines)]
+    if len(proven) < len(answer.facts):
+        # The number only: the facts themselves are private.
+        logger.warning("Dropped %d unproven CV facts", len(answer.facts) - len(proven))
+    return CandidateProfile(
+        contact=_keep_real_contact(answer.contact, lines),
+        facts=[_to_fact(f"f{n}", fact, lines) for n, fact in enumerate(proven, start=1)],
+    )
+
+
+def _copy_quote(fact: ExtractedFact, lines: list[str]) -> str:
+    """Copy the lines a fact points to.
+
+    Args:
+        fact: The model's answer, with 1-based line numbers.
+        lines: The CV's lines.
+
+    Returns:
+        The words on those lines without the bullet sign; empty if the numbers
+        are impossible or cover more than ``max_quote_lines``.
+    """
+    count = fact.last_line - fact.first_line + 1
+    if fact.first_line < 1 or fact.last_line > len(lines):
+        return ""
+    if not 1 <= count <= settings.max_quote_lines:
+        return ""
+    return " ".join(lines[fact.first_line - 1 : fact.last_line]).lstrip(_BULLETS)
+
+
+def _is_proven(fact: ExtractedFact, lines: list[str]) -> bool:
+    """Check that a fact's value really stands on the lines it cites.
+
+    Args:
+        fact: The model's answer.
+        lines: The CV's lines.
+
+    Returns:
+        True if the lines exist and contain the value. An empty value means "the
+        whole quote", which is true by definition.
+    """
+    quote = _copy_quote(fact, lines)
+    if not fact.value.strip():
+        return bool(quote)
+    return contains_verbatim(quote, fact.value)
+
+
+def _to_fact(fact_id: str, fact: ExtractedFact, lines: list[str]) -> Fact:
+    """Build the stored fact from a proven answer.
+
+    Args:
+        fact_id: Id given by code, so it is always unique.
+        fact: A fact that passed `_is_proven`.
+        lines: The CV's lines.
+
+    Returns:
+        The fact with its quote and source.
+    """
+    quote = _copy_quote(fact, lines)
+    return Fact(
+        id=fact_id,
+        type=fact.type,
+        value=fact.value.strip() or quote,
+        entry_id=fact.entry_id,
+        source="cv_section",
+        source_ref=fact.section,
+        quote=quote,
+    )
+
+
+def _in_cv(value: str, lines: list[str]) -> bool:
+    """Check that a contact detail stands in the CV.
+
+    Spaces are ignored because a narrow column can break a link over two lines.
+
+    Args:
+        value: Name, email, phone, location or link.
+        lines: The CV's lines.
+
+    Returns:
+        True if it is there.
+    """
+    squeezed = normalise(value).replace(" ", "")
+    return bool(squeezed) and squeezed in normalise(" ".join(lines)).replace(" ", "")
+
+
+def _keep_real_contact(contact: ContactInfo, lines: list[str]) -> ContactInfo:
+    """Empty every contact detail that is not in the CV.
+
+    Args:
+        contact: The model's answer.
+        lines: The CV's lines.
+
+    Returns:
+        Contact details that all come from the CV.
+    """
+
+    def real(value: str | None) -> str | None:
+        return value if value and _in_cv(value, lines) else None
+
+    return ContactInfo(
+        full_name=real(contact.full_name),
+        email=real(contact.email),
+        phone=real(contact.phone),
+        location=real(contact.location),
+        links=[link for link in contact.links if _in_cv(link, lines)],
+    )
+
+
+def _find_cv_problems(cv: ExtractedCV, lines: list[str]) -> list[str]:
+    """Describe every unproven part of the answer, so the model can correct it.
+
+    Args:
+        cv: The model's answer.
+        lines: The CV's lines.
+
+    Returns:
+        One sentence per problem; empty if everything is proven.
+    """
+    problems = [
+        f"{fact.type} '{fact.value}' is not on lines {fact.first_line}-{fact.last_line} "
+        f"(cite at most {settings.max_quote_lines} lines and copy the CV's exact words)."
+        for fact in cv.facts
+        if not _is_proven(fact, lines)
+    ]
+    if _keep_real_contact(cv.contact, lines) != cv.contact:
+        problems.append("A contact detail is not in the CV; copy it exactly or use null.")
+    return problems

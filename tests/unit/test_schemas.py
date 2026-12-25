@@ -8,13 +8,14 @@ from app.schemas.cv import Claim, CVDocument, CVDraft
 from app.schemas.gap import GapReport
 from app.schemas.interview import Question, Slot
 from app.schemas.job import JobProfile
-from app.schemas.profile import CandidateProfile, ContactInfo, Fact
+from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, Fact
 from app.schemas.state import CVState
 
 MODELS = [
     Fact,
     ContactInfo,
     CandidateProfile,
+    ExtractedCV,
     JobProfile,
     GapReport,
     Slot,

@@ -87,6 +87,9 @@ class Settings(BaseSettings):
     scan_dpi: int = 150
     # A page with fewer characters than this has no usable text layer.
     min_page_chars: int = 50
+    # Longest passage one fact may cite as proof. Without a limit, "the whole CV"
+    # would prove any combination of words in it.
+    max_quote_lines: int = 5
     jd_min_chars: int = 50
     jd_max_chars: int = 15_000
     jd_url_timeout_s: float = 10.0

@@ -111,3 +111,49 @@ class CandidateProfile(BaseModel):
         if duplicates:
             raise ValueError(f"Duplicate fact ids: {', '.join(duplicates)}")
         return self
+
+
+class ExtractedFact(BaseModel):
+    """What the model reports for one fact: where it stands, not what the text says.
+
+    There is no quote field. The model gives line numbers and code copies those
+    lines, so a quote cannot be made up. Code also adds the id and the source.
+    """
+
+    type: FactType = Field(description="Kind of fact.")
+    value: str = Field(
+        description="The fact in the CV's own words; empty if it is the whole of the cited lines."
+    )
+    entry_id: str | None = Field(
+        description="Job, course or project this belongs to, e.g. exp1, edu1, proj1; null if none."
+    )
+    section: str = Field(description="CV section heading; Header for text above the first one.")
+    first_line: int = Field(description="Number of the line where the fact starts.")
+    last_line: int = Field(description="Number of the line where it ends; often the same.")
+
+
+class ExtractedCV(BaseModel):
+    """The Analyst's raw reading of a CV, before code turns it into a profile."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "contact": CONTACT_EXAMPLE,
+                    "facts": [
+                        {
+                            "type": "title",
+                            "value": "Data Analyst",
+                            "entry_id": "exp1",
+                            "section": "Experience",
+                            "first_line": 6,
+                            "last_line": 6,
+                        }
+                    ],
+                }
+            ]
+        }
+    )
+
+    contact: ContactInfo
+    facts: list[ExtractedFact]
