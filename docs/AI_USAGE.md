@@ -6,7 +6,7 @@ How AI tools were used to build this project.
 
 | Tool | Used for |
 | --- | --- |
-| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phase 1) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
+| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 and 2) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
 
 ## How I worked
 

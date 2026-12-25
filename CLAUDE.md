@@ -107,6 +107,7 @@ app/
   observability.py        logging setup, request-id middleware, Langfuse handler with masking
 alembic/  alembic.ini
 evals/
+  golden.py               golden case models (GoldenCase, FactSheet) and loaders
   cases/                  golden cases: path_a/*.json (JD + hidden fact sheet), path_b/*.json (+ synthetic CV files)
   make_sample_cvs.py      generates the synthetic CV files in cases/path_b/files/
   simulated_candidate.py  answers only from the hidden fact sheet
