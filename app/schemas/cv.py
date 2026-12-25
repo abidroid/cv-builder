@@ -12,7 +12,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.profile import CONTACT_EXAMPLE, ContactInfo
 
-SectionName = Literal["summary", "experience", "education", "skills", "certifications", "languages"]
+SectionName = Literal[
+    "summary", "experience", "projects", "education", "skills", "certifications", "languages"
+]
 
 
 class Claim(BaseModel):
@@ -48,7 +50,7 @@ class Claim(BaseModel):
 class DraftEntry(BaseModel):
     """The Writer's bullets for one job, identified only by its entry id."""
 
-    entry_id: str = Field(description="entry_id of the job in the facts, e.g. exp1.")
+    entry_id: str = Field(description="entry_id used in the facts, e.g. exp1, proj1 or edu1.")
     bullets: list[Claim]
 
 
@@ -67,7 +69,7 @@ class CVDraft(BaseModel):
                             "change_reason": "",
                         }
                     ],
-                    "experience": [
+                    "entries": [
                         {
                             "entry_id": "exp1",
                             "bullets": [
@@ -90,7 +92,7 @@ class CVDraft(BaseModel):
     )
 
     summary: list[Claim] = Field(description="Summary, one claim per sentence.")
-    experience: list[DraftEntry]
+    entries: list[DraftEntry] = Field(description="Bullets per job, project or course.")
     skills: list[Claim] = Field(description="One skill or tool per claim.")
     section_order: list[SectionName] = Field(description="Sections, most relevant first.")
 
@@ -98,9 +100,9 @@ class CVDraft(BaseModel):
         """Collect every claim in the draft, whatever section it is in.
 
         Returns:
-            Summary, experience and skill claims in one list.
+            Summary sentences, bullets and skills in one list.
         """
-        bullets = [claim for entry in self.experience for claim in entry.bullets]
+        bullets = [claim for entry in self.entries for claim in entry.bullets]
         return [*self.summary, *bullets, *self.skills]
 
     @model_validator(mode="after")
@@ -134,6 +136,7 @@ class EducationEntry(BaseModel):
     degree: str
     institution: str
     dates: str
+    details: list[str]
 
 
 class CVDocument(BaseModel):
@@ -153,11 +156,13 @@ class CVDocument(BaseModel):
                             "bullets": ["Built weekly sales dashboards."],
                         }
                     ],
+                    "projects": [],
                     "education": [
                         {
                             "degree": "BSc Statistics",
                             "institution": "Example University",
                             "dates": "2016 - 2020",
+                            "details": [],
                         }
                     ],
                     "skills": ["SQL"],
@@ -172,6 +177,7 @@ class CVDocument(BaseModel):
     contact: ContactInfo
     summary: str
     experience: list[ExperienceEntry]
+    projects: list[str] = Field(description="One line per project statement.")
     education: list[EducationEntry]
     skills: list[str]
     certifications: list[str]

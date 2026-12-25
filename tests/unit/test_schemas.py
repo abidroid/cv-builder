@@ -9,6 +9,7 @@ from app.schemas.gap import GapReport
 from app.schemas.interview import Question, Slot
 from app.schemas.job import JobProfile
 from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, Fact
+from app.schemas.results import AtsReport, Change
 from app.schemas.state import CVState
 
 MODELS = [
@@ -24,6 +25,8 @@ MODELS = [
     CVDraft,
     CVDocument,
     FactCheckReport,
+    AtsReport,
+    Change,
     CVState,
 ]
 

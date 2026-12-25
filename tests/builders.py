@@ -1,5 +1,6 @@
-"""Small builders shared by the interview and graph tests."""
+"""Small builders shared by the tests."""
 
+from app.schemas.cv import Claim, CVDraft, DraftEntry
 from app.schemas.gap import FitAssessment, GapItem, GapReport
 from app.schemas.interview import (
     AnsweredFact,
@@ -10,7 +11,7 @@ from app.schemas.interview import (
     Slot,
 )
 from app.schemas.job import JobProfile, Requirement
-from app.schemas.profile import CandidateProfile, ContactInfo
+from app.schemas.profile import CandidateProfile, ContactInfo, Fact, FactType
 from app.schemas.state import CVState
 
 NO_CONTACT = ContactInfo(full_name=None, email=None, phone=None, location=None, links=[])
@@ -92,4 +93,59 @@ def reading(
             "covered_slot_ids": list(covered),
             "follow_up": follow_up,
         }
+    )
+
+
+def make_fact(number: int, kind: FactType, value: str, entry_id: str | None = None) -> Fact:
+    """Build a fact read from a CV; its quote is its value."""
+    return Fact(
+        id=f"f{number}",
+        type=kind,
+        value=value,
+        entry_id=entry_id,
+        source="cv_section",
+        source_ref="Experience",
+        quote=value,
+    )
+
+
+def make_profile() -> CandidateProfile:
+    """Build a confirmed profile with two jobs, a degree, a project and two tools."""
+    return CandidateProfile(
+        contact=NO_CONTACT.model_copy(
+            update={"full_name": "Sana Example", "email": "sana@example.com"}
+        ),
+        facts=[
+            make_fact(1, "title", "Data Analyst", "exp1"),
+            make_fact(2, "employer", "Northwind Retail", "exp1"),
+            make_fact(3, "date", "Mar 2021 - Present", "exp1"),
+            make_fact(4, "achievement", "Made weekly Power BI dashboards for 12 stores", "exp1"),
+            make_fact(5, "tool", "Power BI"),
+            make_fact(6, "employer", "Blue Harbor Foods", "exp2"),
+            make_fact(7, "achievement", "Helped with the yearly stock count", "exp2"),
+            make_fact(8, "degree", "BSc Statistics", "edu1"),
+            make_fact(9, "institution", "Example University", "edu1"),
+            make_fact(10, "tool", "Excel"),
+            make_fact(11, "achievement", "Weather app that shows rain warnings", "proj1"),
+            make_fact(12, "achievement", "Careful analyst who likes clear reports"),
+        ],
+    )
+
+
+def claim(claim_id: str, text: str, *fact_ids: str, reason: str = "") -> Claim:
+    """Build one claim."""
+    return Claim(id=claim_id, text=text, fact_ids=list(fact_ids), change_reason=reason)
+
+
+def make_draft(
+    summary: list[Claim] | None = None,
+    entries: list[DraftEntry] | None = None,
+    skills: list[Claim] | None = None,
+) -> CVDraft:
+    """Build a draft; parts that are not given stay empty."""
+    return CVDraft(
+        summary=summary or [],
+        entries=entries or [],
+        skills=skills or [],
+        section_order=["summary", "experience", "skills", "education"],
     )
