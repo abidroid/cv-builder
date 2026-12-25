@@ -49,8 +49,9 @@ class Settings(BaseSettings):
     # so effort is the setting that trades quality for cost and speed.
     effort_sonnet: Effort = "medium"
     effort_haiku: Effort = "low"
-    # Room for thinking plus the longest answer (a full CV transcription or draft).
-    llm_max_output_tokens: int = 16_000
+    # Room for thinking plus the longest answer: listing the facts of a six-page CV
+    # took up to 14,400 tokens. Only tokens really used are paid for.
+    llm_max_output_tokens: int = 24_000
     # Only the evaluation judge uses OpenAI, so the API runs without it.
     openai_api_key: SecretStr | None = None
     judge_model: str | None = None

@@ -19,8 +19,8 @@ Judge only by the facts. Do not assume a skill because of a job title. A general
 `reason`: one plain sentence naming the evidence, or what is absent.
 
 `assessment.fit`:
-- `strong`: nearly all must-have requirements are matched, and the experience is at the level the job asks for.
-- `partial`: the core of the job is covered, but some must-haves are missing or only transferable, or the level is lower than asked.
+- `strong`: no must-have is missing, and at most one is only transferable.
+- `partial`: everything between strong and weak.
 - `weak`: most must-haves are missing, or the core experience of the job is absent.
 Nice-to-haves never change the fit by themselves. If the job lists no must-haves, judge by how close the candidate's past work is to the role.
 Do not be kind: a weak match must be called weak.
