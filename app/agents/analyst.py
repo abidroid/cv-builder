@@ -6,11 +6,10 @@ can be checked exactly, so an answer is never trusted just because it has the
 right shape.
 """
 
-import json
 import logging
 from datetime import date
 
-from app.agents.prompt_loader import load_prompt
+from app.agents.prompt_loader import facts_for_prompt, load_prompt
 from app.config import settings
 from app.exceptions import LLMOutputError
 from app.llm import StructuredLLM
@@ -254,7 +253,7 @@ async def analyse_gaps(
         "job": job.model_dump_json(
             include={"role", "seniority", "must_have", "nice_to_have"}, indent=1
         ),
-        "candidate_facts": _facts_for_prompt(profile),
+        "candidate_facts": facts_for_prompt(profile),
         "today": today.isoformat(),
     }
     report = await llm.structured(GapReport, load_prompt("analyst_gap"), inputs, check=check)
@@ -263,21 +262,6 @@ async def analyse_gaps(
         # user would never learn about that gap.
         raise LLMOutputError()
     return report
-
-
-def _facts_for_prompt(profile: CandidateProfile) -> str:
-    """List the facts without contact details, quotes or sources.
-
-    Args:
-        profile: The candidate.
-
-    Returns:
-        One JSON object per line with id, type, value and entry_id.
-    """
-    return "\n".join(
-        json.dumps(fact.model_dump(include={"id", "type", "value", "entry_id"}), ensure_ascii=False)
-        for fact in profile.facts
-    )
 
 
 def _find_gap_problems(report: GapReport, job: JobProfile, profile: CandidateProfile) -> list[str]:

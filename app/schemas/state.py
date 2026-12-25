@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.schemas.checks import FactCheckReport
 from app.schemas.cv import CVDocument, CVDraft
 from app.schemas.gap import GapReport
-from app.schemas.interview import Question, Slot
+from app.schemas.interview import Exchange, Question, Slot
 from app.schemas.job import JobProfile
 from app.schemas.profile import CandidateProfile
 
@@ -44,7 +44,11 @@ class CVState(BaseModel):
 
     # Gather (the counters enforce the loop limits in config)
     slots: list[Slot] = []
-    current_question: Question | None = None
+    current_question: Question | None = Field(
+        default=None, description="Waiting for an answer; null before and after the interview."
+    )
+    last_answer: str = Field(default="", description="The answer being read now.")
+    history: list[Exchange] = []
     questions_asked: int = 0
     offtopic_in_a_row: int = 0
 

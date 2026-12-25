@@ -5,10 +5,13 @@ an improved prompt becomes v2, so logged results can always be traced back to
 the exact wording that produced them.
 """
 
+import json
 import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+
+from app.schemas.profile import CandidateProfile
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 
@@ -53,6 +56,21 @@ def load_prompt(name: str, version: int = 1) -> Prompt:
     """
     path = PROMPTS_DIR / f"{name}.v{version}.md"
     return Prompt(name=name, version=version, text=path.read_text(encoding="utf-8").strip())
+
+
+def facts_for_prompt(profile: CandidateProfile) -> str:
+    """List the facts without contact details, quotes or sources.
+
+    Args:
+        profile: The candidate.
+
+    Returns:
+        One JSON object per line with id, type, value and entry_id.
+    """
+    return "\n".join(
+        json.dumps(fact.model_dump(include={"id", "type", "value", "entry_id"}), ensure_ascii=False)
+        for fact in profile.facts
+    )
 
 
 def wrap_inputs(inputs: dict[str, str]) -> str:
