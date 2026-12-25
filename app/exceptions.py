@@ -75,6 +75,14 @@ class NoReadableTextError(DomainError):
     default_message = "No readable text found. Please upload a text PDF or DOCX."
 
 
+class NotAJobDescriptionError(DomainError):
+    """The Analyst found that the text is not a job description."""
+
+    status_code = 400
+    code = "not_a_job_description"
+    default_message = "This text does not look like a job description. Please paste a job posting."
+
+
 class JobUrlError(DomainError):
     """The job posting could not be read from the given link."""
 

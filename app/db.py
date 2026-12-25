@@ -1,4 +1,4 @@
-"""Async database setup for Neon PostgreSQL: engine, session factory, Base, get_db().
+"""Async database setup for Neon PostgreSQL: engine, sessions, LangGraph checkpointer.
 
 Driver: psycopg 3 (``postgresql+psycopg://``). It is the same driver the
 LangGraph Postgres checkpointer needs, so the app uses one driver, and it
@@ -7,8 +7,14 @@ accepts Neon's ``?sslmode=require`` query string as-is.
 
 import logging
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from psycopg import AsyncConnection
+from psycopg.rows import DictRow, dict_row
+from psycopg_pool import AsyncConnectionPool
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import InterfaceError, OperationalError
 from sqlalchemy.ext.asyncio import (
@@ -28,6 +34,7 @@ from tenacity import (
 
 from app.config import settings
 from app.exceptions import UpstreamUnavailableError
+from app.schemas.state import CHECKPOINTED_TYPES
 
 logger = logging.getLogger(__name__)
 
@@ -134,3 +141,55 @@ async def get_db() -> AsyncIterator[AsyncSession]:
     """
     async with SessionLocal() as session:
         yield session
+
+
+def checkpoint_serializer() -> JsonPlusSerializer:
+    """Build the serializer that turns a saved state back into our Pydantic objects.
+
+    Returns:
+        A serializer that rebuilds the types in ``CHECKPOINTED_TYPES`` only.
+    """
+    return JsonPlusSerializer(allowed_msgpack_modules=CHECKPOINTED_TYPES)
+
+
+@asynccontextmanager
+async def open_checkpointer(database_url: str) -> AsyncIterator[AsyncPostgresSaver]:
+    """Open the store where LangGraph saves every session's state.
+
+    It has its own pool because LangGraph uses psycopg directly, not SQLAlchemy.
+
+    Args:
+        database_url: Neon connection string (any ``postgresql://`` form).
+
+    Yields:
+        A checkpointer whose tables exist. The pool closes when the block ends.
+    """
+    # psycopg wants a plain "postgresql://" address without SQLAlchemy's driver name.
+    conninfo = (
+        to_psycopg_url(database_url)
+        .set(drivername="postgresql")
+        .render_as_string(hide_password=False)
+    )
+    pool: AsyncConnectionPool[AsyncConnection[DictRow]] = AsyncConnectionPool(
+        conninfo,
+        # Keep nothing open while idle: Neon suspends and drops idle connections.
+        min_size=0,
+        max_size=5,
+        # Test a connection before use, and never keep one longer than 5 minutes
+        # (the same rules as the SQLAlchemy engine above).
+        check=AsyncConnectionPool.check_connection,
+        max_lifetime=300,
+        open=False,
+        kwargs={
+            # LangGraph needs these: each statement is saved at once, and rows are dicts.
+            "autocommit": True,
+            "row_factory": dict_row,
+            "prepare_threshold": 0,
+            "connect_timeout": CONNECT_TIMEOUT_S,
+        },
+    )
+    async with pool:
+        checkpointer = AsyncPostgresSaver(pool, serde=checkpoint_serializer())
+        # Creates LangGraph's own tables the first time, then does nothing.
+        await checkpointer.setup()
+        yield checkpointer
