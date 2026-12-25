@@ -47,3 +47,25 @@ the server, so the setup is reproducible and reviewed like code (M17). The servi
 - **First deploy (22 Dec):** `alembic upgrade head` printed no "Running upgrade" because the
   `users` migration was already applied; `HEAD / -> 404` is Render's port check (harmless);
   `/health` answered 200 in 36–64 ms. The frontend static site is enabled in Phase 6.
+
+## Phase 1 — Schemas, LLM helper and parsing
+
+**1. Why does every agent return a Pydantic object instead of text?**
+It is better for validation. For example, a bullet with an empty `fact_ids` list is rejected and
+Claude gets one retry.
+_Added in review:_ if the retry also fails, the user gets a 503. The next step can use the fields
+directly instead of searching through text. The limit: Pydantic checks the shape of an answer, not
+whether it is true, so the Fact-Checker is still needed.
+
+**2. How does the parser keep a two-column CV in reading order?**
+It finds the gap between the columns, then reads left, then right.
+_Added in review:_ a PDF stores pieces of text with positions, so reading only top to bottom mixes
+the columns. Full-width text (a name or heading) ends a section: left, then right, then that text,
+then start again below it. Each side needs at least 15% of the page's text, so right-aligned dates
+are not mistaken for a column.
+
+**3. Why are scanned pages sent to vision one at a time?**
+To save memory, because each page becomes a big image.
+_Added in review:_ the server has 512 MB and one A4 page at 150 DPI is about 6.5 MB of raw pixels.
+One unreadable page also does not spoil the others. The trade-off is speed, which is one reason for
+the limit of 10 scanned pages.
