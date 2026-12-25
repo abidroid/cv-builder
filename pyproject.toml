@@ -59,6 +59,11 @@ convention = "google"
 # the migration message, which has no closing period.
 "alembic/versions/**" = ["D415"]
 
+[[tool.mypy.overrides]]
+# These libraries ship without type hints; without this, every import is an error.
+module = ["lxml.*", "reportlab.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"

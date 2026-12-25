@@ -77,6 +77,7 @@ def test_failed_returns_only_unsupported_and_overstated_verdicts() -> None:
 
 def test_state_survives_a_json_round_trip() -> None:
     # The checkpointer saves and reloads the state between interview turns.
-    state = CVState(session_id="s", path="B", jd_text="jd", cv_text="cv", job=example(JobProfile))
+    job = JobProfile.model_validate(example(JobProfile))
+    state = CVState(session_id="s", path="B", jd_text="jd", cv_text="cv", job=job)
 
     assert CVState.model_validate_json(state.model_dump_json()) == state

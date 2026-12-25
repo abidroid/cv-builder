@@ -1,10 +1,12 @@
 """The LLM helper: retries, errors, usage records and the test double."""
 
 from types import SimpleNamespace
+from typing import cast
 
 import anthropic
 import httpx2
 import pytest
+from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage
 
 from app.agents.prompt_loader import Prompt, load_prompt, wrap_inputs
@@ -50,6 +52,11 @@ class StubChat:
         return SimpleNamespace(ainvoke=ainvoke)
 
 
+def stub_client(chat: StubChat) -> LLMClient:
+    """Build a client around the stub; the cast tells type checkers it is deliberate."""
+    return LLMClient(cast(ChatAnthropic, chat))
+
+
 async def test_fake_llm_returns_a_valid_job_profile() -> None:
     llm = FakeLLM(JOB)
 
@@ -61,7 +68,7 @@ async def test_fake_llm_returns_a_valid_job_profile() -> None:
 
 
 async def test_valid_output_is_returned_and_usage_recorded() -> None:
-    client = LLMClient(StubChat(reply(JOB)))
+    client = stub_client(StubChat(reply(JOB)))
 
     result = await client.structured(JobProfile, PROMPT, {"job_description": "text"})
 
@@ -74,7 +81,7 @@ async def test_valid_output_is_returned_and_usage_recorded() -> None:
 
 async def test_invalid_output_is_retried_once_with_the_error() -> None:
     chat = StubChat(reply(None), reply(JOB))
-    client = LLMClient(chat)
+    client = stub_client(chat)
 
     assert await client.structured(JobProfile, PROMPT, {"job_description": "text"}) == JOB
     assert "role: Field required" in chat.sent[1][-1].content
@@ -85,7 +92,7 @@ async def test_invalid_output_twice_fails() -> None:
     chat = StubChat(reply(None), reply(None))
 
     with pytest.raises(LLMOutputError) as caught:
-        await LLMClient(chat).structured(JobProfile, PROMPT, {})
+        await stub_client(chat).structured(JobProfile, PROMPT, {})
 
     assert caught.value.status_code == 503
     assert chat.replies == []
@@ -96,7 +103,7 @@ async def test_refused_or_cut_off_answer_fails_without_retry(stop_reason: str) -
     chat = StubChat(reply(None, stop_reason))
 
     with pytest.raises(LLMOutputError):
-        await LLMClient(chat).structured(JobProfile, PROMPT, {})
+        await stub_client(chat).structured(JobProfile, PROMPT, {})
 
     assert len(chat.sent) == 1
 
@@ -105,7 +112,7 @@ async def test_timeout_becomes_503() -> None:
     timeout = anthropic.APITimeoutError(httpx2.Request("POST", "https://api.test"))
 
     with pytest.raises(UpstreamUnavailableError) as caught:
-        await LLMClient(StubChat(timeout)).structured(JobProfile, PROMPT, {})
+        await stub_client(StubChat(timeout)).structured(JobProfile, PROMPT, {})
 
     assert caught.value.status_code == 503
 
