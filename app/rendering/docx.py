@@ -83,4 +83,7 @@ def _style_document(word, look: Template) -> None:  # noqa: ANN001  # docx has n
             fonts = style.element.rPr.rFonts
             for attribute in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
                 fonts.attrib.pop(qn(attribute), None)
+    # Word draws a line under its Title style; the PDF has none.
+    title = word.styles["Title"].element.pPr
+    title.remove(title.find(qn("w:pBdr")))
     word.styles["Heading 1"].paragraph_format.space_before = Pt(look.section_gap)
