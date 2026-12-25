@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     max_followups_per_slot: int = 2
     max_offtopic_in_a_row: int = 3
     max_rewrites: int = 2
+    # Together these keep a CV within two pages (proven in tests/test_rendering.py).
+    max_bullets_per_entry: int = 6
+    max_bullets_total: int = 20
     max_upload_mb: int = 5
     # A DOCX is a zip: refuse one that would unpack to far more than it weighs.
     max_docx_unpacked_mb: int = 50
