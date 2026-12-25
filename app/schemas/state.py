@@ -60,3 +60,19 @@ class CVState(BaseModel):
     # Results
     original_document: CVDocument | None = Field(default=None, description="Path B only.")
     document: CVDocument | None = None
+
+
+# The types a saved state may contain. A checkpoint names the class to rebuild, so
+# only these are allowed: a tampered row cannot make us load anything else.
+# A new type in `CVState` must be added here.
+CHECKPOINTED_TYPES: list[type[BaseModel]] = [
+    JobProfile,
+    CandidateProfile,
+    GapReport,
+    Slot,
+    Question,
+    Exchange,
+    CVDraft,
+    FactCheckReport,
+    CVDocument,
+]
