@@ -1,9 +1,26 @@
-"""Every loop must end on its own: questions, follow-ups and off-topic turns."""
+"""Every loop must end on its own: questions, follow-ups, off-topic turns, rewrites."""
 
+import logging
+
+import pytest
+from langgraph.types import Command
+
+from app.agents.writer import RewrittenClaims
 from app.config import settings
 from app.llm import FakeLLM
+from app.schemas.cv import CVDraft, DraftEntry
 from app.schemas.state import CVState
-from tests.builders import JD, make_job, make_plan, reading, tool
+from tests.builders import (
+    JD,
+    claim,
+    judge,
+    make_draft,
+    make_job,
+    make_plan,
+    make_profile,
+    reading,
+    tool,
+)
 from tests.conftest import GraphHarness
 
 START = CVState(session_id="t", path="A", jd_text=JD)
@@ -76,3 +93,71 @@ async def test_a_good_answer_resets_the_off_topic_count(harness: type[GraphHarne
 
     assert state.offtopic_in_a_row == 1
     assert state.current_question.id == "q2"
+
+
+# --- Writer and Fact-Checker ---------------------------------------------------
+
+
+def draft_with_bad_claim() -> CVDraft:
+    """Build a draft with one good claim and one that inflates its fact."""
+    return make_draft(
+        summary=[claim("c1", "Data analyst in retail.", "f1")],
+        entries=[DraftEntry(entry_id="exp2", bullets=[claim("c2", "Led the count.", "f7")])],
+    )
+
+
+async def write(harness: type[GraphHarness], *answers: object) -> GraphHarness:
+    """Skip the interview, confirm a profile and let the Writer start."""
+    run = harness(FakeLLM(make_job()), FakeLLM(make_plan("s4"), draft_with_bad_claim(), *answers))
+    await run.send(START)
+    for _ in range(5):
+        await run.answer("skip")
+    await run.send(Command(resume=make_profile().model_dump()))
+    return run
+
+
+async def test_claim_that_keeps_failing_is_dropped_after_two_rewrites(
+    harness: type[GraphHarness], caplog: pytest.LogCaptureFixture
+) -> None:
+    second = RewrittenClaims(claims=[claim("c2", "Managed the count.", "f7")])
+    third = RewrittenClaims(claims=[claim("c2", "Ran the count.", "f7")])
+    with caplog.at_level(logging.WARNING):
+        run = await write(
+            harness,
+            judge(c1="supported", c2="overstated"),
+            second,
+            judge(c2="overstated"),
+            third,
+            judge(c2="overstated"),
+        )
+    state = await run.state()
+
+    assert await run.waiting_in() == ()
+    assert state.rewrites == settings.max_rewrites == 2
+    assert state.document.summary == "Data analyst in retail."
+    assert state.document.experience[1].bullets == []
+    assert [(r.draft, r.claim.text, r.action) for r in state.rejected] == [
+        (1, "Led the count.", "rewritten"),
+        (2, "Managed the count.", "rewritten"),
+        (3, "Ran the count.", "dropped"),
+    ]
+    drop = next(entry for entry in run.activity if entry.step == "drop claims")
+    assert drop.decision == "c2 dropped after 2 rewrites"
+    assert drop.verdicts == [{"claim_id": "c2", "verdict": "overstated", "layer": "llm"}]
+    # Neither CV text nor the reasons, which quote it, may reach the log.
+    logged = " ".join(entry.model_dump_json() for entry in run.activity)
+    assert "count" not in logged and "because" not in logged
+    # Every new type in the state is on the checkpoint allow-list.
+    assert "deserializ" not in caplog.text.lower()
+
+
+async def test_repaired_claim_ends_the_loop_early(harness: type[GraphHarness]) -> None:
+    repaired = RewrittenClaims(claims=[claim("c2", "Helped with the yearly count.", "f7")])
+    run = await write(
+        harness, judge(c1="supported", c2="overstated"), repaired, judge(c2="supported")
+    )
+    state = await run.state()
+
+    assert state.rewrites == 1
+    assert state.document.experience[1].bullets == ["Helped with the yearly count."]
+    assert not any(entry.step == "drop claims" for entry in run.activity)

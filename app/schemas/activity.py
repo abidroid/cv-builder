@@ -4,6 +4,8 @@ from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.checks import Verdict
+
 
 class ActivityEntry(BaseModel):
     """What one agent step did and what it cost.
@@ -34,11 +36,27 @@ class ActivityEntry(BaseModel):
     agent: str
     step: str
     decision: str = Field(max_length=500)
+    verdicts: list[dict[str, str]] | None = Field(
+        default=None, description="Fact-Checker only: claim id, verdict and layer."
+    )
     model: str | None = Field(default=None, description="Null when no model was called.")
     prompt_version: str | None = None
     tokens_in: int = 0
     tokens_out: int = 0
     latency_ms: float = 0.0
+
+
+def summarise_verdicts(verdicts: list[Verdict]) -> list[dict[str, str]]:
+    """Prepare verdicts for the log.
+
+    Args:
+        verdicts: The Fact-Checker's verdicts.
+
+    Returns:
+        The same without the reasons, because a reason quotes the CV. The user can
+        still read them: they are kept in the session state.
+    """
+    return [verdict.model_dump(exclude={"reason"}) for verdict in verdicts]
 
 
 # The graph calls this after each step. Passing it in keeps the graph free of

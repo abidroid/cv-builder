@@ -4,6 +4,9 @@ Each node reads the shared `CVState`, calls one agent step and returns only the
 fields it changed; LangGraph merges them and saves the state after every step.
 The agents do the thinking; this file only connects them.
 
+After the review the Writer and the Fact-Checker take turns until every claim is
+approved or the rewrite limit is reached; what still fails is dropped.
+
 The graph pauses in two places with ``interrupt()``: after every question, and
 for the profile review. To continue, call it again with the same thread_id and
 ``Command(resume=...)``. If a model call failed instead, call it with ``None``:
@@ -21,6 +24,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import interrupt
 
 from app.agents.analyst import analyse_gaps, analyse_job, parse_cv
+from app.agents.fact_checker import check_draft
 from app.agents.interviewer import (
     ask_next_slot,
     next_step,
@@ -28,9 +32,15 @@ from app.agents.interviewer import (
     read_answer,
     write_questions,
 )
+from app.agents.writer import replace_claims, rewrite_claims, write_cv
+from app.ats import score_cv
+from app.changelog import build_change_log
+from app.config import settings
 from app.exceptions import NotAJobDescriptionError
 from app.llm import StructuredLLM
-from app.schemas.activity import ActivityEntry, RecordActivity
+from app.rendering.cv_document import build_document, document_text, draft_from_facts
+from app.schemas.activity import ActivityEntry, RecordActivity, summarise_verdicts
+from app.schemas.checks import RejectedClaim, Verdict
 from app.schemas.profile import CandidateProfile, ContactInfo
 from app.schemas.state import CVState
 
@@ -57,7 +67,7 @@ class Nodes:
 
         Args:
             haiku: Makes the Analyst's model.
-            sonnet: Makes the Interviewer's model.
+            sonnet: Makes the model of the Interviewer, Writer and Fact-Checker.
             record: Saves one line of the activity log.
         """
         self._haiku = haiku
@@ -65,7 +75,13 @@ class Nodes:
         self._record = record
 
     async def _log(
-        self, state: CVState, agent: str, step: str, decision: str, llm: StructuredLLM
+        self,
+        state: CVState,
+        agent: str,
+        step: str,
+        decision: str,
+        llm: StructuredLLM | None = None,
+        verdicts: list[Verdict] | None = None,
     ) -> None:
         """Write one activity line, adding up the calls the step made.
 
@@ -74,20 +90,23 @@ class Nodes:
             agent: e.g. ``Analyst``.
             step: e.g. ``gap analysis``.
             decision: Ids and counts only, never text from the user.
-            llm: The client used for this step only.
+            llm: The client used for this step only; None for plain code.
+            verdicts: The Fact-Checker's verdicts, saved without their reasons.
         """
-        last = llm.calls[-1] if llm.calls else None
+        calls = llm.calls if llm else []
+        last = calls[-1] if calls else None
         await self._record(
             ActivityEntry(
                 session_id=state.session_id,
                 agent=agent,
                 step=step,
                 decision=decision,
+                verdicts=summarise_verdicts(verdicts) if verdicts else None,
                 model=last.model if last else None,
                 prompt_version=last.prompt if last else None,
-                tokens_in=sum(call.tokens_in for call in llm.calls),
-                tokens_out=sum(call.tokens_out for call in llm.calls),
-                latency_ms=sum(call.latency_ms for call in llm.calls),
+                tokens_in=sum(call.tokens_in for call in calls),
+                tokens_out=sum(call.tokens_out for call in calls),
+                latency_ms=sum(call.latency_ms for call in calls),
             )
         )
 
@@ -128,7 +147,7 @@ class Nodes:
         llm = self._haiku()
         profile = await parse_cv(state.cv_text, llm)
         await self._log(state, "Analyst", "CV parsing", f"{len(profile.facts)} facts", llm)
-        return {"profile": profile}
+        return {"profile": profile, "original_profile": profile}
 
     async def analyse_gaps(self, state: CVState) -> Update:
         """Compare the CV with the job (Path B, after both parallel steps).
@@ -228,6 +247,130 @@ class Nodes:
         """
         return {"profile": CandidateProfile.model_validate(interrupt({"kind": "profile_review"}))}
 
+    async def write_cv(self, state: CVState) -> Update:
+        """Write the first draft from the confirmed facts.
+
+        Args:
+            state: Needs ``job`` and a ``profile`` with facts.
+
+        Returns:
+            The draft, with the check results of any earlier run cleared.
+        """
+        assert state.job is not None and state.profile is not None
+        llm = self._sonnet()
+        draft = await write_cv(state.profile, state.job, state.path == "B", llm)
+        await self._log(state, "Writer", "write CV", f"{len(draft.all_claims())} claims", llm)
+        return {"draft": draft, "fact_check": None, "rewrites": 0, "rejected": []}
+
+    async def check_facts(self, state: CVState) -> Update:
+        """Check every new claim with code and then with the model.
+
+        Args:
+            state: Needs ``draft`` and ``profile``.
+
+        Returns:
+            One verdict per claim.
+        """
+        assert state.draft is not None and state.profile is not None
+        llm = self._sonnet()
+        report = await check_draft(state.draft, state.profile, llm, state.fact_check)
+        count = Counter(verdict.verdict for verdict in report.verdicts)
+        decision = (
+            f"draft {state.rewrites + 1}: {count['supported']} supported, "
+            f"{count['unsupported']} unsupported, {count['overstated']} overstated"
+        )
+        await self._log(state, "Fact-Checker", "check claims", decision, llm, report.verdicts)
+        return {"fact_check": report}
+
+    async def rewrite_claims(self, state: CVState) -> Update:
+        """Send the rejected claims back to the Writer, with the reasons.
+
+        Args:
+            state: Needs ``draft``, ``profile`` and a ``fact_check`` with failures.
+
+        Returns:
+            The repaired draft and the rejected wording, kept for the user.
+        """
+        assert state.draft is not None and state.profile is not None
+        assert state.fact_check is not None
+        llm = self._sonnet()
+        failed = state.fact_check.failed()
+        draft = await rewrite_claims(state.draft, failed, state.profile, llm)
+        remaining = {claim.id for claim in draft.all_claims()}
+        given_up = {verdict.claim_id for verdict in failed} - remaining
+        decision = f"{len(failed) - len(given_up)} claims rewritten, {len(given_up)} given up"
+        await self._log(state, "Writer", "rewrite claims", decision, llm)
+        return {
+            "draft": draft,
+            "rewrites": state.rewrites + 1,
+            "rejected": [*state.rejected, *_describe_rejected(state, dropped=given_up)],
+        }
+
+    async def finish(self, state: CVState) -> Update:
+        """Drop what still fails, then build the CV, the scores and the change log.
+
+        Plain code, no model: these results must be exact and repeatable.
+
+        Args:
+            state: Needs ``job``, ``profile``, ``draft`` and ``fact_check``.
+
+        Returns:
+            Every result the user sees.
+        """
+        assert state.job is not None and state.profile is not None
+        assert state.draft is not None and state.fact_check is not None
+        failed = state.fact_check.failed()
+        failed_ids = {verdict.claim_id for verdict in failed}
+        rejected = [*state.rejected, *_describe_rejected(state, dropped=failed_ids)]
+        draft = replace_claims(state.draft, failed_ids, {})
+        if failed:
+            decision = f"{', '.join(sorted(failed_ids))} dropped after {state.rewrites} rewrites"
+            await self._log(state, "Fact-Checker", "drop claims", decision, verdicts=failed)
+
+        document = build_document(state.profile, draft)
+        after = score_cv(state.job, document_text(document), document)
+        update: Update = {
+            "draft": draft,
+            "rejected": rejected,
+            "document": document,
+            "ats_after": after,
+        }
+        decision = f"ATS score {after.score}"
+        if state.original_profile and state.cv_text:
+            original = build_document(
+                state.original_profile, draft_from_facts(state.original_profile)
+            )
+            before = score_cv(state.job, state.cv_text, original)
+            dropped = [item for item in rejected if item.action == "dropped"]
+            changes = build_change_log(state.original_profile, state.profile, draft, dropped)
+            update |= {"original_document": original, "ats_before": before, "change_log": changes}
+            decision = f"ATS score {before.score} -> {after.score}; {len(changes)} changes"
+        await self._log(state, "System", "score and change log", decision)
+        return update
+
+
+def _describe_rejected(state: CVState, dropped: set[str]) -> list[RejectedClaim]:
+    """Record the failed claims of the current draft before they disappear.
+
+    Args:
+        state: The session with the checked draft.
+        dropped: Ids of claims that will not come back.
+
+    Returns:
+        One entry per failed claim.
+    """
+    assert state.draft is not None and state.fact_check is not None
+    claims = {claim.id: claim for claim in state.draft.all_claims()}
+    return [
+        RejectedClaim(
+            draft=state.rewrites + 1,
+            claim=claims[verdict.claim_id],
+            verdict=verdict,
+            action="dropped" if verdict.claim_id in dropped else "rewritten",
+        )
+        for verdict in state.fact_check.failed()
+    ]
+
 
 def _interview_update(state: CVState) -> Update:
     """Pick the fields an interview turn can change out of a full state."""
@@ -256,6 +399,19 @@ def route_interview(state: CVState) -> Literal["wait_for_answer", "review_profil
     return "wait_for_answer" if state.current_question else "review_profile"
 
 
+def route_after_review(state: CVState) -> Literal["write_cv", "review_profile"]:
+    """Without a single fact there is nothing to write, so ask for the profile again."""
+    return "write_cv" if state.profile and state.profile.facts else "review_profile"
+
+
+def route_after_check(state: CVState) -> Literal["rewrite_claims", "finish"]:
+    """Repair failed claims while rewrites are left; otherwise finish without them."""
+    assert state.fact_check is not None
+    if state.fact_check.failed() and state.rewrites < settings.max_rewrites:
+        return "rewrite_claims"
+    return "finish"
+
+
 def build_graph(
     checkpointer: BaseCheckpointSaver,
     haiku: LLMFactory,
@@ -267,7 +423,7 @@ def build_graph(
     Args:
         checkpointer: Saves the state after each step; ``interrupt()`` needs it.
         haiku: Makes the Analyst's model.
-        sonnet: Makes the Interviewer's model.
+        sonnet: Makes the model of the Interviewer, Writer and Fact-Checker.
         record: Saves one line of the activity log.
 
     Returns:
@@ -282,6 +438,10 @@ def build_graph(
     graph.add_node("wait_for_answer", nodes.wait_for_answer)
     graph.add_node("read_answer", nodes.read_answer)
     graph.add_node("review_profile", nodes.review_profile)
+    graph.add_node("write_cv", nodes.write_cv)
+    graph.add_node("check_facts", nodes.check_facts)
+    graph.add_node("rewrite_claims", nodes.rewrite_claims)
+    graph.add_node("finish", nodes.finish)
 
     graph.add_conditional_edges(START, route_by_path, ["analyse_job", "parse_cv"])
     graph.add_conditional_edges("analyse_job", route_after_job)
@@ -292,5 +452,9 @@ def build_graph(
     graph.add_conditional_edges("plan_interview", route_interview)
     graph.add_edge("wait_for_answer", "read_answer")
     graph.add_conditional_edges("read_answer", route_interview)
-    graph.add_edge("review_profile", END)
+    graph.add_conditional_edges("review_profile", route_after_review)
+    graph.add_edge("write_cv", "check_facts")
+    graph.add_conditional_edges("check_facts", route_after_check)
+    graph.add_edge("rewrite_claims", "check_facts")
+    graph.add_edge("finish", END)
     return graph.compile(checkpointer=checkpointer)
