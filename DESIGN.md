@@ -83,9 +83,13 @@ verify).
 | Fact grouping and draft shape | Each fact has an `entry_id` (`exp1`) tying together one job's employer, title, dates and achievements; the Writer's `CVDraft` holds only that id plus bullets, and code copies employer, title, dates and degree from the facts | The Writer has no field in which to change them; layer 1 still checks the bullet text | The Writer outputs the whole CV (every name and date must then be compared again) |
 | Contact details | `ContactInfo`, separate from the facts | The Writer and Fact-Checker do not need a phone number, so prompts leave it out | Contact details as ordinary facts |
 | Truthfulness | Fact IDs on every claim + deterministic checks + LLM entailment check (see No-invention method) | Two independent layers; rules catch numbers and names exactly, the LLM catches meaning | LLM check alone, rules alone |
-| ATS scoring | Code: must-have keyword coverage (60%), nice-to-have coverage (15%), standard sections present (15%), length and format (10%), fuzzy matching with rapidfuzz | Same score before and after; every point explainable | An LLM score (not repeatable), third-party ATS checkers (banned) |
-| CV template and rendering | One `CVDocument` JSON → ReportLab (PDF) and python-docx (DOCX); single column, standard headings, real text, no tables or text boxes | Same content in both files; readable by ATS parsers | HTML-to-PDF (extra system libraries), two-column designs |
-| Change log (Path B) | Code diff of original vs new `CVDocument` + the Writer’s reason per change | Diff is exact; the reason explains it | LLM-written change log (may miss changes) |
+| ATS scoring | Code: must-have keyword coverage (60%), nice-to-have coverage (15%), standard sections present (15%), length and format (10%), fuzzy matching with rapidfuzz | Same scorer before and after; every point explainable. The original is scored on its raw text, so a fact we failed to parse does not make it look worse | An LLM score (not repeatable), third-party ATS checkers (banned) |
+| CV template and rendering | One `CVDocument` JSON → one list of blocks (heading, line, bullet) → ReportLab (PDF) and python-docx (DOCX), which only style the blocks; single column, standard headings, real text, no tables or text boxes | Same content in both files by construction, and tested; readable by ATS parsers | HTML-to-PDF (extra system libraries), two-column designs |
+| Change log (Path B) | Code links old and new lines by fact id: each original bullet is one fact, each new line cites the facts it came from; plus the Writer’s reason per change | The link is exact even when no word is the same; removed lines are found too | LLM-written change log (may miss changes); comparing texts by similarity (guesses which lines belong together) |
+| Rewrites | Only the rejected claims go back to the Writer, with the reasons; code puts the repairs in place | An approved line cannot change or break again; the second check is short (about 100 output tokens instead of 500) | A complete new draft each time (every line must be checked again) |
+| Numbers on the CV | No calculated numbers: “5 years of experience” needs a fact that says so | The Golden Rule: no number the user did not give. “3+ years” is therefore not counted as an ATS keyword either, for the old or the new CV | Letting code add up the dates (gaps, overlaps and part-time work make the sum a guess) |
+| CV length | At most 6 bullets per job and 20 in total; the Writer gets the limits, code enforces them | A CV at the limits fits two pages (tested) | Shrinking the font until it fits |
+| PDF font | Carlito (open licence, same letter widths as Calibri), embedded; the DOCX names Calibri | ReportLab’s built-in fonts lack e.g. Polish and Turkish letters, and Render has no Calibri. Known limit: Urdu and Arabic script are not supported | Helvetica (missing letters), Vera (few accents) |
 | State and sessions | Session row + LangGraph checkpoint in Neon; CV files rendered on demand from stored JSON; sessions auto-deleted after 7 days or on `DELETE` | Nothing stored on Render’s disk; deletion is one place | Saving files to disk or object storage |
 | Prompt design | Versioned prompt files per agent; rules “use only listed facts”, “cite fact\_ids”, “never add employers, titles, dates, degrees, numbers”; CV and JD wrapped in `<document>` tags marked as data | Prevents fabrication and resists injection | Prompts inline in code |
 | API style | REST sessions; `generate` starts the run and the frontend polls `GET /sessions/{id}` | No long-held requests; the same state feeds the Agent Activity panel | WebSockets (more moving parts) |
@@ -120,14 +124,19 @@ Every line of the CV must point to a stored fact, and two independent layers che
 2. **Writer cites facts:** every bullet, skill and summary sentence in the `CVDraft` lists the `fact_ids` it uses. A claim with no IDs is invalid output.
 3. **Layer 1 — code checks (no LLM):**
    - every cited fact ID exists in the confirmed profile;
-   - every number in a claim appears in a cited fact;
-   - employers, job titles, dates, degrees and certifications match the facts exactly (Path B: the original CV);
-   - no skill or tool appears that is not a fact;
+   - a bullet cites facts of its own job, never of another one;
+   - every number in a claim appears in a cited fact (“seven” equals “7”, “30 percent” equals “30%”);
+   - every capitalised name inside a sentence, and every rank word (senior, head, certified), appears in a cited fact;
+   - employers, job titles, dates, degrees and certifications are copied from the facts by code, so the Writer cannot change them;
+   - a skill is copied word for word from a fact;
    - no protected attributes (age, religion, marital status, photo) unless the user added them.
 4. **Layer 2 — Fact-Checker LLM:** sees only the claim and its cited facts, not the Writer’s prompt or reasoning, and answers: supported, unsupported or overstated, with a reason. “Overstated” catches inflated wording such as “led” when the fact says “took part in”.
-5. **Rewrite loop:** failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
+   It judges only claims that passed layer 1. If it gives no verdict on a claim, the claim fails.
+5. **Rewrite loop:** only the failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
 6. **Weak match stays honest:** the Analyst’s `FitAssessment` is shown to the user, and the Fact-Checker rejects summary sentences that claim a fit the facts do not support.
-7. **Visible verdicts:** every verdict is stored and shown in the Agent Activity panel, including rejected claims.
+7. **Visible verdicts:** every verdict is shown in the Agent Activity panel, including rejected claims. The activity log stores claim id, verdict and layer; the wording and the reason, which quotes the CV, stay in the session state and are deleted with it.
+
+**Known limits.** An invented name that is the first word of a sentence is left to layer 2. The check is strict on links: if “newsletter” and “Mailchimp” were stored as two facts, “newsletter with Mailchimp” is rejected even if the user said so. That loses a detail but never invents one.
 
 Tests plant fabrications (a fake employer, an invented percentage, an upgraded title) and require the Fact-Checker to reject each one. Fabrication rate is the first metric in EVAL.md, and any slip is reported there.
 
