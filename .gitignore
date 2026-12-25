@@ -31,3 +31,5 @@ Thumbs.db
 
 docs/brief/*.pdf
 docs/brief/*.xlsx
+# Files the notebooks create
+notebooks/output/
