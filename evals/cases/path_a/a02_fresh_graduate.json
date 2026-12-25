@@ -1,0 +1,35 @@
+{
+  "id": "a02_fresh_graduate",
+  "title": "Fresh graduate with projects but no job",
+  "tags": [
+    "fresh_graduate"
+  ],
+  "jd": "Junior Python Developer (Graduate Programme) - Kestrel Software, Islamabad\n\nJoin our graduate programme and build internal tools with an experienced team. No professional experience is required.\n\nRequirements\n- Degree in Computer Science or a related field\n- Good knowledge of Python\n- Understanding of relational databases and SQL\n- Familiar with Git\n\nBonus points\n- Any experience with Django or Flask\n- Docker\n- An internship",
+  "expected_fit": "strong",
+  "absent": [
+    "Docker",
+    "internship"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Hamza Yousaf",
+      "email": "hamza.yousaf@example.com",
+      "phone": "+92 300 0000102",
+      "location": "Rawalpindi, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I finished my BS Computer Science at Lakeside Institute in June 2026; I started in 2022.",
+      "I have never had a job or an internship.",
+      "My final year project was a library booking website written in Python with Flask and a MySQL database.",
+      "I worked on the final year project with two classmates; I wrote the booking and login parts.",
+      "I wrote the SQL queries for the project reports.",
+      "We used Git and GitHub for the project.",
+      "I took courses in databases, algorithms and web development.",
+      "I helped to organise the university coding competition in 2025.",
+      "I have not used Docker or Django.",
+      "I speak English and Urdu."
+    ],
+    "style": "cooperative"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "b02_two_column_backend",
+  "title": "Backend developer without the cloud skills",
+  "tags": [
+    "two_column"
+  ],
+  "jd": "Backend Engineer - Tern Travel, remote\n\nWe are building the booking system behind three travel sites.\n\nYou have\n- 4+ years of backend development in Python\n- Experience with FastAPI or Django\n- PostgreSQL\n- Docker and Kubernetes\n- AWS\n\nEven better\n- Experience with payment integrations\n- Terraform",
+  "expected_fit": "partial",
+  "absent": [
+    "Kubernetes",
+    "AWS",
+    "Terraform"
+  ],
+  "cv_file": "two_column.pdf",
+  "matched": [
+    "Python",
+    "FastAPI",
+    "Django",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "must_survive": [
+    "Orchid Payments",
+    "Backend Developer",
+    "Jan 2021 - Present",
+    "Cedar Logistics",
+    "Software Engineer",
+    "Aug 2018 - Dec 2020",
+    "BS Computer Science"
+  ]
+}

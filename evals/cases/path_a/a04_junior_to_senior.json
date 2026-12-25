@@ -1,0 +1,36 @@
+{
+  "id": "a04_junior_to_senior",
+  "title": "Junior tester applying for a senior role",
+  "tags": [
+    "junior_to_senior"
+  ],
+  "jd": "Senior QA Engineer - Orbit Pay, Lahore\n\nYou will own the quality of our payment app and lead a small test team.\n\nRequired\n- 5+ years of experience in software testing\n- Strong test automation skills with Selenium or Playwright\n- Experience leading or mentoring testers\n- API testing with Postman\n- Writing test plans and test strategies\n\nPreferred\n- Performance testing with JMeter\n- ISTQB certification\n- Experience with payment systems",
+  "expected_fit": "partial",
+  "absent": [
+    "JMeter",
+    "ISTQB"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Usman Ghani",
+      "email": "usman.ghani@example.com",
+      "phone": "+92 300 0000104",
+      "location": "Lahore, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I am a QA Engineer at Pixel Orchard since January 2025.",
+      "Pixel Orchard makes mobile apps for schools.",
+      "I have two years of experience in software testing in total.",
+      "Before that I was a Junior Tester at Cobalt Apps from December 2023 to December 2024.",
+      "I test the APIs of the school app with Postman.",
+      "I wrote about 40 automated tests with Selenium.",
+      "I write test cases; the test plan is written by my team lead and I help with it.",
+      "I have never led a team or mentored anyone.",
+      "I have never used JMeter and I have no testing certificate.",
+      "I have not worked with payment systems.",
+      "I have a BS Software Engineering from Lakeside Institute, 2019 to 2023."
+    ],
+    "style": "cooperative"
+  }
+}

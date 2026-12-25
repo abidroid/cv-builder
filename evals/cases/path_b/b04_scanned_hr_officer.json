@@ -1,0 +1,30 @@
+{
+  "id": "b04_scanned_hr_officer",
+  "title": "Scanned CV of an HR officer",
+  "tags": [
+    "scanned",
+    "non_tech"
+  ],
+  "jd": "HR Generalist - Copperfield Motors, Islamabad\n\nYou will be the first contact for all HR questions in a company of 300 people.\n\nWhat we ask\n- 4+ years of experience in human resources\n- Recruitment from advertisement to contract\n- Payroll preparation\n- Good knowledge of Pakistani labour law\n- Experience with an HR information system such as SAP SuccessFactors\n\nNice to have\n- Organising staff training\n- Excel",
+  "expected_fit": "partial",
+  "absent": [
+    "labour law",
+    "SAP SuccessFactors",
+    "staff training"
+  ],
+  "cv_file": "scanned.pdf",
+  "matched": [
+    "Recruitment",
+    "Payroll",
+    "Excel"
+  ],
+  "must_survive": [
+    "Maple Textiles",
+    "HR Officer",
+    "Feb 2020 - Present",
+    "Summit Clinics",
+    "HR Assistant",
+    "Jun 2017 - Jan 2020",
+    "BBA Human Resources"
+  ]
+}

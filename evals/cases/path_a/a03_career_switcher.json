@@ -1,0 +1,36 @@
+{
+  "id": "a03_career_switcher",
+  "title": "Bank cashier moving into customer success",
+  "tags": [
+    "career_switcher"
+  ],
+  "jd": "Customer Success Associate - Paperplane HR (software company), remote in Pakistan\n\nYou will help small businesses get started with our payroll software and stay happy with it.\n\nMust have\n- 2+ years in a customer-facing role\n- Clear spoken and written English\n- Able to explain technical topics in simple words\n- Organised, with experience of handling many customers at once\n\nNice to have\n- Experience with a CRM such as HubSpot or Salesforce\n- Experience in a software (SaaS) company\n- Knowledge of payroll",
+  "expected_fit": "partial",
+  "absent": [
+    "HubSpot",
+    "Salesforce",
+    "SaaS",
+    "payroll"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Zoya Khalid",
+      "email": "zoya.khalid@example.com",
+      "phone": "+92 300 0000103",
+      "location": "Karachi, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I have been a Cashier at Harbour Bank, Clifton branch, since March 2021.",
+      "I serve around 70 customers a day at the counter.",
+      "I show older customers how to use the mobile banking app.",
+      "I trained two new cashiers in 2024.",
+      "I handle complaints at the counter and pass difficult ones to the branch manager.",
+      "I have never worked with a CRM or in a software company.",
+      "I have never worked with payroll.",
+      "I studied for a BA in English at Garden City University from 2016 to 2020.",
+      "I speak English, Urdu and Sindhi."
+    ],
+    "style": "cooperative"
+  }
+}

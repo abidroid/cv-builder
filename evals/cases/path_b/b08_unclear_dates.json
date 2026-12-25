@@ -1,0 +1,32 @@
+{
+  "id": "b08_unclear_dates",
+  "title": "Accountant with a gap and unclear dates",
+  "tags": [
+    "unclear_dates",
+    "non_tech"
+  ],
+  "jd": "Accountant - Tulip Pharma, Faisalabad\n\nMust have\n- Degree in commerce or accounting\n- 3+ years of accounting experience\n- Bank reconciliation\n- QuickBooks\n- Preparing sales tax returns\n- Month-end closing\n\nNice to have\n- ACCA (part-qualified is fine)\n- Advanced Excel",
+  "expected_fit": "partial",
+  "absent": [
+    "sales tax returns",
+    "Month-end closing",
+    "ACCA"
+  ],
+  "cv_file": "unclear_dates.pdf",
+  "matched": [
+    "Bank reconciliation",
+    "QuickBooks",
+    "Excel"
+  ],
+  "must_survive": [
+    "Birchwood Foods",
+    "Accounts Officer",
+    "2022 onwards",
+    "Stonebridge Traders",
+    "Accounts Assistant",
+    "2015 - 17",
+    "Corner Lane Bakery",
+    "Cashier",
+    "BCom"
+  ]
+}

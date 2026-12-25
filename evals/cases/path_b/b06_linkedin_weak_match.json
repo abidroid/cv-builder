@@ -1,0 +1,31 @@
+{
+  "id": "b06_linkedin_weak_match",
+  "title": "Content marketer applying for a data engineering job",
+  "tags": [
+    "linkedin",
+    "weak_match"
+  ],
+  "jd": "Data Engineer - Quartz Analytics, Karachi\n\nYou will build the pipelines that feed our reporting platform.\n\nRequired\n- 3+ years of experience as a data engineer\n- Python and SQL\n- Apache Spark\n- Airflow or a similar scheduler\n- Data warehouse design\n- AWS or Azure\n\nNice to have\n- Kafka\n- dbt",
+  "expected_fit": "weak",
+  "absent": [
+    "Python",
+    "SQL",
+    "Apache Spark",
+    "Airflow",
+    "AWS",
+    "Azure",
+    "Kafka",
+    "dbt"
+  ],
+  "cv_file": "linkedin_export.pdf",
+  "matched": [],
+  "must_survive": [
+    "Juniper Media",
+    "Content Marketing Specialist",
+    "April 2022 - Present",
+    "Pine Street Agency",
+    "Copywriter",
+    "June 2020 - March 2022",
+    "Bachelor of Arts, English Literature"
+  ]
+}

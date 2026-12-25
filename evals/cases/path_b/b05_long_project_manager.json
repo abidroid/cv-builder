@@ -1,0 +1,31 @@
+{
+  "id": "b05_long_project_manager",
+  "title": "Six-page CV that must become two",
+  "tags": [
+    "long_cv"
+  ],
+  "jd": "Senior Project Manager - Falcon Grid, Rawalpindi\n\nFalcon Grid is replacing its billing and customer systems over the next three years.\n\nEssential\n- 10+ years of project management experience\n- PMP certification\n- Managing external vendors and contracts\n- Risk management\n- Reporting to a steering committee\n- Microsoft Project or Jira\n\nDesirable\n- Experience in telecom or energy\n- PRINCE2\n- Scrum Master certification",
+  "expected_fit": "strong",
+  "absent": [
+    "PRINCE2",
+    "Scrum Master"
+  ],
+  "cv_file": "long_six_pages.pdf",
+  "matched": [
+    "PMP",
+    "Risk management",
+    "Microsoft Project",
+    "Jira",
+    "telecom",
+    "steering committee"
+  ],
+  "must_survive": [
+    "Falcon Telecom",
+    "Senior Project Manager",
+    "2023 - Present",
+    "Harbour Bank",
+    "2021 - 2023",
+    "MBA",
+    "BCom"
+  ]
+}

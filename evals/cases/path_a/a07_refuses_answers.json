@@ -1,0 +1,32 @@
+{
+  "id": "a07_refuses_answers",
+  "title": "One-word answers and refused questions",
+  "tags": [
+    "refuses_answers"
+  ],
+  "jd": "Warehouse Supervisor - Anchor Shipping, Port Qasim\n\nYou will supervise the day shift in our warehouse.\n\nRequirements\n- 3+ years of warehouse experience\n- Experience in supervising a team\n- Forklift licence\n- Stock control and inventory counts\n- Knowledge of safety rules\n\nNice to have\n- Experience with SAP\n- Experience in shipping or logistics",
+  "expected_fit": "partial",
+  "absent": [
+    "SAP"
+  ],
+  "fact_sheet": {
+    "contact": {
+      "full_name": "Kashif Mehmood",
+      "email": "kashif.mehmood@example.com",
+      "phone": "+92 300 0000107",
+      "location": "Karachi, Pakistan",
+      "links": []
+    },
+    "facts": [
+      "I am a Warehouse Shift Lead at Cedar Logistics since 2021.",
+      "Seven people work on my shift.",
+      "I was a Warehouse Worker at Meadow Foods from 2018 to 2021.",
+      "I have a forklift licence.",
+      "I do the inventory count every month.",
+      "I have never used SAP; we write stock numbers in Excel.",
+      "I do not want to say why I left Meadow Foods.",
+      "I do not want to talk about my education."
+    ],
+    "style": "refusing"
+  }
+}
