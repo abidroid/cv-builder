@@ -7,7 +7,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr
 
 from app.schemas.checks import FactCheckReport, RejectedClaim
-from app.schemas.cv import CVDocument
+from app.schemas.cv import Claim, CVDocument
 from app.schemas.gap import GapReport
 from app.schemas.interview import Exchange, Question
 from app.schemas.job import JobProfile
@@ -371,6 +371,7 @@ class SessionResponse(BaseModel):
                     "original_cv": None,
                     "ats_before": None,
                     "cv": None,
+                    "claims": [],
                     "ats_after": None,
                     "change_log": [],
                     "fact_check": None,
@@ -414,6 +415,9 @@ class SessionResponse(BaseModel):
     original_cv: CVDocument | None = Field(description="Path B: the uploaded CV.")
     ats_before: AtsReport | None = Field(description="Path B: score of the uploaded CV.")
     cv: CVDocument | None = Field(description="The finished CV; only when done.")
+    claims: list[Claim] = Field(
+        description="Every line of the finished CV with the ids of the facts that prove it."
+    )
     ats_after: AtsReport | None
     change_log: list[Change] = Field(description="Path B: what changed and why.")
     fact_check: FactCheckReport | None = Field(description="Last verdict on every claim.")

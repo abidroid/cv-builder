@@ -88,6 +88,7 @@ async def test_from_job_description_to_files(
 
     review = await finish_interview(api, ada, first.json())
     assert (review["stage"], review["question"]) == ("review", None)
+    assert review["claims"] == []
     fact = review["profile"]["facts"][0]
     assert (fact["source"], fact["quote"]) == ("interview", "I know Tableau")
     assert (
@@ -104,6 +105,8 @@ async def test_from_job_description_to_files(
     assert done["stage"] == "done"
     assert done["cv"]["skills"] == ["Tableau"]
     assert done["cv"]["contact"]["full_name"] == "Ada Test"
+    # Every line of the CV can be traced to a stored fact.
+    assert [(c["text"], c["fact_ids"]) for c in done["claims"]] == [("Tableau", ["f1"])]
     assert done["ats_after"]["missing_must_have"] == ["Power BI"]
     assert [v["verdict"] for v in done["fact_check"]["verdicts"]] == ["supported"]
     assert {"Analyst", "Interviewer", "Writer", "Fact-Checker"} <= {
