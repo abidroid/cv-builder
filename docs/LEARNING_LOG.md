@@ -113,3 +113,27 @@ question is made in the node before it and the answer is read in the node after 
 _Explained in review:_ the path is already known: the session is Path A (no CV) or Path B (CV
 uploaded). One `if` answers that for free, at once, the same way every time, and a test can prove it.
 An LLM would add cost and delay, and could sometimes choose wrong.
+
+## Phase 4 — Writer, Fact-Checker, ATS and rendering
+
+**1. Walk through the two checking layers with one fabricated claim.**
+(I did not understand the question at first; answered step by step after an explanation. The fact was
+"Worked as a sales assistant at City Mart.")
+"Senior sales assistant at City Mart": layer 1 stops it because "senior" is not in the fact. It goes
+back to the Writer with the reason, max 2 times. A false line that layer 1 would miss: "Sales assistant
+at City Mart who trained the whole team".
+_Added in review:_ that second line has no new number, name or rank word, so only layer 2 (Sonnet) can
+notice that the fact says nothing about training. A line that still fails after two rewrites is dropped
+and logged. If the checker gives no verdict, the line counts as unsupported.
+
+**2. Why is the ATS score code and not an LLM?**
+(Answered with hints.)
+Code gives the same score every time; an LLM can change.
+_Added in review:_ so "before" and "after" are measured with the same ruler. Code can also show where
+each point was lost, and it is free and instant.
+
+**3. How do you guarantee the PDF and DOCX contain the same content?**
+(Answered with hints.)
+Both use the same blocks; they only decide the style.
+_Added in review:_ `to_blocks` decides the text and its order once. A test opens both files and compares
+their text.
