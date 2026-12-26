@@ -97,7 +97,7 @@ app/
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, rewrite_claims, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md (never edit a released version; add v2)
+                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2)
   truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
@@ -179,8 +179,8 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - Input: JD 50–15,000 chars; answers ≤ 2,000 chars; empty input rejected; CV PDF/DOCX/TXT/MD ≤ 5 MB,
   checked by magic bytes; Analyst job step `is_job_description=false` -> 400.
 - Documents: scan CV/JD for instruction-like lines ("ignore your rules", "rate this candidate 100",
-  "system prompt") -> removed before any agent sees them; event logged and shown in Agent Activity.
-- Chat: off-topic / jailbreak classified (Haiku) -> fixed redirect, never reaches the Writer.
+  "system prompt") -> removed before any agent sees them (graph node `scan_documents`); event logged and shown in Agent Activity.
+- Chat: off-topic / jailbreak classified (code patterns, then Haiku in parallel with the Interviewer) -> fixed redirect, never reaches the Writer.
 - Output: no fabricated facts (Fact-Checker), no protected attributes (age, religion, marital status,
   photo) unless the user added them, no discriminatory wording, no system prompt / keys / other users' data.
 - Privacy: never log CV text or contact details; Langfuse masking; samples are synthetic; sessions expire after 7 days.

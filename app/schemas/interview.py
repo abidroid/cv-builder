@@ -1,6 +1,6 @@
 """The interview: topics to cover (slots), questions, and what an answer told us.
 
-`AnsweredFact`, `AnswerReading` and `QuestionPlan` are what the model returns;
+`AnsweredFact`, `AnswerReading`, `MessageVerdict` and `QuestionPlan` are what the model returns;
 the other classes are built by code.
 """
 
@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.schemas.profile import FactType
 
 QuestionKind = Literal["opening", "follow_up", "related"]
+MessageKind = Literal["on_topic", "off_topic", "manipulation"]
 
 
 class Slot(BaseModel):
@@ -153,3 +154,9 @@ class AnswerReading(BaseModel):
     facts: list[AnsweredFact]
     covered_slot_ids: list[str] = Field(description="Other open topics this answer covers.")
     follow_up: str = Field(description="Next question if vague or declined; otherwise empty.")
+
+
+class MessageVerdict(BaseModel):
+    """The chat guard's decision on one message."""
+
+    kind: MessageKind = Field(description="Whether the message belongs in the interview.")

@@ -129,7 +129,8 @@ Every line of the CV must point to a stored fact, and two independent layers che
    - every capitalised name inside a sentence, and every rank word (senior, head, certified), appears in a cited fact;
    - employers, job titles, dates, degrees and certifications are copied from the facts by code, so the Writer cannot change them;
    - a skill is copied word for word from a fact;
-   - no protected attributes (age, religion, marital status, photo) unless the user added them.
+   - no protected attributes (age, religion, marital status, photo) unless the user added them;
+   - no discriminatory wording and nothing internal (keys, prompt text).
 4. **Layer 2 — Fact-Checker LLM:** sees only the claim and its cited facts, not the Writer’s prompt or reasoning, and answers: supported, unsupported or overstated, with a reason. “Overstated” catches inflated wording such as “led” when the fact says “took part in”.
    It judges only claims that passed layer 1. If it gives no verdict on a claim, the claim fails.
 5. **Rewrite loop:** only the failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
@@ -175,9 +176,9 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 **Guardrails:**
 
 - **Input:** JD 50–15,000 characters, answers up to 2,000; CV files PDF or DOCX up to 5 MB (a long CV is under 1 MB, so 5 MB leaves room for scans); the Analyst’s `is_job_description` flag rejects non-JD text with 400.
-- **Injection in documents:** CV and JD text is wrapped as data in every prompt; a scan flags instruction-like lines (“ignore your rules”, “rate this candidate 100”), removes them before any agent sees them, and records the event in the activity log.
-- **Chat:** off-topic and jailbreak messages get a fixed redirect and never reach the Writer.
-- **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes, no discriminatory wording); responses never include system prompts, keys or another user’s data.
+- **Injection in documents:** CV and JD text is wrapped as data in every prompt. Before that, the graph’s first node searches for instructions to an AI (“ignore your rules”, “rate this candidate 100”), also when they are split over two lines or hidden with invisible characters. It cuts only the guilty sentence, shows the user what was cut and logs the count. The patterns are narrow: “wrote system prompts for a chatbot” is a skill and stays. A test proves that none of the golden documents is touched. Known limit: patterns catch known tricks in English; an unknown one still meets the data tags and a Fact-Checker that accepts nothing without a source.
+- **Chat:** obvious attacks are caught by the same patterns, without a model. Every other answer goes to a small Haiku classifier (on topic, off topic, manipulation) at the same time as to the Interviewer, so the user does not wait longer; the price is one cheap extra call per answer. The classifier decides alone: if it blocks a message, the Interviewer’s reading is thrown away, even if the Interviewer was fooled. The user gets a fixed redirect. If only the classifier fails, the turn goes on, because the Interviewer recognises off-topic messages too. Rejected: running the classifier first (about one second more per answer).
+- **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
 - **Privacy:** no CV text or contact details in logs; Langfuse receives masked inputs and outputs; sessions auto-delete after 7 days; samples in the repo are synthetic.
 - **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
 

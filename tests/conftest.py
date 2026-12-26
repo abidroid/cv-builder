@@ -57,6 +57,7 @@ from app.graph import build_graph  # noqa: E402
 from app.llm import FakeLLM  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.schemas.activity import ActivityEntry  # noqa: E402
+from app.schemas.interview import MessageVerdict  # noqa: E402
 from app.schemas.state import CVState  # noqa: E402
 from app.security import create_access_token, limiter  # noqa: E402
 
@@ -227,6 +228,8 @@ class GraphHarness:
     def __init__(self, haiku: FakeLLM, sonnet: FakeLLM) -> None:
         """Build the graph around two scripts."""
         self.haiku = haiku
+        # Most tests are not about the chat guard, so it lets everything pass.
+        haiku.defaults = {MessageVerdict: MessageVerdict(kind="on_topic")}
         self.sonnet = sonnet
         self.activity: list[ActivityEntry] = []
         self.graph = build_graph(

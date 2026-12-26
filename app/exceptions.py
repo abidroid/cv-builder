@@ -74,6 +74,14 @@ class LLMOutputError(DomainError):
     default_message = "The AI service gave an unusable answer. Please try again."
 
 
+class InvalidInputError(DomainError):
+    """The request is complete but its content breaks a rule, e.g. a length limit."""
+
+    status_code = 422
+    code = "invalid_input"
+    default_message = "The input is not valid."
+
+
 class UnsupportedFileTypeError(DomainError):
     """The upload is not an accepted type, or its content does not match its name."""
 

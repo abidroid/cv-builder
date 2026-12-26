@@ -38,6 +38,10 @@ class CVState(BaseModel):
     jd_text: str
     cv_text: str | None = Field(default=None, description="Path B only.")
 
+    removed_lines: list[str] = Field(
+        default=[], description="Instructions to an AI that were cut out of the documents."
+    )
+
     # Analyse
     job: JobProfile | None = None
     profile: CandidateProfile | None = None

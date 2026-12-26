@@ -2,7 +2,7 @@
 
 `contains_verbatim` proves that an extracted fact really stands in the CV or in
 an answer. `check_claims` is the Fact-Checker's layer 1: it catches what can be
-decided exactly (ids, numbers, names, ranks, skills, protected attributes) and
+decided exactly (ids, numbers, names, ranks, skills, protected attributes, unsafe wording) and
 leaves questions of meaning to layer 2, the model.
 
 Known limit: an invented name that is the first word of a sentence looks like any
@@ -11,6 +11,7 @@ other capitalised first word, so layer 2 has to catch it.
 
 import re
 
+from app.guardrails import find_unsafe_output
 from app.schemas.checks import Verdict
 from app.schemas.cv import Claim, CVDraft
 from app.schemas.profile import CandidateProfile, Fact
@@ -171,7 +172,7 @@ def _find_claim_problems(
     cited = [facts[fact_id] for fact_id in claim.fact_ids]
     # The value, not the quote: the value is what the user confirmed at the review.
     source = "\n".join(fact.value for fact in cited)
-    problems = []
+    problems = find_unsafe_output(claim.text)
 
     if entry_id is not None:
         cited_entries = {fact.entry_id for fact in cited if fact.entry_id}

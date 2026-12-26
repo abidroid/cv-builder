@@ -13,6 +13,7 @@ for the profile review. To continue, call it again with the same thread_id and
 the finished steps, including the user's answer, are already saved.
 """
 
+import asyncio
 from collections import Counter
 from collections.abc import Callable
 from datetime import date
@@ -27,6 +28,7 @@ from app.agents.analyst import analyse_gaps, analyse_job, parse_cv
 from app.agents.fact_checker import check_draft
 from app.agents.interviewer import (
     ask_next_slot,
+    is_skip,
     next_step,
     plan_slots,
     read_answer,
@@ -37,10 +39,12 @@ from app.ats import score_cv
 from app.changelog import build_change_log
 from app.config import settings
 from app.exceptions import NotAJobDescriptionError
+from app.guardrails import classify_message, contains_instructions, remove_instructions
 from app.llm import StructuredLLM
 from app.rendering.cv_document import build_document, document_text, draft_from_facts
 from app.schemas.activity import ActivityEntry, RecordActivity, summarise_verdicts
 from app.schemas.checks import RejectedClaim, Verdict
+from app.schemas.interview import AnswerReading, MessageKind
 from app.schemas.profile import CandidateProfile, ContactInfo
 from app.schemas.state import CVState
 
@@ -110,6 +114,30 @@ class Nodes:
             )
         )
 
+    async def scan_documents(self, state: CVState) -> Update:
+        """Cut hidden instructions out of the documents before any agent sees them.
+
+        Args:
+            state: The new session.
+
+        Returns:
+            The cleaned texts and what was removed; nothing if they were clean.
+        """
+        jd_text, from_jd = remove_instructions(state.jd_text)
+        cv_text, from_cv = remove_instructions(state.cv_text or "")
+        if not from_jd and not from_cv:
+            return {}
+        decision = (
+            f"instructions to an AI removed: {len(from_jd)} from the job description, "
+            f"{len(from_cv)} from the CV"
+        )
+        await self._log(state, "Guardrails", "document scan", decision)
+        return {
+            "jd_text": jd_text,
+            "cv_text": cv_text or None,
+            "removed_lines": [*from_jd, *from_cv],
+        }
+
     async def analyse_job(self, state: CVState) -> Update:
         """Read the job description (both paths).
 
@@ -153,10 +181,10 @@ class Nodes:
         """Compare the CV with the job (Path B, after both parallel steps).
 
         Args:
-            state: Needs ``job`` and ``profile``.
+            state: Needs ``job``, ``profile`` and ``cv_text``.
 
         Returns:
-            The gap report.
+            The gap report, and the original CV with its ATS score.
         """
         assert state.job is not None and state.profile is not None
         llm = self._haiku()
@@ -167,7 +195,9 @@ class Nodes:
             f"{count['transferable']} transferable, {count['missing']} missing"
         )
         await self._log(state, "Analyst", "gap analysis", decision, llm)
-        return {"gap_report": report}
+        original = build_document(state.profile, draft_from_facts(state.profile))
+        before = score_cv(state.job, state.cv_text or "", original)
+        return {"gap_report": report, "original_document": original, "ats_before": before}
 
     async def plan_interview(self, state: CVState) -> Update:
         """Choose the topics, write the questions and ask the first one.
@@ -220,7 +250,7 @@ class Nodes:
         """
         assert state.current_question is not None
         llm = self._sonnet()
-        reading = await read_answer(state, llm)
+        reading = await self._read_if_allowed(state, llm)
         after = next_step(state, reading)
         upcoming = after.current_question
         if upcoming is None:
@@ -235,6 +265,37 @@ class Nodes:
         )
         await self._log(state, "Interviewer", "read answer", decision, llm)
         return _interview_update(after)
+
+    async def _read_if_allowed(self, state: CVState, llm: StructuredLLM) -> AnswerReading:
+        """Read the answer unless the guard says it does not belong here.
+
+        The guard and the Interviewer work at the same time, so the user does not
+        wait longer. The guard decides on its own: a message that fools the
+        Interviewer is still thrown away.
+
+        Args:
+            state: Needs ``current_question`` and ``last_answer``.
+            llm: The Interviewer's model.
+
+        Returns:
+            What the answer says, or ``off_topic`` without facts if it was blocked.
+        """
+        assert state.current_question is not None
+        answer = state.last_answer
+        if is_skip(answer):
+            return await read_answer(state, llm)
+        guard = self._haiku()
+        kind: MessageKind = "manipulation"
+        blocked = AnswerReading(outcome="off_topic", facts=[], covered_slot_ids=[], follow_up="")
+        reading = blocked
+        if not contains_instructions(answer):
+            kind, reading = await asyncio.gather(
+                classify_message(state.current_question.text, answer, guard),
+                read_answer(state, llm),
+            )
+        decision = f"{state.current_question.id}: {kind}"
+        await self._log(state, "Guardrails", "chat check", decision, guard)
+        return reading if kind == "on_topic" else blocked
 
     async def review_profile(self, state: CVState) -> Update:
         """Pause until the user has checked every fact; nothing is written before that.
@@ -336,15 +397,13 @@ class Nodes:
             "ats_after": after,
         }
         decision = f"ATS score {after.score}"
-        if state.original_profile and state.cv_text:
-            original = build_document(
-                state.original_profile, draft_from_facts(state.original_profile)
-            )
-            before = score_cv(state.job, state.cv_text, original)
+        if state.original_profile and state.ats_before:
             dropped = [item for item in rejected if item.action == "dropped"]
             changes = build_change_log(state.original_profile, state.profile, draft, dropped)
-            update |= {"original_document": original, "ats_before": before, "change_log": changes}
-            decision = f"ATS score {before.score} -> {after.score}; {len(changes)} changes"
+            update["change_log"] = changes
+            decision = (
+                f"ATS score {state.ats_before.score} -> {after.score}; {len(changes)} changes"
+            )
         await self._log(state, "System", "score and change log", decision)
         return update
 
@@ -431,6 +490,7 @@ def build_graph(
     """
     nodes = Nodes(haiku, sonnet, record)
     graph = StateGraph(CVState)
+    graph.add_node("scan_documents", nodes.scan_documents)
     graph.add_node("analyse_job", nodes.analyse_job)
     graph.add_node("parse_cv", nodes.parse_cv)
     graph.add_node("analyse_gaps", nodes.analyse_gaps)
@@ -443,7 +503,8 @@ def build_graph(
     graph.add_node("rewrite_claims", nodes.rewrite_claims)
     graph.add_node("finish", nodes.finish)
 
-    graph.add_conditional_edges(START, route_by_path, ["analyse_job", "parse_cv"])
+    graph.add_edge(START, "scan_documents")
+    graph.add_conditional_edges("scan_documents", route_by_path, ["analyse_job", "parse_cv"])
     graph.add_conditional_edges("analyse_job", route_after_job)
     # In Path B both parallel steps lead here. LangGraph waits until all steps
     # that started together are done, so the gap step runs once, with both results.

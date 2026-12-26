@@ -187,7 +187,7 @@ async def read_answer(state: CVState, llm: StructuredLLM) -> AnswerReading:
         LLMOutputError: If the model gives no usable answer (503).
     """
     answer = state.last_answer
-    if _is_skip(answer):
+    if is_skip(answer):
         # No model needed, and no related question: the user wants to move on.
         return AnswerReading(outcome="declined", facts=[], covered_slot_ids=[], follow_up="")
 
@@ -213,7 +213,7 @@ async def read_answer(state: CVState, llm: StructuredLLM) -> AnswerReading:
     return reading.model_copy(update={"facts": proven})
 
 
-def _is_skip(answer: str) -> bool:
+def is_skip(answer: str) -> bool:
     """Tell whether the user typed (or clicked) "skip" and nothing else."""
     return normalise(answer).strip(".! ") == "skip"
 
