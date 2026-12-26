@@ -7,7 +7,7 @@ checkpoint tables live in the same database but are managed by LangGraph.
 
 import uuid
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 from sqlalchemy import (
     JSON,
@@ -80,7 +80,7 @@ class CVSession(Base):
     owner_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
-    path: Mapped[str] = mapped_column(String(1))
+    path: Mapped[Literal["A", "B"]] = mapped_column(String(1))
     stage: Mapped[str] = mapped_column(String(20), default="analysing")
     job_profile: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     profile: Mapped[dict[str, Any] | None] = mapped_column(JSON)

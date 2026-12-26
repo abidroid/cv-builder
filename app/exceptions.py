@@ -74,6 +74,30 @@ class LLMOutputError(DomainError):
     default_message = "The AI service gave an unusable answer. Please try again."
 
 
+class SessionNotFoundError(DomainError):
+    """No such session, or it belongs to somebody else (which is not revealed)."""
+
+    status_code = 404
+    code = "session_not_found"
+    default_message = "This session does not exist."
+
+
+class CVNotReadyError(DomainError):
+    """The session exists but no CV has been written yet."""
+
+    status_code = 404
+    code = "cv_not_generated"
+    default_message = "There is no CV yet. Please generate it first."
+
+
+class InvalidStageError(DomainError):
+    """The action is not possible at this point of the session."""
+
+    status_code = 409
+    code = "invalid_stage"
+    default_message = "This is not possible at this point of the session."
+
+
 class InvalidInputError(DomainError):
     """The request is complete but its content breaks a rule, e.g. a length limit."""
 

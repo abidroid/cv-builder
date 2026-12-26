@@ -8,12 +8,11 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 from fastapi.security import OAuth2PasswordBearer
-from langgraph.checkpoint.base import BaseCheckpointSaver
-from langgraph.graph.state import CompiledStateGraph
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.db import connect_with_retries, get_db
+from app.db import SessionLocal, connect_with_retries, get_db
 from app.exceptions import InvalidCredentialsError
+from app.graph import Pipeline
 from app.models import User
 from app.services import auth_service
 
@@ -71,18 +70,20 @@ async def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-def get_graph(request: Request) -> CompiledStateGraph:
-    """Return the graph that was built once at startup."""
-    return request.app.state.graph
+def get_pipeline(request: Request) -> Pipeline:
+    """Return the graph, recorder and vision model that were built at startup."""
+    return request.app.state.pipeline
 
 
-GraphDep = Annotated[CompiledStateGraph, Depends(get_graph)]
+PipelineDep = Annotated[Pipeline, Depends(get_pipeline)]
 
 
-def get_checkpointer(graph: GraphDep) -> BaseCheckpointSaver:
-    """Return the store that holds the saved interviews."""
-    assert isinstance(graph.checkpointer, BaseCheckpointSaver)
-    return graph.checkpointer
+def get_session_factory() -> async_sessionmaker[AsyncSession]:
+    """Return what a background task uses to open its own database session.
+
+    The request's session is closed by the time such a task runs.
+    """
+    return SessionLocal
 
 
-CheckpointerDep = Annotated[BaseCheckpointSaver, Depends(get_checkpointer)]
+SessionFactoryDep = Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)]

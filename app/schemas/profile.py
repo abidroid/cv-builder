@@ -52,8 +52,9 @@ class Fact(BaseModel):
         value: The fact itself, e.g. ``Data Analyst`` or ``Mar 2021 - Present``.
         entry_id: Groups the facts of one job or course (``exp1``, ``edu1``);
             None for facts that belong to no single entry, such as a skill.
-        source: Whether the fact was read from the CV or given in the interview.
-        source_ref: The CV section heading, or the interview question id.
+        source: Read from the CV, given in the interview, or typed by the user at the
+            profile review.
+        source_ref: The CV section heading, the interview question id, or ``review``.
         quote: The candidate's exact words that support the fact.
     """
 
@@ -65,8 +66,10 @@ class Fact(BaseModel):
     entry_id: str | None = Field(
         description="Job or course this fact belongs to, e.g. exp1 or edu1; null if none."
     )
-    source: Literal["cv_section", "interview"] = Field(description="Where the fact came from.")
-    source_ref: str = Field(description="CV section heading or interview question id.")
+    source: Literal["cv_section", "interview", "profile_review"] = Field(
+        description="Where the fact came from."
+    )
+    source_ref: str = Field(description="CV section heading, interview question id, or review.")
     quote: str = Field(min_length=1, description="The candidate's exact words, copied verbatim.")
 
 

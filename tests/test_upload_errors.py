@@ -1,6 +1,7 @@
 """Parsing errors reach the client with the right status and error shape.
 
-The real upload route comes in Phase 5; a test-only route stands in for it.
+A test-only route, so this also runs without a database (CI). The real route is
+tested in ``test_sessions_path_b.py``.
 """
 
 from pathlib import Path

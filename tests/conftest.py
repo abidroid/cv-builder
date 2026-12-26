@@ -48,18 +48,19 @@ from langgraph.types import Command  # noqa: E402
 from pydantic import SecretStr  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker  # noqa: E402
-from sqlalchemy.pool import NullPool  # noqa: E402
 
 from app import models  # noqa: E402, F401  # registers the tables on Base.metadata
 from app.config import settings  # noqa: E402
 from app.db import Base, checkpoint_serializer, create_db_engine, get_db  # noqa: E402
-from app.graph import build_graph  # noqa: E402
+from app.deps import get_pipeline, get_session_factory  # noqa: E402
+from app.graph import Pipeline, build_graph  # noqa: E402
 from app.llm import FakeLLM  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.schemas.activity import ActivityEntry  # noqa: E402
 from app.schemas.interview import MessageVerdict  # noqa: E402
 from app.schemas.state import CVState  # noqa: E402
 from app.security import create_access_token, limiter  # noqa: E402
+from app.services.activity_service import create_activity_recorder  # noqa: E402
 
 
 class FakeSession:
@@ -144,12 +145,14 @@ def live_api_key() -> SecretStr:
 async def db_engine() -> AsyncIterator[AsyncEngine]:
     """Connect to the Neon ``test`` branch and create the tables once per run.
 
-    NullPool opens a fresh connection for each use and closes it afterwards,
-    so no connection outlives the test that opened it.
+    Connections are pooled as in the real app: opening one to Neon takes over a
+    second, and a flow test needs dozens. This is safe because all tests share one
+    event loop (see pyproject.toml); a connection only works on the loop that
+    opened it.
     """
     if settings.test_database_url is None:
         pytest.skip("TEST_DATABASE_URL is not set; skipping tests that need Neon.")
-    engine = create_db_engine(settings.test_database_url.get_secret_value(), poolclass=NullPool)
+    engine = create_db_engine(settings.test_database_url.get_secret_value())
     async with engine.begin() as conn:
         await conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{TEST_SCHEMA}"'))
         await conn.run_sync(Base.metadata.create_all)
@@ -210,6 +213,25 @@ async def make_user(
         return {"Authorization": f"Bearer {create_access_token(str(user.id))}"}
 
     return create
+
+
+@pytest.fixture
+def use_models(
+    db_app: FastAPI, db_sessionmaker: async_sessionmaker[AsyncSession]
+) -> Callable[[FakeLLM, FakeLLM], Pipeline]:
+    """Return a function that gives the app a graph with two scripted models."""
+
+    def install(haiku: FakeLLM, sonnet: FakeLLM) -> Pipeline:
+        haiku.defaults = {MessageVerdict: MessageVerdict(kind="on_topic")}
+        record = create_activity_recorder(db_sessionmaker)
+        saver = InMemorySaver(serde=checkpoint_serializer())
+        graph = build_graph(saver, lambda: haiku, lambda: sonnet, record)
+        pipeline = Pipeline(graph, record, vision=lambda: haiku)
+        db_app.dependency_overrides[get_pipeline] = lambda: pipeline
+        db_app.dependency_overrides[get_session_factory] = lambda: db_sessionmaker
+        return pipeline
+
+    return install
 
 
 # --- The graph with scripted models -------------------------------------------

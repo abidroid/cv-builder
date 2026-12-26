@@ -136,7 +136,7 @@ def remove_instructions(text: str) -> tuple[str, list[str]]:
         kept += text[position:piece_start]
         removed.append(" ".join(text[piece_start:piece_end].split()))
         position = piece_end
-        # Keep the line structure: the CV parser works with line numbers.
+        # Keep the line break, or the lines before and after would become one.
         if text[piece_start:piece_end].endswith("\n"):
             kept += "\n"
     return kept + text[position:], removed

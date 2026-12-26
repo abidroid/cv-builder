@@ -200,7 +200,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
   synthetic inputs; keep outputs (they are submitted).
 - Stage 2: pytest. `asyncio_mode = "auto"`, `asyncio_default_fixture_loop_scope = "session"`.
 - `TEST_SCHEMA=<name>` gives a run its own tables, so groups of DB tests can run at the same time.
-- DB: Neon `test` branch via TEST_DATABASE_URL, NullPool, create tables once per session,
+- DB: Neon `test` branch via TEST_DATABASE_URL, normal pool (all tests share one event loop), create tables once per session,
   TRUNCATE ... RESTART IDENTITY CASCADE before each test. httpx AsyncClient + ASGITransport.
 - Required areas: routing (A vs B), loop limits (12 questions, 2 rewrites), planted fabrications
   rejected (fake employer, invented %, upgraded title), rendering (PDF + DOCX open, sections present,

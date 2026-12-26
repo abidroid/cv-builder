@@ -6,13 +6,12 @@ from datetime import timedelta
 import httpx
 import jwt
 import pytest
-from fastapi import FastAPI
-from langgraph.checkpoint.memory import InMemorySaver
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.config import settings
-from app.deps import get_checkpointer
+from app.graph import Pipeline
+from app.llm import FakeLLM
 from app.models import CVSession, User
 from app.security import create_access_token, decode_access_token
 
@@ -97,7 +96,7 @@ async def test_requests_without_a_valid_token_get_401(
 
 async def test_delete_account_removes_sessions_and_interviews(
     api: httpx.AsyncClient,
-    db_app: FastAPI,
+    use_models: Callable[[FakeLLM, FakeLLM], Pipeline],
     db_sessionmaker: async_sessionmaker[AsyncSession],
     make_user: Callable[[str], Awaitable[dict[str, str]]],
 ) -> None:
@@ -108,17 +107,13 @@ async def test_delete_account_removes_sessions_and_interviews(
         cv_session = CVSession(owner_id=owner, path="A")
         db.add(cv_session)
         await db.commit()
-    deleted: list[str] = []
-
-    class Saver(InMemorySaver):
-        async def adelete_thread(self, thread_id: str) -> None:
-            deleted.append(thread_id)
-
-    db_app.dependency_overrides[get_checkpointer] = lambda: Saver()
+    pipeline = use_models(FakeLLM(), FakeLLM())
+    config = {"configurable": {"thread_id": str(cv_session.id)}}
+    await pipeline.graph.aupdate_state(config, {"session_id": "x", "path": "A", "jd_text": "x"})
 
     assert (await api.delete("/me", headers=ada)).status_code == 204
 
-    assert deleted == [str(cv_session.id)]
+    assert await pipeline.checkpointer.aget(config) is None
     assert (await api.get("/auth/me", headers=ada)).status_code == 401
     assert (await api.get("/auth/me", headers=bob)).status_code == 200
     async with db_sessionmaker() as db:

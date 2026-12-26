@@ -100,7 +100,13 @@ class Settings(BaseSettings):
     jd_url_max_mb: int = 2
     jd_url_max_redirects: int = 3
     answer_max_chars: int = 2_000
+    # All facts and contact details together; a six-page CV has about 20,000.
+    profile_max_chars: int = 60_000
+    # Writing and checking takes about a minute. After this time it is stopped, and a
+    # session still marked "generating" (server restarted) may be generated again.
+    generation_timeout_s: float = 300.0
     session_ttl_days: int = 7
+    cleanup_interval_hours: int = 24
     rate_limit_login: str = "5/minute"
     rate_limit_signup: str = "10/hour"
     # Starting a session costs several model calls, so it is limited like generate.

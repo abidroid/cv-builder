@@ -16,6 +16,7 @@ the finished steps, including the user's answer, are already saved.
 import asyncio
 from collections import Counter
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import date
 from typing import Any, Literal
 
@@ -51,6 +52,28 @@ from app.schemas.state import CVState
 # Returns a new client per step, so each client's call log belongs to one step.
 LLMFactory = Callable[[], StructuredLLM]
 Update = dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Pipeline:
+    """Everything a service needs to run a session; built once at startup.
+
+    Attributes:
+        graph: The compiled graph.
+        record: Saves one line of the activity log.
+        vision: Makes the model that reads scanned pages, before the graph starts.
+    """
+
+    graph: CompiledStateGraph
+    record: RecordActivity
+    vision: LLMFactory
+
+    @property
+    def checkpointer(self) -> BaseCheckpointSaver:
+        """The store that holds every session's saved state."""
+        assert isinstance(self.graph.checkpointer, BaseCheckpointSaver)
+        return self.graph.checkpointer
+
 
 # What an interview turn can change.
 _INTERVIEW_FIELDS = (

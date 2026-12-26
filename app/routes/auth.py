@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.config import settings
-from app.deps import CheckpointerDep, CurrentUser, SessionDep
+from app.deps import CurrentUser, PipelineDep, SessionDep
 from app.models import User
 from app.schemas.api import SignupRequest, TokenResponse, UserResponse, error_responses
 from app.security import limiter
@@ -94,12 +94,12 @@ async def me(user: CurrentUser) -> User:
     status_code=204,
     responses=error_responses(401, 503),
 )
-async def delete_me(user: CurrentUser, db: SessionDep, checkpointer: CheckpointerDep) -> None:
+async def delete_me(user: CurrentUser, db: SessionDep, pipeline: PipelineDep) -> None:
     """Delete the logged-in user and everything they own.
 
     Args:
         user: Found through the token.
         db: Database session.
-        checkpointer: Where the interviews are saved.
+        pipeline: Knows where the interviews are saved.
     """
-    await auth_service.delete_account(db, user, checkpointer)
+    await auth_service.delete_account(db, user, pipeline.checkpointer)
