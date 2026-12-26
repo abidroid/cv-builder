@@ -35,20 +35,28 @@ services:
         sync: false             # e.g. https://cv-builder-web.onrender.com
 
   # ---------- Frontend: Next.js static export ----------
-  # Enabled in Phase 6. Until frontend/package.json exists its build would fail
-  # and block the whole Blueprint, so the service stays commented out.
-  # - type: web
-  #   name: cv-builder-web
-  #   runtime: static
-  #   rootDir: frontend
-  #   branch: main
-  #   buildCommand: npm ci && npm run build
-  #   staticPublishPath: out
-  #   autoDeploy: true
-  #   envVars:
-  #     - key: NEXT_PUBLIC_API_URL
-  #       sync: false             # e.g. https://cv-builder-api.onrender.com
-  #   headers:
-  #     - path: /*
-  #       name: X-Frame-Options
-  #       value: DENY
+  # Plain files on Render's CDN: free, and no Node server to run.
+  - type: web
+    name: cv-builder-web
+    runtime: static
+    rootDir: frontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    autoDeploy: true
+    envVars:
+      # Public on purpose: Next.js writes it into the files every visitor downloads.
+      - key: NEXT_PUBLIC_API_URL
+        value: https://cv-builder-api-h6bj.onrender.com
+      - key: NODE_VERSION
+        value: "24"
+    headers:
+      - path: /*
+        name: X-Frame-Options         # no other site may show ours in a frame
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy         # session ids stand in the address: do not pass them on
+        value: same-origin

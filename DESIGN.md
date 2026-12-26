@@ -93,7 +93,7 @@ verify).
 | State and sessions | Session row + LangGraph checkpoint in Neon; CV files rendered on demand from stored JSON; sessions auto-deleted after 7 days or on `DELETE` | Nothing stored on Render’s disk; deletion is one place | Saving files to disk or object storage |
 | Prompt design | Versioned prompt files per agent; rules “use only listed facts”, “cite fact\_ids”, “never add employers, titles, dates, degrees, numbers”; CV and JD wrapped in `<document>` tags marked as data | Prevents fabrication and resists injection | Prompts inline in code |
 | API style | REST sessions; `generate` starts the run and the frontend polls `GET /sessions/{id}` | No long-held requests; the same state feeds the Agent Activity panel | WebSockets (more moving parts) |
-| Frontend | Next.js + TypeScript static export, Tailwind, shadcn/ui | Bonus B3; served free as a Render static site | Plain HTML/CSS |
+| Frontend | Next.js + TypeScript static export, Tailwind, shadcn/ui, TanStack Query (see Frontend) | Bonus B3; served free as a Render static site | Plain HTML/CSS; a Next.js server (a second paid service that would only pass requests on) |
 | Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens. Unknown email and wrong password give the same answer in the same time | Bonus B1; per-user isolation. A token cannot be cancelled before it expires, so it lives only 60 minutes; every request still checks that the user exists | Auth0, Clerk, passlib |
 | Deployment | Render: API on a Starter web service, frontend as a static site, both in `render.yaml` | Always on, no server to manage, about $7/month | Contabo VPS, Railway, Fly.io, Cloud Run |
 | Monitoring | Langfuse Cloud, with CV text masked before it leaves the app | Per-agent traces, tokens, cost, latency | LangSmith (paid), plain logs |
@@ -195,6 +195,28 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 - **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
 - **Privacy:** no CV text or contact details in logs or traces. Error messages are the hidden leak, because a failed validation quotes its input: our logs keep only the type of an error and its code lines, and database errors hide their values. A test runs a session that crashes and searches logs and traces for the sample data; sessions auto-delete after 7 days; samples in the repo are synthetic.
 - **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
+
+### Frontend
+
+The browser shows and collects; every rule stays in the API. `GET /sessions/{id}` returns the whole
+state, and its `stage` picks the screen, so a refresh at any moment shows the same thing again.
+
+| Question | Choice | Why | Rejected, and the price |
+| --- | --- | --- | --- |
+| How does the page know the CV is finished? | It asks every 2 seconds while `stage` is `generating`, and stops at `done` or `failed` | One endpoint serves the screen and the live activity log | WebSockets (a second channel to secure and reconnect). Price: up to 2 seconds late |
+| Addresses | `/session/?id=...` | A static export cannot create a page for an id it does not know at build time | `/session/<id>` (needs a server) |
+| Login token | `localStorage`, valid 60 minutes | Survives a refresh; the API and the site have different domains | An httpOnly cookie, which a script cannot read, but it needs one shared domain and CSRF protection. We lower the risk by showing all text as text, never as HTML |
+| Downloads | Fetch the file with the token, then hand it to the browser | A plain link cannot send the token | The token in the address (it would end up in logs and history) |
+| Types | Written by hand in `lib/types.ts` | Short, and every line can be explained | Generated from OpenAPI (an extra tool and long files). Price: a changed schema must be changed twice |
+| Start of a session | Elapsed time and the list of work, no progress bar | The server answers only at the end, so a percentage would be invented | — |
+
+**Proof on screen.** The API returns `claims`: every line of the finished CV with its `fact_ids`. A click
+on a line shows the verdict and the user's own words behind it. Rejected lines are listed with their
+wording, reason, layer and fate. The CV on screen is drawn from the same `CVDocument`, in the same order,
+as the PDF and the DOCX.
+
+**Colour has one job.** Green means verified (or the main button), amber means overstated or partial, red
+means rejected or missing, and each comes with an icon and a word for people who cannot tell the colours apart.
 
 ## 8. Text extraction
 
