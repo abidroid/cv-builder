@@ -25,4 +25,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | 1 — Schemas, LLM helper and parsing | `docs/ai-logs/phase-01.md` |
 | 2 — The Analyst agent | `docs/ai-logs/analyst-agent-phase-02.md` |
 | 3 — Interviewer and the graph | `docs/ai-logs/interviewer-agent-phase-03.md` |
-| 4 — Writer, Fact-Checker, ATS and rendering | `docs/ai-logs/phase-04.md` |
+| 4 — Writer, Fact-Checker, ATS and rendering | `docs/ai-logs/writer-factcheck-phase-04.md` |
