@@ -273,7 +273,7 @@ Both parts run on Render from one `render.yaml` Blueprint, and every session is 
 
 - **Backend:** FastAPI on a Render Starter web service (512 MB, always on, about $7/month). If memory errors appear during evaluation runs, move up to Standard (2 GB) for the grading period.
 - **Frontend:** Next.js static export served as a free Render static site, calling the API over HTTPS.
-- **Database:** Neon PostgreSQL (free tier), shared by app tables and LangGraph checkpoints; schema changes through Alembic.
+- **Database:** Neon PostgreSQL (free tier), shared by app tables and LangGraph checkpoints; schema changes through Alembic. Three branches: `production` (live app only), `dev` (local work) and `test` (pytest), so a mistake or an unfinished migration on the laptop cannot reach live users.
 - **Secrets:** Anthropic and OpenAI keys, JWT secret, database URL and Langfuse keys as Render environment variables only; `.env` stays out of Git.
 - **Health:** `GET /health` checks the database and returns version information; Render restarts the service if it fails.
 - **Deploy early:** a skeleton is deployed on day 1, so every later feature is tested at the public URL, not only locally.
