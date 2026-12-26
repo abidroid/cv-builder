@@ -49,7 +49,7 @@ costs M15 — `.env` and `uploads/` go in `.gitignore` before the first commit; 
 ## 2. Before day 1 (you, not Claude Code)
 
 - [ ] Anthropic API key (Sonnet 5.5 + Haiku 5.5), OpenAI API key (judge only).
-- [ ] Neon: new project `cv-builder`, branches `production` and `test`; copy both DIRECT connection strings.
+- [ ] Neon: new project `cv-builder`, branches `production` (live), `dev` (local) and `test` (pytest); copy the DIRECT connection strings.
 - [ ] Langfuse Cloud: new project `cv-builder`; public + secret keys.
 - [ ] Render account connected to GitHub.
 - [ ] Empty public GitHub repo `cv-builder`; clone to `D:\development\iec35\cv-builder`.

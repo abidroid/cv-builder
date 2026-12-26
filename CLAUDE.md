@@ -40,8 +40,9 @@ Missing information becomes a question to the user, never a guess. Concretely:
 - Migrations: `uv run alembic revision --autogenerate -m "<msg>"` then `uv run alembic upgrade head`
 - Frontend: `cd frontend; npm run dev` -> http://localhost:3000 · checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
 - Do not start the API with `--no-reload` on Windows: psycopg needs the event loop that uvicorn only uses in reload mode.
-- Database: Neon serverless PostgreSQL. Branch `production` = dev/prod (`DATABASE_URL`),
-  branch `test` = pytest (`TEST_DATABASE_URL`). Use the DIRECT endpoint (no `-pooler`).
+- Database: Neon serverless PostgreSQL. Branch `production` = live app only (`DATABASE_URL` on Render),
+  branch `dev` = local development (`DATABASE_URL` in `.env`), branch `test` = pytest (`TEST_DATABASE_URL`).
+  Use the DIRECT endpoint (no `-pooler`). Run migrations on `dev` by hand; Render runs them on `production` at each deploy.
 - SQLAlchemy uses psycopg 3: scheme `postgresql+psycopg://` (async engine). Neon's
   `?sslmode=require` works with psycopg; `pool_pre_ping=True`, `pool_recycle=300`.
 - LangGraph checkpointer: `AsyncPostgresSaver` from `langgraph-checkpoint-postgres` on its own
