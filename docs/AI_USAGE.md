@@ -6,7 +6,7 @@ How AI tools were used to build this project.
 
 | Tool | Used for |
 | --- | --- |
-| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 to 4) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
+| Claude Code (Claude Opus 5.5 in phase 0, Claude Opus 5.6 in phases 1 to 5) | Planning and writing code phase by phase, following `CLAUDE.md` and `docs/DEVELOPMENT_PLAN.md` |
 
 ## How I worked
 
@@ -26,3 +26,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | 2 — The Analyst agent | `docs/ai-logs/analyst-agent-phase-02.md` |
 | 3 — Interviewer and the graph | `docs/ai-logs/interviewer-agent-phase-03.md` |
 | 4 — Writer, Fact-Checker, ATS and rendering | `docs/ai-logs/writer-factcheck-phase-04.md` |
+| 5 — API, auth, guardrails and monitoring | `docs/ai-logs/phase-05.md` |

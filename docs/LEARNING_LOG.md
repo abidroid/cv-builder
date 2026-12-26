@@ -137,3 +137,25 @@ each point was lost, and it is free and instant.
 Both use the same blocks; they only decide the style.
 _Added in review:_ `to_blocks` decides the text and its order once. A test opens both files and compares
 their text.
+
+## Phase 5 — API, auth, guardrails and monitoring
+
+**1. Why return 404, not 403, for another user's session?**
+We return 404 so the user does not know that it exists.
+_Added in review:_ 403 would mean "it exists, but it is not yours". With 404, somebody else's session
+looks exactly like one that never existed.
+
+**2. How does a hidden instruction inside an uploaded CV get neutralised?**
+(I was not sure at first; answered after an explanation.)
+It is treated as data, not as instructions.
+_Added in review:_ that is the second barrier. First, code (`remove_instructions`) cuts the sentence out
+before any agent sees it, shows the user what was cut and logs the count. The data tags in the prompts
+protect us when the code misses a new trick, and the Fact-Checker accepts nothing without a stored fact.
+
+**3. Why does generate return 202 instead of waiting?**
+(I was not sure at first; answered after an explanation.)
+The user gets a number, so the user waits.
+_Added in review:_ the number is the session id, not a token (a token is the login badge). 202 means
+"accepted, not finished yet". The work runs in the background, because rewrites and slow model calls
+could take longer than a browser connection lasts. The frontend asks `GET /sessions/{id}` again and
+again until the stage is `done` or `failed`.
