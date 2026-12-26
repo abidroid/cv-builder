@@ -38,7 +38,8 @@ Missing information becomes a question to the user, never a guess. Concretely:
 - Add a dependency: `uv add <pkg>` (dev: `uv add --dev <pkg>`), then
   `uv export --no-dev --format requirements-txt --no-hashes -o requirements.txt` (Render installs from it).
 - Migrations: `uv run alembic revision --autogenerate -m "<msg>"` then `uv run alembic upgrade head`
-- Frontend: `cd frontend; npm run dev` -> http://localhost:3000
+- Frontend: `cd frontend; npm run dev` -> http://localhost:3000 · checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
+- Do not start the API with `--no-reload` on Windows: psycopg needs the event loop that uvicorn only uses in reload mode.
 - Database: Neon serverless PostgreSQL. Branch `production` = dev/prod (`DATABASE_URL`),
   branch `test` = pytest (`TEST_DATABASE_URL`). Use the DIRECT endpoint (no `-pooler`).
 - SQLAlchemy uses psycopg 3: scheme `postgresql+psycopg://` (async engine). Neon's
@@ -73,7 +74,7 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | Auth (B1) | Signup/login, PyJWT HS256 60-minute tokens, pwdlib argon2 hashing; every session/CV route needs a token; another user's session -> 404 |
 | Rate limiting | slowapi: login 5/min/IP, signup 10/hour/IP, new session 10/hour/user, generate 10/hour/user -> 429 |
 | Observability | Langfuse Cloud (free) via LangChain CallbackHandler; inputs/outputs MASKED (no CV text, no contact details); one trace per session, one span per agent; request-id logging middleware |
-| Frontend (B3) | Next.js (App Router) + TypeScript, `output: "export"` (static), Tailwind CSS, shadcn/ui, TanStack Query. No dynamic route segments (static export): use query params, e.g. `/session?id=...` |
+| Frontend (B3) | Next.js (App Router) + TypeScript, `output: "export"` (static), Tailwind CSS, shadcn/ui (with lucide-react, sonner, next-themes), TanStack Query, Vitest for pure functions. No dynamic route segments (static export): use query params, e.g. `/session?id=...` |
 | Deployment | Render Blueprint `render.yaml`: API = Python web service, plan `0.5c-512mb` (Starter, $7, always on), `uvicorn --workers 1`; frontend = static site. Neon for data. Upgrade to `1c-2g` only if logs show OOM |
 | Evaluation | Own harness `evals/run.py` (one command) + LLM judge; results to `evals/results/` and Langfuse datasets |
 
@@ -121,7 +122,11 @@ notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
                           test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py
 samples/                  3+ generated CVs per path (synthetic personas only) + their inputs
-frontend/                 Next.js app
+frontend/                 Next.js app (static export)
+  src/app/                pages: / login signup new sessions session (?id=)
+  src/components/         ui/ (shadcn), layout/, start/, interview/, review/, results/, activity/
+  src/hooks/              use-auth.ts (token, user), use-session.ts (query, polling, mutations)
+  src/lib/                api.ts (every request), types.ts (mirrors app/schemas), and pure functions with lib.test.ts
 docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/, ai-logs/, AI_USAGE.md, LEARNING_LOG.md
 DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirements.txt
 ```

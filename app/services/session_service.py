@@ -246,6 +246,7 @@ async def get_state(
         original_cv=state.original_document,
         ats_before=state.ats_before,
         cv=state.document if done else None,
+        claims=state.draft.all_claims() if done and state.draft else [],
         ats_after=state.ats_after if done else None,
         change_log=state.change_log if done else [],
         fact_check=state.fact_check if done else None,

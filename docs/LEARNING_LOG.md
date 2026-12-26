@@ -159,3 +159,23 @@ _Added in review:_ the number is the session id, not a token (a token is the log
 "accepted, not finished yet". The work runs in the background, because rewrites and slow model calls
 could take longer than a browser connection lasts. The frontend asks `GET /sessions/{id}` again and
 again until the stage is `done` or `failed`.
+
+## Phase 6 — Frontend
+
+**1. Why a static export instead of a Next.js server on Render?**
+So that we don't need a separate server for the Next.js site.
+_Added in review:_ `next build` makes plain files, and Render serves them for free. A server would cost
+money and only pass requests on to our API. The price: no page per session id, so we use
+`/session/?id=...`.
+
+**2. How does the frontend know when generation is finished?**
+From the state graph.
+_Corrected in review:_ the browser never sees the graph. The backend runs it and saves the new `stage` in
+the database. The browser asks `GET /sessions/{id}` every 2 seconds (polling) and stops when `stage` is
+`done` or `failed`.
+
+**3. Where do the Agent Activity entries come from?**
+From the DB.
+_Added in review:_ from the table `activity_events`. Each graph step writes one entry: agent, step,
+decision, model, tokens and time, but no CV text. They arrive with the same `GET /sessions/{id}`, so the
+panel grows while the agents work.
