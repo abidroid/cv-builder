@@ -106,7 +106,9 @@ def setup_logging(level: str = "INFO") -> None:
     logging.getLogger("uvicorn").handlers.clear()
     logging.getLogger("uvicorn").propagate = True
     # httpx logs every address it opens, including links that users paste.
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    # The Anthropic library uses httpx2, which only repeats our activity log.
+    for name in ("httpx", "httpx2"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
 
 def new_request_id(incoming: str | None) -> str:

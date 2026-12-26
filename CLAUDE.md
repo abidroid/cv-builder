@@ -89,7 +89,7 @@ app/
                           cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport, RejectedClaim), results.py (AtsReport, Change), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
   security.py             argon2 hashing, JWT encode/decode, slowapi limiter
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
-  deps.py                 SessionDep, CurrentUser, GraphDep, LLM provider dependencies
+  deps.py                 SessionDep, CurrentUser, PipelineDep (graph + recorder + vision model), SessionFactoryDep
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
   services/               activity_service.py (saves the activity log), auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
@@ -148,7 +148,8 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
   verdicts JSON (Fact-Checker), model, prompt_version, tokens_in, tokens_out, latency_ms, created_at.
   **No CV text, no contact details.**
 - Uploaded files are parsed in memory and discarded. PDF/DOCX are rendered on demand from cv_json.
-- Expired sessions are deleted (with checkpoints) by a startup task + `DELETE /sessions/{id}`.
+- Expired sessions return 404 at once and are deleted (with checkpoints) at startup and every 24 h; also `DELETE /sessions/{id}`.
+- Editing the profile after a CV was made moves the session back to `review` and clears the result. Edited facts get source `profile_review`, set by the server.
 
 ## API contract
 | Method | Path | Auth | Success | Errors |
@@ -157,10 +158,10 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 | POST | /auth/login (OAuth2PasswordRequestForm) | public | 200 token | 401, 429 |
 | GET | /auth/me | token | 200 | 401 |
 | DELETE | /me | token | 204 (account + all sessions) | 401 |
-| POST | /sessions (multipart: path, jd_text or jd_file or jd_url, cv_file for B) | token | 201 + session state | 400 not a JD / empty / no text, 401, 413 > 5 MB, 415 type, 422, 503 |
+| POST | /sessions (multipart: path, jd_text or jd_file or jd_url, cv_file for B) | token | 201 + session state (waits for the analysis) | 400 not a JD / empty / no text, 401, 413 > 5 MB, 415 type, 422, 429, 503 |
 | GET | /sessions | token | 200 own sessions | 401 |
 | GET | /sessions/{id} | token, own only | 200 state (stage, question, profile, gap report, activity, ats, changelog) | 401, 404 |
-| POST | /sessions/{id}/answers | token | 200 next question or interview done | 401, 404, 409 not interviewing, 422 |
+| POST | /sessions/{id}/answers (question_id, text) | token | 200 next question or interview done | 401, 404, 409 not interviewing / old question, 422, 503 |
 | PUT | /sessions/{id}/profile | token | 200 | 401, 404, 409, 422 |
 | POST | /sessions/{id}/generate (template) | token | 202, frontend polls GET | 401, 404, 409 interview not finished, 429 |
 | GET | /sessions/{id}/cv.pdf · /cv.docx | token | 200 file | 401, 404 not generated, 409 still running |
