@@ -94,7 +94,7 @@ verify).
 | Prompt design | Versioned prompt files per agent; rules “use only listed facts”, “cite fact\_ids”, “never add employers, titles, dates, degrees, numbers”; CV and JD wrapped in `<document>` tags marked as data | Prevents fabrication and resists injection | Prompts inline in code |
 | API style | REST sessions; `generate` starts the run and the frontend polls `GET /sessions/{id}` | No long-held requests; the same state feeds the Agent Activity panel | WebSockets (more moving parts) |
 | Frontend | Next.js + TypeScript static export, Tailwind, shadcn/ui | Bonus B3; served free as a Render static site | Plain HTML/CSS |
-| Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens | Bonus B1; per-user isolation | Auth0, Clerk, passlib |
+| Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens. Unknown email and wrong password give the same answer in the same time | Bonus B1; per-user isolation. A token cannot be cancelled before it expires, so it lives only 60 minutes; every request still checks that the user exists | Auth0, Clerk, passlib |
 | Deployment | Render: API on a Starter web service, frontend as a static site, both in `render.yaml` | Always on, no server to manage, about $7/month | Contabo VPS, Railway, Fly.io, Cloud Run |
 | Monitoring | Langfuse Cloud, with CV text masked before it leaves the app | Per-agent traces, tokens, cost, latency | LangSmith (paid), plain logs |
 | Evaluation tools | Own harness + LLM judge, results saved to files and Langfuse datasets | One command; fits the six required metrics | DeepEval, Ragas (built for RAG metrics) |
@@ -179,7 +179,7 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 - **Chat:** off-topic and jailbreak messages get a fixed redirect and never reach the Writer.
 - **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes, no discriminatory wording); responses never include system prompts, keys or another user’s data.
 - **Privacy:** no CV text or contact details in logs; Langfuse receives masked inputs and outputs; sessions auto-delete after 7 days; samples in the repo are synthetic.
-- **Rate limits:** slowapi on login and generate (429).
+- **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
 
 ## 8. Text extraction
 

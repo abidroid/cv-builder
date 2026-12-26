@@ -71,7 +71,7 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | CV rendering | One `CVDocument` JSON -> ReportLab (PDF) and python-docx (DOCX). Single column, standard headings, real text, no tables/text boxes/images, 1–2 pages. Two templates (B4). Files rendered on demand, never stored on disk |
 | Relational DB | Neon PostgreSQL via SQLAlchemy 2.0 async + psycopg 3 + Alembic: `users`, `cv_sessions`, `activity_events` (+ LangGraph checkpoint tables) |
 | Auth (B1) | Signup/login, PyJWT HS256 60-minute tokens, pwdlib argon2 hashing; every session/CV route needs a token; another user's session -> 404 |
-| Rate limiting | slowapi: login 5/min/IP, generate 10/hour/user -> 429 |
+| Rate limiting | slowapi: login 5/min/IP, signup 10/hour/IP, new session 10/hour/user, generate 10/hour/user -> 429 |
 | Observability | Langfuse Cloud (free) via LangChain CallbackHandler; inputs/outputs MASKED (no CV text, no contact details); one trace per session, one span per agent; request-id logging middleware |
 | Frontend (B3) | Next.js (App Router) + TypeScript, `output: "export"` (static), Tailwind CSS, shadcn/ui, TanStack Query. No dynamic route segments (static export): use query params, e.g. `/session?id=...` |
 | Deployment | Render Blueprint `render.yaml`: API = Python web service, plan `0.5c-512mb` (Starter, $7, always on), `uvicorn --workers 1`; frontend = static site. Neon for data. Upgrade to `1c-2g` only if logs show OOM |
@@ -87,7 +87,7 @@ app/
   schemas/                Pydantic models: api.py (requests/responses), profile.py (Fact, CandidateProfile),
                           job.py (JobProfile), gap.py (GapReport, FitAssessment), interview.py (Slot, Question),
                           cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport, RejectedClaim), results.py (AtsReport, Change), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
-  security.py             argon2 hashing, JWT encode/decode
+  security.py             argon2 hashing, JWT encode/decode, slowapi limiter
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
   deps.py                 SessionDep, CurrentUser, GraphDep, LLM provider dependencies
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
@@ -153,7 +153,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 ## API contract
 | Method | Path | Auth | Success | Errors |
 |---|---|---|---|---|
-| POST | /auth/signup | public | 201 | 409 email taken, 422 |
+| POST | /auth/signup | public | 201 | 409 email taken, 422, 429 |
 | POST | /auth/login (OAuth2PasswordRequestForm) | public | 200 token | 401, 429 |
 | GET | /auth/me | token | 200 | 401 |
 | DELETE | /me | token | 204 (account + all sessions) | 401 |
@@ -199,6 +199,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - Stage 1: notebooks in `notebooks/` exercise each agent, then the full graph (InMemorySaver), on
   synthetic inputs; keep outputs (they are submitted).
 - Stage 2: pytest. `asyncio_mode = "auto"`, `asyncio_default_fixture_loop_scope = "session"`.
+- `TEST_SCHEMA=<name>` gives a run its own tables, so groups of DB tests can run at the same time.
 - DB: Neon `test` branch via TEST_DATABASE_URL, NullPool, create tables once per session,
   TRUNCATE ... RESTART IDENTITY CASCADE before each test. httpx AsyncClient + ASGITransport.
 - Required areas: routing (A vs B), loop limits (12 questions, 2 rewrites), planted fabrications

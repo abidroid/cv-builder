@@ -102,6 +102,9 @@ class Settings(BaseSettings):
     answer_max_chars: int = 2_000
     session_ttl_days: int = 7
     rate_limit_login: str = "5/minute"
+    rate_limit_signup: str = "10/hour"
+    # Starting a session costs several model calls, so it is limited like generate.
+    rate_limit_start: str = "10/hour"
     rate_limit_generate: str = "10/hour"
 
     # --- Monitoring (Langfuse Cloud) ----------------------------------------

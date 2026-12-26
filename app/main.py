@@ -7,6 +7,7 @@ No business logic lives in this module.
 """
 
 import logging
+import time
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from http import HTTPStatus
@@ -15,6 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
 from sqlalchemy.exc import InterfaceError, OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -24,8 +26,9 @@ from app.exceptions import DomainError, UpstreamUnavailableError
 from app.graph import build_graph
 from app.llm import haiku, sonnet
 from app.observability import REQUEST_ID_HEADER, RequestIdMiddleware, setup_logging
-from app.routes import health
+from app.routes import auth, health
 from app.schemas.api import ErrorDetail, ErrorResponse
+from app.security import limiter
 from app.services.activity_service import create_activity_recorder
 
 logger = logging.getLogger(__name__)
@@ -138,10 +141,29 @@ async def validation_error_handler(request: Request, exc: Exception) -> JSONResp
     return error_response(request, 422, "validation_error", "; ".join(problems[:5]))
 
 
+async def rate_limit_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Answer 429 and say when to try again.
+
+    Args:
+        request: The refused request; slowapi left the limit it broke on it.
+        exc: slowapi's `RateLimitExceeded`.
+
+    Returns:
+        The standard error response with a ``Retry-After`` header.
+    """
+    assert isinstance(exc, RateLimitExceeded)
+    limit, keys = request.state.view_rate_limit
+    reset_at = limiter.limiter.get_window_stats(limit, *keys)[0]
+    seconds = max(1, int(reset_at - time.time()) + 1)
+    message = f"Too many requests. Try again in {seconds} seconds."
+    headers = {"Retry-After": str(seconds)}
+    return error_response(request, 429, "rate_limit_exceeded", message, headers)
+
+
 async def database_error_handler(request: Request, exc: Exception) -> JSONResponse:
     """Turn a database connection lost in the middle of a request into a 503.
 
-    `get_connected_db` already retries opening the connection; this catches a
+    `connected_session` already retries opening the connection; this catches a
     failure later on (Neon suspended, network dropped). That is not the
     client's fault and may work again shortly, so 503 rather than 500.
 
@@ -201,7 +223,9 @@ def create_app() -> FastAPI:
     # Added last, so it is the outermost layer and also times CORS preflights.
     app.add_middleware(RequestIdMiddleware)
 
+    app.state.limiter = limiter  # slowapi looks for it here
     app.add_exception_handler(DomainError, domain_error_handler)
+    app.add_exception_handler(RateLimitExceeded, rate_limit_handler)
     app.add_exception_handler(OperationalError, database_error_handler)
     app.add_exception_handler(InterfaceError, database_error_handler)
     app.add_exception_handler(StarletteHTTPException, http_error_handler)
@@ -209,6 +233,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(Exception, unhandled_error_handler)
 
     app.include_router(health.router)
+    app.include_router(auth.router)
     return app
 
 

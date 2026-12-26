@@ -4,7 +4,6 @@ Services never import FastAPI's ``HTTPException``; they raise one of these and
 the single handler in `app.main` turns it into the standard error body
 ``{"error": {"code", "message", "request_id"}}``. Each class declares its own
 HTTP status, so the mapping lives next to the error, not inside the services.
-Later phases add their own subclasses here (SessionNotFoundError, ...).
 """
 
 
@@ -32,6 +31,30 @@ class DomainError(Exception):
         self.message = message or self.default_message
         self.headers = headers
         super().__init__(self.message)
+
+
+class InvalidCredentialsError(DomainError):
+    """The login failed, or the token is missing, changed or expired."""
+
+    status_code = 401
+    code = "invalid_credentials"
+    default_message = "Your login is not valid or has expired. Please log in again."
+
+    def __init__(self, message: str | None = None) -> None:
+        """Create the error with the header that HTTP requires on a 401.
+
+        Args:
+            message: Overrides the default message when given.
+        """
+        super().__init__(message, headers={"WWW-Authenticate": "Bearer"})
+
+
+class EmailTakenError(DomainError):
+    """Somebody already signed up with this email."""
+
+    status_code = 409
+    code = "email_taken"
+    default_message = "An account with this email already exists."
 
 
 class UpstreamUnavailableError(DomainError):

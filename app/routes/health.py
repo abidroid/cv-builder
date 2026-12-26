@@ -3,7 +3,7 @@
 from fastapi import APIRouter
 
 from app.deps import LazySessionDep
-from app.schemas.api import ErrorResponse, HealthResponse
+from app.schemas.api import HealthResponse, error_responses
 from app.services.health_service import check_health
 
 router = APIRouter(tags=["health"])
@@ -19,7 +19,7 @@ router = APIRouter(tags=["health"])
     ),
     response_model=HealthResponse,
     status_code=200,
-    responses={503: {"model": ErrorResponse, "description": "The database is not reachable."}},
+    responses=error_responses(503),
 )
 async def health(session: LazySessionDep) -> HealthResponse:
     """Report whether the service and its database are healthy.
