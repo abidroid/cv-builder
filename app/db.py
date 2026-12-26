@@ -79,6 +79,8 @@ def create_db_engine(database_url: str, **engine_kwargs: Any) -> AsyncEngine:
         # pooled connection before use and never keep one longer than 5 minutes.
         pool_pre_ping=True,
         pool_recycle=300,
+        # A database error would otherwise quote the values, e.g. a whole profile.
+        hide_parameters=True,
         **engine_kwargs,
     )
 

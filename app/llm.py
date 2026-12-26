@@ -191,7 +191,8 @@ class LLMClient:
         """
         start = time.perf_counter()
         try:
-            result = await model.ainvoke(messages)
+            # The name of the span in Langfuse: agent step and prompt version.
+            result = await model.ainvoke(messages, config={"run_name": prompt.label})
         except (ModelError, anthropic.APIError) as exc:
             # Type only: an API error message can repeat parts of the request.
             logger.error("LLM call failed: prompt=%s error=%s", prompt.label, type(exc).__name__)
