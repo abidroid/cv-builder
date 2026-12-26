@@ -4,12 +4,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.checks import FactCheckReport
+from app.schemas.checks import FactCheckReport, RejectedClaim
 from app.schemas.cv import CVDocument, CVDraft
 from app.schemas.gap import GapReport
 from app.schemas.interview import Exchange, Question, Slot
 from app.schemas.job import JobProfile
 from app.schemas.profile import CandidateProfile
+from app.schemas.results import AtsReport, Change
 
 
 class CVState(BaseModel):
@@ -41,6 +42,9 @@ class CVState(BaseModel):
     job: JobProfile | None = None
     profile: CandidateProfile | None = None
     gap_report: GapReport | None = None
+    original_profile: CandidateProfile | None = Field(
+        default=None, description="Path B: the facts as parsed, before interview and edits."
+    )
 
     # Gather (the counters enforce the loop limits in config)
     slots: list[Slot] = []
@@ -56,10 +60,14 @@ class CVState(BaseModel):
     draft: CVDraft | None = None
     fact_check: FactCheckReport | None = None
     rewrites: int = 0
+    rejected: list[RejectedClaim] = Field(default=[], description="Every claim that failed.")
 
     # Results
     original_document: CVDocument | None = Field(default=None, description="Path B only.")
     document: CVDocument | None = None
+    ats_before: AtsReport | None = Field(default=None, description="Path B only.")
+    ats_after: AtsReport | None = None
+    change_log: list[Change] = Field(default=[], description="Path B only.")
 
 
 # The types a saved state may contain. A checkpoint names the class to rebuild, so
@@ -74,5 +82,8 @@ CHECKPOINTED_TYPES: list[type[BaseModel]] = [
     Exchange,
     CVDraft,
     FactCheckReport,
+    RejectedClaim,
     CVDocument,
+    AtsReport,
+    Change,
 ]

@@ -112,6 +112,42 @@ class CandidateProfile(BaseModel):
             raise ValueError(f"Duplicate fact ids: {', '.join(duplicates)}")
         return self
 
+    def entry_ids(self) -> list[str]:
+        """List the jobs, projects and courses in the order they were given.
+
+        Returns:
+            Each ``entry_id`` once.
+        """
+        return list(dict.fromkeys(fact.entry_id for fact in self.facts if fact.entry_id))
+
+    def values(self, *types: FactType, entry_id: str | None = None) -> list[str]:
+        """Collect fact values of the given types.
+
+        Args:
+            *types: The kinds of fact wanted.
+            entry_id: The job or course they belong to; None for facts without one.
+
+        Returns:
+            The values in the order they were given.
+        """
+        return [f.value for f in self.facts if f.type in types and f.entry_id == entry_id]
+
+
+def section_of(entry_id: str | None) -> Literal["summary", "experience", "projects", "education"]:
+    """Tell which CV section an entry belongs to.
+
+    Args:
+        entry_id: ``exp1``, ``proj1``, ``edu1``, ... or None for a general statement.
+
+    Returns:
+        The section; anything with an unusual id is treated as experience.
+    """
+    if entry_id is None:
+        return "summary"
+    if entry_id.startswith("edu"):
+        return "education"
+    return "projects" if entry_id.startswith("proj") else "experience"
+
 
 class ExtractedFact(BaseModel):
     """What the model reports for one fact: where it stands, not what the text says.

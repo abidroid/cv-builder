@@ -10,7 +10,19 @@ from app.llm import FakeLLM
 from app.schemas.job import JobProfile
 from app.schemas.profile import ExtractedCV, ExtractedFact
 from app.schemas.state import CVState
-from tests.builders import JD, NO_CONTACT, make_gaps, make_job, make_plan, reading, tool
+from tests.builders import (
+    JD,
+    NO_CONTACT,
+    claim,
+    judge,
+    make_draft,
+    make_gaps,
+    make_job,
+    make_plan,
+    make_profile,
+    reading,
+    tool,
+)
 from tests.conftest import GraphHarness
 
 PATH_A = CVState(session_id="t", path="A", jd_text=JD)
@@ -92,11 +104,16 @@ async def test_recipe_is_rejected(harness: type[GraphHarness]) -> None:
     assert run.activity[0].decision == "rejected: not a job description"
 
 
-async def test_user_confirms_the_profile_before_the_graph_ends(
+async def test_path_b_writes_only_after_the_user_confirmed(
     harness: type[GraphHarness],
 ) -> None:
-    run = harness(HaikuBySchema(make_job(), CV, make_gaps(others=("r1",))), FakeLLM())
+    draft = make_draft(skills=[claim("c1", "SQL", "f1")])
+    run = harness(
+        HaikuBySchema(make_job(), CV, make_gaps(others=("r1",))),
+        FakeLLM(draft, judge(c1="supported")),
+    )
     state = await run.send(PATH_B)
+    assert state.draft is None
     edited = state.profile.model_copy(
         update={"contact": NO_CONTACT.model_copy(update={"full_name": "Sana Example"})}
     )
@@ -104,7 +121,43 @@ async def test_user_confirms_the_profile_before_the_graph_ends(
     state = await run.send(Command(resume=edited.model_dump()))
 
     assert await run.waiting_in() == ()
-    assert state.profile.contact.full_name == "Sana Example"
+    assert steps(run)[-3:] == ["write CV", "check claims", "score and change log"]
+    assert state.document.contact.full_name == "Sana Example"
+    assert state.document.skills == ["SQL"]
+    assert state.original_document.skills == ["SQL"]
+    assert state.ats_before is not None and state.ats_after is not None
+    assert state.change_log == []
+
+
+async def test_path_a_ends_with_a_cv_but_no_comparison(harness: type[GraphHarness]) -> None:
+    run = harness(
+        FakeLLM(make_job()),
+        FakeLLM(
+            make_plan("s4"),
+            make_draft(skills=[claim("c1", "Power BI", "f5")]),
+            judge(c1="supported"),
+        ),
+    )
+    await run.send(PATH_A)
+    for _ in range(5):
+        await run.answer("skip")
+
+    state = await run.send(Command(resume=make_profile().model_dump()))
+
+    assert await run.waiting_in() == ()
+    assert state.document.experience[0].employer == "Northwind Retail"
+    assert state.ats_after.matched == ["Power BI"]
+    assert state.ats_before is None and state.original_document is None
+
+
+async def test_empty_profile_goes_back_to_the_review(harness: type[GraphHarness]) -> None:
+    run = harness(HaikuBySchema(make_job(), CV, make_gaps(others=("r1",))), FakeLLM())
+    await run.send(PATH_B)
+
+    await run.send(Command(resume={"contact": NO_CONTACT.model_dump(), "facts": []}))
+
+    assert await run.waiting_in() == ("review_profile",)
+    assert run.sonnet.calls == []
 
 
 async def test_model_failure_keeps_the_answer(harness: type[GraphHarness]) -> None:
