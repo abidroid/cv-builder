@@ -191,7 +191,8 @@ class LLMClient:
         """
         start = time.perf_counter()
         try:
-            result = await model.ainvoke(messages)
+            # The name of the span in Langfuse: agent step and prompt version.
+            result = await model.ainvoke(messages, config={"run_name": prompt.label})
         except (ModelError, anthropic.APIError) as exc:
             # Type only: an API error message can repeat parts of the request.
             logger.error("LLM call failed: prompt=%s error=%s", prompt.label, type(exc).__name__)
@@ -252,6 +253,8 @@ class FakeLLM:
     Attributes:
         calls: Same as `LLMClient.calls`, with zero tokens.
         received: The inputs of every call, so a test can check what was sent.
+        defaults: Answers by type for calls a test does not care about. They are
+            used when the next scripted answer has another type, and not recorded.
     """
 
     def __init__(self, *answers: BaseModel | Exception) -> None:
@@ -263,6 +266,7 @@ class FakeLLM:
         self._answers = list(answers)
         self.calls: list[LLMCall] = []
         self.received: list[dict[str, str]] = []
+        self.defaults: dict[type[BaseModel], BaseModel] = {}
 
     async def structured[T: BaseModel](
         self,
@@ -298,6 +302,11 @@ class FakeLLM:
         self, schema: type[T], prompt: Prompt, inputs: dict[str, str]
     ) -> T:
         """Record one call and take its answer from the script."""
+        default = self.defaults.get(schema)
+        if isinstance(default, schema) and not (
+            self._answers and isinstance(self._answers[0], schema)
+        ):
+            return default
         self.received.append(inputs)
         self.calls.append(LLMCall("fake", prompt.label, 0, 0, 0.0))
         assert self._answers, f"FakeLLM has no answer left for {prompt.label}"

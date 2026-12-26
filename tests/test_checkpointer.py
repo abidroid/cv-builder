@@ -12,6 +12,7 @@ from app.db import open_checkpointer
 from app.graph import build_graph
 from app.llm import FakeLLM
 from app.models import ActivityEvent, CVSession, User
+from app.schemas.interview import MessageVerdict
 from app.schemas.state import CVState
 from app.services.activity_service import create_activity_recorder
 from tests.builders import JD, make_job, make_plan, reading, tool
@@ -43,7 +44,8 @@ async def test_interview_resumes_after_a_restart_and_is_logged(
     # New pool, new graph, new models: only Neon remembers the interview.
     async with open_checkpointer(url) as checkpointer:
         sonnet = FakeLLM(reading("answered", tool("Tableau", "I know Tableau")))
-        graph = new_graph(checkpointer, FakeLLM(), sonnet)
+        guard = FakeLLM(MessageVerdict(kind="on_topic"))
+        graph = new_graph(checkpointer, guard, sonnet)
         try:
             await graph.ainvoke(Command(resume="I know Tableau"), config)
             state = CVState.model_validate((await graph.aget_state(config)).values)
@@ -57,7 +59,12 @@ async def test_interview_resumes_after_a_restart_and_is_logged(
     async with db_sessionmaker() as session:
         query = select(ActivityEvent).order_by(ActivityEvent.seq)
         events = (await session.execute(query)).scalars().all()
-    assert [event.step for event in events] == ["job analysis", "plan", "read answer"]
+    assert [event.step for event in events] == [
+        "job analysis",
+        "plan",
+        "chat check",
+        "read answer",
+    ]
     assert "Tableau" not in " ".join(event.decision for event in events)
 
 

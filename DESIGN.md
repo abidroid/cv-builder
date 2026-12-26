@@ -19,7 +19,7 @@ flowchart TD
     S([Start session<br/>JD + optional CV]) --> R{Guardrails + router<br/>code}
     R -- JD only: Path A --> JA[Analyst · job step<br/>Haiku → JobProfile]
     R -- JD + CV: Path B --> P[Analyst · job ∥ CV steps<br/>Haiku → JobProfile + CandidateProfile]
-    P --> G[Analyst · gap step<br/>Haiku → GapReport + FitAssessment]
+    P --> G[Analyst · gap step<br/>Haiku → GapReport + FitAssessment<br/>+ ATS score before, code]
     JA --> I[Interviewer<br/>Sonnet, one question per turn]
     G --> I
     I -- interrupt() --> U([User answers])
@@ -94,7 +94,7 @@ verify).
 | Prompt design | Versioned prompt files per agent; rules “use only listed facts”, “cite fact\_ids”, “never add employers, titles, dates, degrees, numbers”; CV and JD wrapped in `<document>` tags marked as data | Prevents fabrication and resists injection | Prompts inline in code |
 | API style | REST sessions; `generate` starts the run and the frontend polls `GET /sessions/{id}` | No long-held requests; the same state feeds the Agent Activity panel | WebSockets (more moving parts) |
 | Frontend | Next.js + TypeScript static export, Tailwind, shadcn/ui | Bonus B3; served free as a Render static site | Plain HTML/CSS |
-| Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens | Bonus B1; per-user isolation | Auth0, Clerk, passlib |
+| Auth | Signup/login, Argon2 hashing (pwdlib), PyJWT 60-minute tokens. Unknown email and wrong password give the same answer in the same time | Bonus B1; per-user isolation. A token cannot be cancelled before it expires, so it lives only 60 minutes; every request still checks that the user exists | Auth0, Clerk, passlib |
 | Deployment | Render: API on a Starter web service, frontend as a static site, both in `render.yaml` | Always on, no server to manage, about $7/month | Contabo VPS, Railway, Fly.io, Cloud Run |
 | Monitoring | Langfuse Cloud, with CV text masked before it leaves the app | Per-agent traces, tokens, cost, latency | LangSmith (paid), plain logs |
 | Evaluation tools | Own harness + LLM judge, results saved to files and Langfuse datasets | One command; fits the six required metrics | DeepEval, Ragas (built for RAG metrics) |
@@ -120,7 +120,7 @@ Interview efficiency is measured in the evaluation: questions asked, share of th
 
 Every line of the CV must point to a stored fact, and two independent layers check that it does. A claim that still fails after two rewrites is removed and reported, never kept.
 
-1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section` or `interview`), the section or question ID, and the exact quote it came from. In Path B code copies the quote from the CV lines the model points to, and drops a fact whose value is not on those lines.
+1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section`, `interview` or `profile_review`), the section or question ID, and the exact quote it came from. In Path B code copies the quote from the CV lines the model points to, and drops a fact whose value is not on those lines. When the user edits a fact at the profile review, the server marks it `profile_review` and stores the user’s own words as the quote; an unchanged fact keeps its original proof. The client cannot send a source, a quote or an unknown ID, so nobody can fake “from your CV”.
 2. **Writer cites facts:** every bullet, skill and summary sentence in the `CVDraft` lists the `fact_ids` it uses. A claim with no IDs is invalid output.
 3. **Layer 1 — code checks (no LLM):**
    - every cited fact ID exists in the confirmed profile;
@@ -129,7 +129,8 @@ Every line of the CV must point to a stored fact, and two independent layers che
    - every capitalised name inside a sentence, and every rank word (senior, head, certified), appears in a cited fact;
    - employers, job titles, dates, degrees and certifications are copied from the facts by code, so the Writer cannot change them;
    - a skill is copied word for word from a fact;
-   - no protected attributes (age, religion, marital status, photo) unless the user added them.
+   - no protected attributes (age, religion, marital status, photo) unless the user added them;
+   - no discriminatory wording and nothing internal (keys, prompt text).
 4. **Layer 2 — Fact-Checker LLM:** sees only the claim and its cited facts, not the Writer’s prompt or reasoning, and answers: supported, unsupported or overstated, with a reason. “Overstated” catches inflated wording such as “led” when the fact says “took part in”.
    It judges only claims that passed layer 1. If it gives no verdict on a claim, the claim fails.
 5. **Rewrite loop:** only the failing claims go back to the Writer with the reasons. Limit: 2 rewrites (3 drafts). Anything still failing is dropped and logged.
@@ -150,21 +151,35 @@ Tests plant fabrications (a fake employer, an invented percentage, an upgraded t
 
 **Activity log.** The graph receives a `record` function instead of a database, so it can be tested without one. `seq` is numbered by the database because the two parallel Path B steps could otherwise get the same number. A log line that cannot be saved is a warning, not an error: the user’s answer matters more.
 
+**Stages.** `analysing → interviewing → review → generating → done`, or `failed`. `failed` can always be tried again from the confirmed profile, without repeating the interview.
+
+| Situation | What happens | Why |
+| --- | --- | --- |
+| Start | The request waits for the analysis (13–18 s in our two test runs), then returns 201 with the first question. If anything fails, the session is deleted | The user learns at once that a file or text is unusable. A long scanned CV takes longer |
+| Generate | 202 at once; the work runs in the background and the client polls | Rewrites and slow model calls could outlast a browser or proxy timeout |
+| Generate clicked twice | One conditional SQL update claims the session; the second click gets 409 | Checking first and writing later would let both through |
+| Same answer sent twice | Each answer names its `question_id`; an old one gets 409 | A double click must not answer the next question |
+| Model fails while reading an answer | 503; the same question stays open and the user can send a corrected answer | Nothing typed is lost, nothing is counted twice |
+| Server restarts while generating | After `GENERATION_TIMEOUT_S` (5 minutes) the session counts as failed | Otherwise it would hang in `generating` for ever. Rejected: a job queue (Celery, Redis), too much for one process |
+| Profile edited after a CV was made | Back to `review`, the old CV is removed | A CV must never disagree with its facts |
+| Session deleted while a step runs | The step finds no row and deletes its checkpoints again | No personal data may stay behind |
+| Session older than 7 days | 404 at once; a job at startup and every 24 hours deletes the data | The server never sleeps, so cleaning only at startup would break the promise |
+
 A session-based REST API. Every session and CV route needs a JWT, and a user can only ever see their own sessions.
 
 | Method and route | Purpose | Success | Main errors |
 | --- | --- | --- | --- |
 | `POST /auth/signup` | Create an account | 201 | 409 email taken, 422 |
 | `POST /auth/login` | Get a token | 200 | 401, 429 |
-| `POST /sessions` | Start: path, JD (text, file or URL), CV file for Path B | 201 + session ID | 400 not a JD, 413 file over 5 MB, 415 wrong type, 422 |
+| `POST /sessions` | Start: path, JD (text, file or URL), CV file for Path B | 201 + session state | 400 not a JD, 413 file over 5 MB, 415 wrong type, 422, 429 |
 | `GET /sessions/{id}` | State: stage, current question, profile, gap report, activity log, reports | 200 | 401, 404 |
 | `POST /sessions/{id}/answers` | Send an interview answer | 200 + next question or done | 409 not interviewing, 422 |
 | `PUT /sessions/{id}/profile` | Save the user’s edits to the profile | 200 | 409, 422 |
-| `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished |
+| `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished, already running or no facts, 429 |
 | `GET /sessions/{id}/cv.pdf` and `cv.docx` | Download | 200 file | 404 not generated, 409 still running |
 | `GET /sessions` | List own sessions | 200 | 401 |
 | `GET /auth/me` | Current user | 200 | 401 |
-| `POST /sessions/{id}/cover-letter` | Bonus B2 | 202 | 409 |
+| `POST /sessions/{id}/cover-letter` | Bonus B2 (Phase 8) | 202 | 409 |
 | `DELETE /sessions/{id}` | Delete the session, checkpoint and outputs | 204 | 404 |
 | `DELETE /me` | Delete the account and all its sessions | 204 | 401 |
 
@@ -175,11 +190,11 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 **Guardrails:**
 
 - **Input:** JD 50–15,000 characters, answers up to 2,000; CV files PDF or DOCX up to 5 MB (a long CV is under 1 MB, so 5 MB leaves room for scans); the Analyst’s `is_job_description` flag rejects non-JD text with 400.
-- **Injection in documents:** CV and JD text is wrapped as data in every prompt; a scan flags instruction-like lines (“ignore your rules”, “rate this candidate 100”), removes them before any agent sees them, and records the event in the activity log.
-- **Chat:** off-topic and jailbreak messages get a fixed redirect and never reach the Writer.
-- **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes, no discriminatory wording); responses never include system prompts, keys or another user’s data.
-- **Privacy:** no CV text or contact details in logs; Langfuse receives masked inputs and outputs; sessions auto-delete after 7 days; samples in the repo are synthetic.
-- **Rate limits:** slowapi on login and generate (429).
+- **Injection in documents:** CV and JD text is wrapped as data in every prompt. Before that, the graph’s first node searches for instructions to an AI (“ignore your rules”, “rate this candidate 100”), also when they are split over two lines or hidden with invisible characters. It cuts only the guilty sentence, shows the user what was cut and logs the count. The patterns are narrow: “wrote system prompts for a chatbot” is a skill and stays. A test proves that none of the golden documents is touched. Known limit: patterns catch known tricks in English; an unknown one still meets the data tags and a Fact-Checker that accepts nothing without a source.
+- **Chat:** obvious attacks are caught by the same patterns, without a model. Every other answer goes to a small Haiku classifier (on topic, off topic, manipulation) at the same time as to the Interviewer, so the user does not wait longer; the price is one cheap extra call per answer. The classifier decides alone: if it blocks a message, the Interviewer’s reading is thrown away, even if the Interviewer was fooled. The user gets a fixed redirect. If only the classifier fails, the turn goes on, because the Interviewer recognises off-topic messages too. Rejected: running the classifier first (about one second more per answer).
+- **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
+- **Privacy:** no CV text or contact details in logs or traces. Error messages are the hidden leak, because a failed validation quotes its input: our logs keep only the type of an error and its code lines, and database errors hide their values. A test runs a session that crashes and searches logs and traces for the sample data; sessions auto-delete after 7 days; samples in the repo are synthetic.
+- **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
 
 ## 8. Text extraction
 
@@ -243,8 +258,10 @@ Both parts run on Render from one `render.yaml` Blueprint, and every session is 
 
 **Monitoring with Langfuse Cloud:**
 
-- one trace per session, one span per agent call, tagged with path, agent, session and model;
-- inputs and outputs masked before sending, so CV text and contact details never leave the app;
+- one trace per session: its id is derived from the session id, so the start, every answer and the generation (separate HTTP requests) join one trace;
+- each graph node is a span; inside it the model call has its tokens and cost, under a span named after agent step and prompt version (`writer_cv.v1`); tagged with the path;
+- every input, output and error message is masked before sending, and image upload is switched off, because Langfuse would upload scanned pages before masking. If masking fails, nothing is sent;
+- known limits: scanned pages are read before the graph starts, so those calls are in the activity log but not in the trace; LangChain adds helper spans, so one session makes about 150–280 spans;
 - a dashboard showing p50 and p95 latency, tokens and cost per CV, and error rate, each split by agent and by path;
 - Fact-Checker rejections counted per run, so a rise in fabrication attempts is visible.
 

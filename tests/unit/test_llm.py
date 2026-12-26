@@ -42,7 +42,7 @@ class StubChat:
     def with_structured_output(self, schema: type, **kwargs: object) -> SimpleNamespace:
         """Return an object with the ``ainvoke`` method the client uses."""
 
-        async def ainvoke(messages: list) -> dict:
+        async def ainvoke(messages: list, config: dict) -> dict:
             self.sent.append(messages)
             answer = self.replies.pop(0)
             if isinstance(answer, Exception):

@@ -71,7 +71,7 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | CV rendering | One `CVDocument` JSON -> ReportLab (PDF) and python-docx (DOCX). Single column, standard headings, real text, no tables/text boxes/images, 1–2 pages. Two templates (B4). Files rendered on demand, never stored on disk |
 | Relational DB | Neon PostgreSQL via SQLAlchemy 2.0 async + psycopg 3 + Alembic: `users`, `cv_sessions`, `activity_events` (+ LangGraph checkpoint tables) |
 | Auth (B1) | Signup/login, PyJWT HS256 60-minute tokens, pwdlib argon2 hashing; every session/CV route needs a token; another user's session -> 404 |
-| Rate limiting | slowapi: login 5/min/IP, generate 10/hour/user -> 429 |
+| Rate limiting | slowapi: login 5/min/IP, signup 10/hour/IP, new session 10/hour/user, generate 10/hour/user -> 429 |
 | Observability | Langfuse Cloud (free) via LangChain CallbackHandler; inputs/outputs MASKED (no CV text, no contact details); one trace per session, one span per agent; request-id logging middleware |
 | Frontend (B3) | Next.js (App Router) + TypeScript, `output: "export"` (static), Tailwind CSS, shadcn/ui, TanStack Query. No dynamic route segments (static export): use query params, e.g. `/session?id=...` |
 | Deployment | Render Blueprint `render.yaml`: API = Python web service, plan `0.5c-512mb` (Starter, $7, always on), `uvicorn --workers 1`; frontend = static site. Neon for data. Upgrade to `1c-2g` only if logs show OOM |
@@ -87,9 +87,9 @@ app/
   schemas/                Pydantic models: api.py (requests/responses), profile.py (Fact, CandidateProfile),
                           job.py (JobProfile), gap.py (GapReport, FitAssessment), interview.py (Slot, Question),
                           cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport, RejectedClaim), results.py (AtsReport, Change), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
-  security.py             argon2 hashing, JWT encode/decode
+  security.py             argon2 hashing, JWT encode/decode, slowapi limiter
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
-  deps.py                 SessionDep, CurrentUser, GraphDep, LLM provider dependencies
+  deps.py                 SessionDep, CurrentUser, PipelineDep (graph + recorder + vision model), SessionFactoryDep
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
   services/               activity_service.py (saves the activity log), auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
@@ -97,7 +97,7 @@ app/
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, rewrite_claims, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md (never edit a released version; add v2)
+                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2)
   truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
@@ -148,19 +148,20 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
   verdicts JSON (Fact-Checker), model, prompt_version, tokens_in, tokens_out, latency_ms, created_at.
   **No CV text, no contact details.**
 - Uploaded files are parsed in memory and discarded. PDF/DOCX are rendered on demand from cv_json.
-- Expired sessions are deleted (with checkpoints) by a startup task + `DELETE /sessions/{id}`.
+- Expired sessions return 404 at once and are deleted (with checkpoints) at startup and every 24 h; also `DELETE /sessions/{id}`.
+- Editing the profile after a CV was made moves the session back to `review` and clears the result. Edited facts get source `profile_review`, set by the server.
 
 ## API contract
 | Method | Path | Auth | Success | Errors |
 |---|---|---|---|---|
-| POST | /auth/signup | public | 201 | 409 email taken, 422 |
+| POST | /auth/signup | public | 201 | 409 email taken, 422, 429 |
 | POST | /auth/login (OAuth2PasswordRequestForm) | public | 200 token | 401, 429 |
 | GET | /auth/me | token | 200 | 401 |
 | DELETE | /me | token | 204 (account + all sessions) | 401 |
-| POST | /sessions (multipart: path, jd_text or jd_file or jd_url, cv_file for B) | token | 201 + session state | 400 not a JD / empty / no text, 401, 413 > 5 MB, 415 type, 422, 503 |
+| POST | /sessions (multipart: path, jd_text or jd_file or jd_url, cv_file for B) | token | 201 + session state (waits for the analysis) | 400 not a JD / empty / no text, 401, 413 > 5 MB, 415 type, 422, 429, 503 |
 | GET | /sessions | token | 200 own sessions | 401 |
 | GET | /sessions/{id} | token, own only | 200 state (stage, question, profile, gap report, activity, ats, changelog) | 401, 404 |
-| POST | /sessions/{id}/answers | token | 200 next question or interview done | 401, 404, 409 not interviewing, 422 |
+| POST | /sessions/{id}/answers (question_id, text) | token | 200 next question or interview done | 401, 404, 409 not interviewing / old question, 422, 503 |
 | PUT | /sessions/{id}/profile | token | 200 | 401, 404, 409, 422 |
 | POST | /sessions/{id}/generate (template) | token | 202, frontend polls GET | 401, 404, 409 interview not finished, 429 |
 | GET | /sessions/{id}/cv.pdf · /cv.docx | token | 200 file | 401, 404 not generated, 409 still running |
@@ -179,8 +180,8 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - Input: JD 50–15,000 chars; answers ≤ 2,000 chars; empty input rejected; CV PDF/DOCX/TXT/MD ≤ 5 MB,
   checked by magic bytes; Analyst job step `is_job_description=false` -> 400.
 - Documents: scan CV/JD for instruction-like lines ("ignore your rules", "rate this candidate 100",
-  "system prompt") -> removed before any agent sees them; event logged and shown in Agent Activity.
-- Chat: off-topic / jailbreak classified (Haiku) -> fixed redirect, never reaches the Writer.
+  "system prompt") -> removed before any agent sees them (graph node `scan_documents`); event logged and shown in Agent Activity.
+- Chat: off-topic / jailbreak classified (code patterns, then Haiku in parallel with the Interviewer) -> fixed redirect, never reaches the Writer.
 - Output: no fabricated facts (Fact-Checker), no protected attributes (age, religion, marital status,
   photo) unless the user added them, no discriminatory wording, no system prompt / keys / other users' data.
 - Privacy: never log CV text or contact details; Langfuse masking; samples are synthetic; sessions expire after 7 days.
@@ -199,7 +200,8 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - Stage 1: notebooks in `notebooks/` exercise each agent, then the full graph (InMemorySaver), on
   synthetic inputs; keep outputs (they are submitted).
 - Stage 2: pytest. `asyncio_mode = "auto"`, `asyncio_default_fixture_loop_scope = "session"`.
-- DB: Neon `test` branch via TEST_DATABASE_URL, NullPool, create tables once per session,
+- `TEST_SCHEMA=<name>` gives a run its own tables, so groups of DB tests can run at the same time.
+- DB: Neon `test` branch via TEST_DATABASE_URL, normal pool (all tests share one event loop), create tables once per session,
   TRUNCATE ... RESTART IDENTITY CASCADE before each test. httpx AsyncClient + ASGITransport.
 - Required areas: routing (A vs B), loop limits (12 questions, 2 rewrites), planted fabrications
   rejected (fake employer, invented %, upgraded title), rendering (PDF + DOCX open, sections present,
