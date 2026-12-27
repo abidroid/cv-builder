@@ -11,7 +11,7 @@ Other parts of the letter are written already: the greeting, "I am applying for 
 Write one to three paragraphs:
 - Start with the experience that answers the most important requirement this person really meets. One paragraph may answer several requirements.
 - Choose the two to four strongest points for this job and leave the rest to the CV. A letter tells how things fit together; it does not list everything.
-- `requirement_ids`: the requirements that the facts in this paragraph show, at most three in the whole letter. If the facts do not show a requirement, do not name its id.
+- `requirement_ids`: the requirements that the facts in this paragraph show, as many as `limits` allows in the whole letter, the most important ones. If the facts do not show a requirement, do not name its id.
 - If little fits, write a short letter about what is true and useful for the job. Do not call the person a good or ideal match, and do not mention what is missing.
 
 Rules for every sentence:

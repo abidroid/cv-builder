@@ -92,7 +92,7 @@ def test_frame_of_the_letter_is_written_by_code() -> None:
     letter = build_letter(make_profile().contact, job, draft)
 
     assert letter.opening.startswith("I am applying for the position of Data Analyst. ")
-    assert letter.opening.endswith("Your job posting asks for Power BI and SQL.")
+    assert letter.opening.endswith("points of your job posting: Power BI; SQL.")
 
 
 def test_requirement_disappears_with_its_last_sentence() -> None:

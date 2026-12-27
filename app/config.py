@@ -84,6 +84,7 @@ class Settings(BaseSettings):
     max_bullets_total: int = 20
     # The model's part of a cover letter; with the fixed parts it stays on one page.
     max_letter_sentences: int = 8
+    max_letter_requirements: int = 3
     max_upload_mb: int = 5
     # A DOCX is a zip: refuse one that would unpack to far more than it weighs.
     max_docx_unpacked_mb: int = 50

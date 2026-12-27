@@ -140,6 +140,10 @@ async def write_cover_letter(
     def find_problems(answer: LetterDraft) -> list[str]:
         named = {rid for part in answer.paragraphs for rid in part.requirement_ids}
         problems = [f"There is no requirement {rid}." for rid in sorted(named - known)]
+        if len(named) > settings.max_letter_requirements:
+            problems.append(
+                f"Name at most {settings.max_letter_requirements} requirement_ids in total."
+            )
         if len(answer.as_cv_draft().summary) > limit:
             problems.append(f"Too long; write at most {limit} sentences.")
         return problems
@@ -150,12 +154,13 @@ async def write_cover_letter(
         {
             "job": _job_for_prompt(job),
             "candidate_facts": facts_for_prompt(profile),
-            "limits": f"At most {limit} sentences in the whole letter.",
+            "limits": f"At most {limit} sentences and {settings.max_letter_requirements} "
+            "different requirement_ids in the whole letter.",
         },
         check=find_problems,
     )
-    # What is still too long after the retry is cut at the end. An unknown requirement
-    # does no harm: `build_letter` only prints those that are in the job profile.
+    # What is still too long after the retry is cut at the end. Wrong requirement ids do
+    # no harm: `build_letter` prints the first few that are in the job profile.
     written = draft.as_cv_draft()
     return draft.keep_only(written.model_copy(update={"summary": written.summary[:limit]}))
 

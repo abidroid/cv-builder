@@ -4,6 +4,7 @@ Like `cv_document` for the CV: `LetterDraft` + job profile -> `CoverLetter` -> `
 which the PDF and the DOCX writer only style.
 """
 
+from app.config import settings
 from app.rendering.cv_document import Block, contact_blocks
 from app.schemas.job import JobProfile
 from app.schemas.letter import CoverLetter, LetterDraft
@@ -22,10 +23,12 @@ def build_letter(contact: ContactInfo, job: JobProfile, draft: LetterDraft) -> C
         The finished letter.
     """
     answered = {rid for part in draft.paragraphs for rid in part.requirement_ids}
-    wanted = [item.text for item in job.requirements() if item.id in answered]
+    wanted = [item.text.rstrip(". ") for item in job.requirements() if item.id in answered]
     opening = f"I am applying for the position of {job.role}."
     if wanted:
-        opening += f" Your job posting asks for {_join(wanted)}."
+        # A list after a colon: the wording of a job posting rarely fits into a sentence.
+        points = "; ".join(wanted[: settings.max_letter_requirements])
+        opening += f" I would like to respond to these points of your job posting: {points}."
     return CoverLetter(
         contact=contact,
         greeting="Dear Hiring Manager,",
@@ -35,15 +38,6 @@ def build_letter(contact: ContactInfo, job: JobProfile, draft: LetterDraft) -> C
         "I would be glad to tell you more in an interview.",
         sign_off="Kind regards,",
     )
-
-
-def _join(items: list[str]) -> str:
-    """Write a list as people do: "A, B and C"."""
-    items = [item.rstrip(". ") for item in items]
-    if len(items) == 1:
-        return items[0]
-    separator = "; " if any("," in item for item in items) else ", "
-    return f"{separator.join(items[:-1])} and {items[-1]}"
 
 
 def letter_blocks(letter: CoverLetter) -> list[Block]:

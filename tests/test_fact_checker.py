@@ -122,6 +122,14 @@ def test_letter_may_say_i_but_not_invent_a_name() -> None:
     assert "Google" in check_claims(invented, make_profile())[0].reason
 
 
+def test_month_may_be_spelled_out_but_not_changed() -> None:
+    right = make_draft(summary=[claim("c1", "Analyst since March 2021.", "f1", "f3")])
+    wrong = make_draft(summary=[claim("c1", "Analyst since May 2021.", "f1", "f3")])
+
+    assert check_claims(right, make_profile())[0].verdict == "supported"
+    assert "May" in check_claims(wrong, make_profile())[0].reason
+
+
 def test_unknown_fact_id_is_rejected() -> None:
     assert "f99" in verdict_on(bullet("Built weekly dashboards.", "f4", "f99"))[1]
 

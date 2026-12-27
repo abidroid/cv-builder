@@ -92,7 +92,7 @@ class CoverLetter(BaseModel):
                     "contact": CONTACT_EXAMPLE,
                     "greeting": "Dear Hiring Manager,",
                     "opening": "I am applying for the position of Data Analyst. "
-                    "Your job posting asks for Power BI.",
+                    "I would like to respond to these points of your job posting: Power BI.",
                     "body": [
                         [
                             {

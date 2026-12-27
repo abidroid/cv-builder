@@ -46,7 +46,7 @@ async def test_letter_is_written_only_on_request(
 
     letter = state.letter.document
     assert sentences(letter) == [HONEST.text]
-    assert letter.opening.endswith("Your job posting asks for Power BI.")
+    assert letter.opening.endswith("points of your job posting: Power BI.")
     assert letter.contact.full_name == "Sana Example"
     assert steps(run)[-2:] == ["write cover letter", "check letter"]
     assert state.document.skills == ["Power BI"]  # the CV stays as it was
