@@ -3,15 +3,29 @@
 import io
 
 import pymupdf
+import pytest
 from docx import Document
 
+from app.ats import score_cv
 from app.config import settings
-from app.rendering.cv_document import build_document, draft_from_facts, to_blocks
+from app.llm import FakeLLM
+from app.parsing.extract import extract_text
+from app.rendering.cv_document import build_document, document_text, draft_from_facts, to_blocks
 from app.rendering.docx import render_docx
+from app.rendering.letter_document import build_letter
 from app.rendering.pdf import render_pdf
+from app.rendering.templates import TEMPLATES
 from app.schemas.cv import CVDocument, DraftEntry
 from app.schemas.profile import CandidateProfile
-from tests.builders import claim, make_draft, make_fact, make_profile
+from tests.builders import claim, make_draft, make_fact, make_job, make_letter, make_profile
+
+EVERY_TEMPLATE = pytest.mark.parametrize("template", TEMPLATES)
+# A real sentence of 30 words, the longest one the prompts allow.
+LONG_LINE = (
+    "Coordinated the stock planning process with purchasing, logistics and finance "
+    "colleagues, prepared monthly forecasts for twelve product groups, and presented "
+    "delivery risks to store managers before every seasonal campaign started."
+)
 
 
 def pdf_words(data: bytes) -> list[str]:
@@ -67,20 +81,58 @@ def test_original_cv_keeps_the_candidates_words() -> None:
     assert document.skills == ["Power BI", "Excel"]
 
 
-def test_pdf_and_docx_hold_the_same_text() -> None:
+@EVERY_TEMPLATE
+def test_pdf_and_docx_hold_the_same_text(template: str) -> None:
     document = finished_cv()
     expected = " ".join(block.text + block.rest for block in to_blocks(document)).split()
 
-    assert pdf_words(render_pdf(document)) == expected
-    assert docx_words(render_docx(document)) == expected
+    assert pdf_words(render_pdf(document, template)) == expected
+    assert docx_words(render_docx(document, template)) == expected
 
 
-def test_docx_uses_real_headings() -> None:
-    word = Document(io.BytesIO(render_docx(finished_cv())))
+@EVERY_TEMPLATE
+def test_files_are_ats_friendly(template: str) -> None:
+    """One column of text under standard headings; no table, picture or text box."""
+    word = Document(io.BytesIO(render_docx(finished_cv(), template)))
 
     headings = [p.text for p in word.paragraphs if p.style.name == "Heading 1"]
     assert "Experience" in headings
     assert word.tables == []
+    assert word.inline_shapes._inline_lst == []
+    assert "txbxContent" not in word.element.xml
+    with pymupdf.open(stream=render_pdf(finished_cv(), template)) as pdf:
+        lefts = {round(block[0]) for block in pdf[0].get_text("blocks")}
+        assert pdf[0].get_images() == []
+    assert max(lefts) - min(lefts) < 20  # bullets are indented; nothing starts further right
+
+
+@EVERY_TEMPLATE
+async def test_a_parser_scores_the_file_like_the_original(template: str) -> None:
+    """Read our own PDF as an ATS would, and compare the scores."""
+    document, job = finished_cv(), make_job(("Power BI", "SQL"), ("dashboards",))
+    expected = score_cv(job, document_text(document), document)
+
+    parsed = await extract_text("cv.pdf", render_pdf(document, template), FakeLLM())
+
+    report = score_cv(job, parsed.text, document)
+    # Not the notes: they quote the word count, and a parser counts each "•" as a word.
+    assert (report.score, report.matched) == (expected.score, expected.matched)
+    assert expected.matched == ["Power BI", "dashboards"]
+
+
+@EVERY_TEMPLATE
+def test_letter_fits_one_page_and_both_files_agree(template: str) -> None:
+    sentences = [claim(f"c{n}", LONG_LINE, "f4") for n in range(settings.max_letter_sentences)]
+    draft = make_letter(*sentences, requirements=("r1",))
+    letter = build_letter(make_profile().contact, make_job(), draft)
+
+    pdf_file = render_pdf(letter, template)
+
+    assert pdf_words(pdf_file) == docx_words(render_docx(letter, template))
+    assert "Dear Hiring Manager," in " ".join(pdf_words(pdf_file))
+    with pymupdf.open(stream=pdf_file) as pdf:
+        assert len(pdf) == 1
+        assert pdf.metadata["title"] == "Cover Letter"
 
 
 def test_markup_and_accents_are_printed_as_typed() -> None:
@@ -91,13 +143,9 @@ def test_markup_and_accents_are_printed_as_typed() -> None:
         assert text in " ".join(words)
 
 
-def test_largest_allowed_cv_fits_two_pages() -> None:
-    # A real sentence of 30 words, the longest bullet the prompt allows.
-    line = (
-        "Coordinated the stock planning process with purchasing, logistics and finance "
-        "colleagues, prepared monthly forecasts for twelve product groups, and presented "
-        "delivery risks to store managers before every seasonal campaign started."
-    )
+@EVERY_TEMPLATE
+def test_largest_allowed_cv_fits_two_pages(template: str) -> None:
+    line = LONG_LINE
     assert len(line.split()) == 30
     facts = []
     for job in range(6):
@@ -122,5 +170,5 @@ def test_largest_allowed_cv_fits_two_pages() -> None:
         skills=[claim(f"k{n}", "Stakeholder management", "f1") for n in range(15)],
     )
 
-    with pymupdf.open(stream=render_pdf(build_document(profile, draft))) as pdf:
+    with pymupdf.open(stream=render_pdf(build_document(profile, draft), template)) as pdf:
         assert len(pdf) <= 2

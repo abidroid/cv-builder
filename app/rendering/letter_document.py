@@ -5,7 +5,8 @@ which the PDF and the DOCX writer only style.
 """
 
 from app.config import settings
-from app.rendering.cv_document import Block, contact_blocks
+from app.rendering.cv_document import Block, contact_blocks, to_blocks
+from app.schemas.cv import CVDocument
 from app.schemas.job import JobProfile
 from app.schemas.letter import CoverLetter, LetterDraft
 from app.schemas.profile import ContactInfo
@@ -57,3 +58,17 @@ def letter_blocks(letter: CoverLetter) -> list[Block]:
         *(Block("paragraph", text) for text in paragraphs),
         *name,
     ]
+
+
+def lay_out(document: CVDocument | CoverLetter) -> tuple[str, list[Block]]:
+    """Give the file writers what they need, whichever document it is.
+
+    Args:
+        document: A finished CV or letter.
+
+    Returns:
+        The file's title and its blocks.
+    """
+    if isinstance(document, CoverLetter):
+        return "Cover Letter", letter_blocks(document)
+    return "Curriculum Vitae", to_blocks(document)
