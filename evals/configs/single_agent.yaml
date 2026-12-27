@@ -1,0 +1,4 @@
+name: single_agent
+description: One Sonnet agent with the same prompts, tools and limits
+system: single_agent
+effort_sonnet: medium

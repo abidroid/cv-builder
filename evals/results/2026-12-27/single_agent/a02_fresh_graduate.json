@@ -1,0 +1,472 @@
+{
+ "case_id": "a02_fresh_graduate",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Hamza Yousaf",
+   "email": "hamza.yousaf@example.com",
+   "phone": "+92 300 0000102",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "degree",
+    "value": "BS Computer Science",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "BS Computer Science"
+   },
+   {
+    "id": "f2",
+    "type": "institution",
+    "value": "Lakeside Institute",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Lakeside Institute"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "2022 to June 2026",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I finished my BS Computer Science at Lakeside Institute in June 2026; I started in 2022."
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "final year project was a library booking website written in Python with Flask and a MySQL database",
+    "entry_id": "proj1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "My final year project was a library booking website written in Python with Flask and a MySQL database."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "worked on the final year project with two classmates; wrote the booking and login parts",
+    "entry_id": "proj1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I worked on the final year project with two classmates; I wrote the booking and login parts."
+   },
+   {
+    "id": "f6",
+    "type": "tool",
+    "value": "Python",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "written in Python"
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Flask",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Flask"
+   },
+   {
+    "id": "f8",
+    "type": "tool",
+    "value": "MySQL",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "MySQL database"
+   },
+   {
+    "id": "f9",
+    "type": "tool",
+    "value": "Git",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "We used Git and GitHub for the project."
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "GitHub",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "We used Git and GitHub for the project."
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "wrote the SQL queries for the project reports",
+    "entry_id": "proj1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I wrote the SQL queries for the project reports."
+   },
+   {
+    "id": "f12",
+    "type": "tool",
+    "value": "SQL",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I wrote the SQL queries for the project reports."
+   },
+   {
+    "id": "f13",
+    "type": "skill",
+    "value": "courses in databases, algorithms and web development",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I took courses in databases, algorithms and web development."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Computer Science graduate from Lakeside Institute with Python, Flask and SQL project experience.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f6",
+     "f7",
+     "f12"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Used Git and GitHub in a team final year project.",
+    "fact_ids": [
+     "f9",
+     "f10",
+     "f5"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "proj1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Built a library booking website in Python with Flask and a MySQL database as a final year project.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Wrote the booking and login parts, working with two classmates.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Wrote the SQL queries for the project reports.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "edu1",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Took courses in databases, algorithms and web development.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "Python",
+    "fact_ids": [
+     "f6"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "SQL",
+    "fact_ids": [
+     "f12"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "Git",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Flask",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c11",
+    "text": "MySQL",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c12",
+    "text": "GitHub",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "education",
+   "projects",
+   "skills"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Hamza Yousaf",
+   "email": "hamza.yousaf@example.com",
+   "phone": "+92 300 0000102",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "summary": "Computer Science graduate from Lakeside Institute with Python, Flask and SQL project experience. Used Git and GitHub in a team final year project.",
+  "experience": [],
+  "projects": [
+   "Built a library booking website in Python with Flask and a MySQL database as a final year project.",
+   "Wrote the booking and login parts, working with two classmates.",
+   "Wrote the SQL queries for the project reports."
+  ],
+  "education": [
+   {
+    "degree": "BS Computer Science",
+    "institution": "Lakeside Institute",
+    "dates": "2022 to June 2026",
+    "details": [
+     "Took courses in databases, algorithms and web development."
+    ]
+   }
+  ],
+  "skills": [
+   "Python",
+   "SQL",
+   "Git",
+   "Flask",
+   "MySQL",
+   "GitHub"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "education",
+   "projects",
+   "skills",
+   "experience",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your degree or current study, at which university, and when did or will you finish?",
+   "answer": "I finished my BS Computer Science at Lakeside Institute in June 2026; I started in 2022.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "What have you done with Python? Please say what you built or used it for, and where (university, project, work).",
+   "answer": "My final year project was a library booking website written in Python with Flask and a MySQL database. I worked on the final year project with two classmates; I wrote the booking and login parts.",
+   "told": [
+    3,
+    4
+   ]
+  },
+  {
+   "question": "Have you used Git? What did you use it for, and where?",
+   "answer": "We used Git and GitHub for the project.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "What have you done with SQL or relational databases? Please say what you did, and where.",
+   "answer": "My final year project was a library booking website written in Python with Flask and a MySQL database. I worked on the final year project with two classmates; I wrote the booking and login parts. I wrote the SQL queries for the project reports. I took courses in databases, algorithms and web development.",
+   "told": [
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "question": "Have you done an internship or used Docker? If yes, please say what you did.",
+   "answer": "I have never had a job or an internship. I have not used Docker or Django.",
+   "told": [
+    2,
+    9
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12474,
+   "tokens_out": 376,
+   "latency_ms": 2637.9059001337737,
+   "cache_read": 0,
+   "cache_write": 12470
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12899,
+   "tokens_out": 71,
+   "latency_ms": 1238.196900114417,
+   "cache_read": 12470,
+   "cache_write": 427
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13028,
+   "tokens_out": 340,
+   "latency_ms": 2413.0819998681545,
+   "cache_read": 12897,
+   "cache_write": 129
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13531,
+   "tokens_out": 503,
+   "latency_ms": 3054.9469001125544,
+   "cache_read": 13026,
+   "cache_write": 503
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14138,
+   "tokens_out": 255,
+   "latency_ms": 2341.201800154522,
+   "cache_read": 13529,
+   "cache_write": 607
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14568,
+   "tokens_out": 359,
+   "latency_ms": 3101.670099887997,
+   "cache_read": 14136,
+   "cache_write": 430
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15040,
+   "tokens_out": 658,
+   "latency_ms": 3875.375999836251,
+   "cache_read": 14566,
+   "cache_write": 472
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15805,
+   "tokens_out": 773,
+   "latency_ms": 4476.743400096893,
+   "cache_read": 15038,
+   "cache_write": 765
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 971,
+   "tokens_out": 15,
+   "latency_ms": 810.9035000670701,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 977,
+   "tokens_out": 18,
+   "latency_ms": 675.3512001596391,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 972,
+   "tokens_out": 15,
+   "latency_ms": 727.3514999542385,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 982,
+   "tokens_out": 24,
+   "latency_ms": 716.9979999307543,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 987,
+   "tokens_out": 18,
+   "latency_ms": 708.6921997833997,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 23.13933779974468
+}

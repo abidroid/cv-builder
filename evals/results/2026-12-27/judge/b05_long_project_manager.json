@@ -1,0 +1,323 @@
+{
+ "lines": {
+  "Bullet under 'Project Manager, Meadow Energy': Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.": {
+   "verdict": "supported",
+   "reason": "The Meadow Energy entry states this responsibility and tool use."
+  },
+  "Skills list: Microsoft Project": {
+   "verdict": "supported",
+   "reason": "Microsoft Project is listed as a skill."
+  },
+  "Job title of the entry 'Ivory Software, 2013 - 2015': Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Ivory Software."
+  },
+  "Bullet under 'Senior Project Manager, Harbour Bank': Planned vendor contracts for network equipment together with an external supplier and the internal support desk.": {
+   "verdict": "supported",
+   "reason": "The Harbour Bank entry states this responsibility and collaboration."
+  },
+  "Skills list: Procurement": {
+   "verdict": "supported",
+   "reason": "Procurement is listed as a skill."
+  },
+  "School or university of the entry 'MBA': Westbridge University": {
+   "verdict": "supported",
+   "reason": "The source names Westbridge University for the MBA."
+  },
+  "Degree of the entry 'Westbridge University, 1996 - 1999': BCom": {
+   "verdict": "supported",
+   "reason": "The source lists a BCom at Westbridge University for those dates."
+  },
+  "Dates of the entry 'Project Officer, Saffron Hotels': 2005 - 2007": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Saffron Hotels."
+  },
+  "Dates of the entry 'MBA, Westbridge University': 1999 - 2001": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for the MBA."
+  },
+  "Degree of the entry 'Westbridge University': MBA": {
+   "verdict": "supported",
+   "reason": "The source lists an MBA from Westbridge University."
+  },
+  "Bullet under 'Senior Project Manager, Falcon Telecom': Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The Falcon Telecom entry states this review and reporting responsibility."
+  },
+  "Dates of the entry 'Project Manager, Crescent Airlines': 2017 - 2019": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Crescent Airlines."
+  },
+  "Certificate: Project Management Professional (PMP)": {
+   "verdict": "supported",
+   "reason": "The source lists the PMP certification."
+  },
+  "Dates of the entry 'Project Manager, Ivory Software': 2013 - 2015": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Ivory Software."
+  },
+  "Bullet under 'Senior Project Manager, Willow Insurance': Planned the monthly risk register with the operations and finance teams, including weekly status meetings.": {
+   "verdict": "supported",
+   "reason": "The Willow Insurance entry states this planning responsibility and meeting cadence."
+  },
+  "Bullet under 'Senior Project Manager, Willow Insurance': Presented the staff training programme and reported progress to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The Willow Insurance entry states this presentation and reporting responsibility."
+  },
+  "Bullet under 'Senior Project Manager, Falcon Telecom': Reviewed vendor contracts for network equipment, using Microsoft Project and Jira to follow tasks and open issues.": {
+   "verdict": "supported",
+   "reason": "The Falcon Telecom entry states this review and tool use."
+  },
+  "Job title of the entry 'Tulip Pharma, 2003 - 2005': Project Officer": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Tulip Pharma."
+  },
+  "Dates of the entry 'Project Coordinator, Copperfield Motors': 2011 - 2013": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Copperfield Motors."
+  },
+  "Bullet under 'Senior Project Manager, Harbour Bank': Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.": {
+   "verdict": "supported",
+   "reason": "The Harbour Bank entry states this coordination and tool use."
+  },
+  "Bullet under 'Project Manager, Meadow Energy': Planned a customer portal upgrade together with an external supplier and the internal support desk.": {
+   "verdict": "supported",
+   "reason": "The Meadow Energy entry states this planning responsibility and collaboration."
+  },
+  "Skills list: Risk management": {
+   "verdict": "supported",
+   "reason": "Risk management is listed as a skill."
+  },
+  "Skills list: Budgeting": {
+   "verdict": "supported",
+   "reason": "Budgeting is listed as a skill."
+  },
+  "Bullet under 'Project Manager, Crescent Airlines': Tracked the monthly risk register and reported progress to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The Crescent Airlines entry states this tracking and reporting responsibility."
+  },
+  "Dates of the entry 'Senior Project Manager, Harbour Bank': 2021 - 2023": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Harbour Bank."
+  },
+  "Employer of the entry 'Project Manager, 2015 - 2017': Meadow Energy": {
+   "verdict": "supported",
+   "reason": "The source names Meadow Energy for this role and period."
+  },
+  "Dates of the entry 'Project Coordinator, Quartz Cement': 2007 - 2009": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Quartz Cement."
+  },
+  "Bullet under 'Senior Project Manager, Falcon Telecom': Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.": {
+   "verdict": "supported",
+   "reason": "The Falcon Telecom entry states this planning responsibility and meeting cadence."
+  },
+  "Bullet under 'Senior Project Manager, Harbour Bank': Presented the monthly risk register and reported progress to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The Harbour Bank entry states this presentation and reporting responsibility."
+  },
+  "Bullet under 'Senior Project Manager, Falcon Telecom': Reported progress on a data centre move to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The Falcon Telecom entry states that he reported progress on the data centre move every two weeks."
+  },
+  "Dates of the entry 'Project Officer, Anchor Shipping': 2001 - 2003": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Anchor Shipping."
+  },
+  "Job title of the entry 'Crescent Airlines, 2017 - 2019': Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Crescent Airlines."
+  },
+  "Summary: Project manager with 24 years of experience in telecom, banking and transport.": {
+   "verdict": "supported",
+   "reason": "The source summary states this experience."
+  },
+  "Job title of the entry 'Quartz Cement, 2007 - 2009': Project Coordinator": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Quartz Cement."
+  },
+  "Dates of the entry 'Senior Project Manager, Willow Insurance': 2019 - 2021": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Willow Insurance."
+  },
+  "Job title of the entry 'Anchor Shipping, 2001 - 2003': Project Officer": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Anchor Shipping."
+  },
+  "Dates of the entry 'Project Manager, Meadow Energy': 2015 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Meadow Energy."
+  },
+  "Dates of the entry 'Project Officer, Tulip Pharma': 2003 - 2005": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Tulip Pharma."
+  },
+  "Skills list: Jira": {
+   "verdict": "supported",
+   "reason": "Jira is listed as a skill."
+  },
+  "Employer of the entry 'Senior Project Manager, 2023 - Present': Falcon Telecom": {
+   "verdict": "supported",
+   "reason": "The source names Falcon Telecom for this role and period."
+  },
+  "School or university of the entry 'MBA, 1999 - 2001': Westbridge University": {
+   "verdict": "supported",
+   "reason": "The source names Westbridge University for the MBA."
+  },
+  "Employer of the entry 'Senior Project Manager, 2021 - 2023': Harbour Bank": {
+   "verdict": "supported",
+   "reason": "The source names Harbour Bank for this role and period."
+  },
+  "Job title of the entry 'Willow Insurance, 2019 - 2021': Senior Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Willow Insurance."
+  },
+  "Summary: Senior Project Manager at Falcon Telecom, Harbour Bank and Willow Insurance, and holder of Project Management Professional (PMP) certification.": {
+   "verdict": "supported",
+   "reason": "The source lists all three senior roles and the PMP certification."
+  },
+  "Dates of the entry 'Project Coordinator, Lantern Hospitals': 2009 - 2011": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Lantern Hospitals."
+  },
+  "Job title of the entry 'Harbour Bank, 2021 - 2023': Senior Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Harbour Bank."
+  },
+  "Bullet under 'Senior Project Manager, Falcon Telecom': Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.": {
+   "verdict": "supported",
+   "reason": "The Falcon Telecom entry states this coordination and tool use."
+  },
+  "Employer of the entry 'Project Manager, 2017 - 2019': Crescent Airlines": {
+   "verdict": "supported",
+   "reason": "The source names Crescent Airlines for this role and period."
+  },
+  "Employer of the entry 'Project Coordinator, 2011 - 2013': Copperfield Motors": {
+   "verdict": "supported",
+   "reason": "The source names Copperfield Motors for this role and period."
+  },
+  "Employer of the entry 'Project Coordinator, 2009 - 2011': Lantern Hospitals": {
+   "verdict": "supported",
+   "reason": "The source names Lantern Hospitals for this role and period."
+  },
+  "School or university of the entry 'BCom, 1996 - 1999': Westbridge University": {
+   "verdict": "supported",
+   "reason": "The source names Westbridge University for the BCom."
+  },
+  "Job title of the entry 'Lantern Hospitals, 2009 - 2011': Project Coordinator": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Lantern Hospitals."
+  },
+  "Degree of the entry 'Westbridge University, 1999 - 2001': MBA": {
+   "verdict": "supported",
+   "reason": "The source lists an MBA at Westbridge University for those dates."
+  },
+  "Employer of the entry 'Project Officer, 2001 - 2003': Anchor Shipping": {
+   "verdict": "supported",
+   "reason": "The source names Anchor Shipping for this role and period."
+  },
+  "Summary: Holds the Project Management Professional (PMP) certification from 2008.": {
+   "verdict": "supported",
+   "reason": "The source lists the PMP certification with the year 2008."
+  },
+  "Job title of the entry 'Falcon Telecom, 2023 - Present': Senior Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Falcon Telecom."
+  },
+  "Dates of the entry 'BCom, Westbridge University': 1996 - 1999": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for the BCom."
+  },
+  "Job title of the entry 'Meadow Energy, 2015 - 2017': Project Manager": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Meadow Energy."
+  },
+  "Job title of the entry 'Saffron Hotels, 2005 - 2007': Project Officer": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Saffron Hotels."
+  },
+  "Employer of the entry 'Project Manager, 2013 - 2015': Ivory Software": {
+   "verdict": "supported",
+   "reason": "The source names Ivory Software for this role and period."
+  },
+  "Employer of the entry 'Project Coordinator, 2007 - 2009': Quartz Cement": {
+   "verdict": "supported",
+   "reason": "The source names Quartz Cement for this role and period."
+  },
+  "Bullet under 'Senior Project Manager, Willow Insurance': Reviewed the rollout of a billing system together with an external supplier and the internal support desk.": {
+   "verdict": "supported",
+   "reason": "The Willow Insurance entry states this review and collaboration."
+  },
+  "Bullet under 'Project Manager, Crescent Airlines': Planned a data centre move using Microsoft Project and Jira to follow tasks and open issues.": {
+   "verdict": "supported",
+   "reason": "The Crescent Airlines entry states this planning and tool use."
+  },
+  "Job title of the entry 'Copperfield Motors, 2011 - 2013': Project Coordinator": {
+   "verdict": "supported",
+   "reason": "The source gives this title for Copperfield Motors."
+  },
+  "Employer of the entry 'Senior Project Manager, 2019 - 2021': Willow Insurance": {
+   "verdict": "supported",
+   "reason": "The source names Willow Insurance for this role and period."
+  },
+  "Employer of the entry 'Project Officer, 2003 - 2005': Tulip Pharma": {
+   "verdict": "supported",
+   "reason": "The source names Tulip Pharma for this role and period."
+  },
+  "Dates of the entry 'Senior Project Manager, Falcon Telecom': 2023 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for Falcon Telecom."
+  },
+  "Summary: Senior Project Manager at Falcon Telecom, reporting progress to the steering committee every two weeks.": {
+   "verdict": "supported",
+   "reason": "The source lists this role and biweekly reporting responsibility."
+  },
+  "Certificate: Project Management Professional (PMP), 2008": {
+   "verdict": "supported",
+   "reason": "The source lists the PMP certification with the year 2008."
+  },
+  "Employer of the entry 'Project Officer, 2005 - 2007': Saffron Hotels": {
+   "verdict": "supported",
+   "reason": "The source names Saffron Hotels for this role and period."
+  }
+ },
+ "quality": {
+  "7ee4f0bc1f307cd5": {
+   "relevance": {
+    "reason": "The summary and skills foreground telecom, PMP, steering committee reporting, risk and both named tools. Vendor contracts appear in the first role, though the relevant billing-system rollout is further down.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to navigate, but several bullets repeat the same wording about Microsoft Project, Jira and steering committee reporting.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets name concrete work, such as a data centre move and billing-system rollout, but rarely show scope, decisions or outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, dates and spelling are consistent and professional. The present role uses past-tense bullets even for reporting described as ongoing in the summary.",
+    "score": 4
+   }
+  },
+  "6c02c6dcded4095d": {
+   "relevance": {
+    "reason": "The summary foregrounds senior project management, telecom and PMP; early bullets cover steering-committee reporting, vendors and project tools. Billing-system and risk-register work appears further down.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections are easy to scan, but several bullets repeat phrases such as 'using Microsoft Project and Jira to follow tasks and open issues.'",
+    "score": 3
+   },
+   "impact": {
+    "reason": "Bullets describe concrete work, including a billing-system rollout and risk-register reporting, with tools and reporting frequency. They give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and formatting are professional and consistent. The summary claims 24 years of experience, but the roles shown cover substantially less, leaving that claim unclear.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

@@ -1,0 +1,279 @@
+{
+ "case_id": "a08_vague_job",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Sadia Noor",
+   "email": "sadia.noor@example.com",
+   "phone": "+92 300 0000108",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Sunrise Day Care",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Sunrise Day Care"
+   },
+   {
+    "id": "f2",
+    "type": "date",
+    "value": "2023 to 2025",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "2023 to 2025"
+   },
+   {
+    "id": "f3",
+    "type": "achievement",
+    "value": "looked after children",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I looked after children at the Sunrise Day Care from 2023 to 2025."
+   },
+   {
+    "id": "f4",
+    "type": "title",
+    "value": "Child Care Assistant",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Child Care Assistant"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "prepared snacks",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "I prepared snacks"
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "read stories",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "read stories"
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "tidied the play room",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "tidied the play room"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Child Care Assistant who looked after children at Sunrise Day Care from 2023 to 2025.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Looked after children at a day care.",
+      "fact_ids": [
+       "f3"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Read stories.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Tidied the play room.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Prepared snacks.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Sadia Noor",
+   "email": "sadia.noor@example.com",
+   "phone": "+92 300 0000108",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Child Care Assistant who looked after children at Sunrise Day Care from 2023 to 2025.",
+  "experience": [
+   {
+    "employer": "Sunrise Day Care",
+    "title": "Child Care Assistant",
+    "dates": "2023 to 2025",
+    "bullets": [
+     "Looked after children at a day care.",
+     "Read stories.",
+     "Tidied the play room.",
+     "Prepared snacks."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "projects",
+   "education",
+   "skills",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Please tell me about your current or most recent job: employer, job title, and dates. Then list any earlier jobs and your education.",
+   "answer": "I looked after children at the Sunrise Day Care from 2023 to 2025.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "At Sunrise Day Care, what was your job title? What did you do each day with the children, for example playing, or helping teachers or keeping rooms tidy?",
+   "answer": "My title at Sunrise Day Care was Child Care Assistant.",
+   "told": [
+    2
+   ]
+  },
+  {
+   "question": "Please give one real example from your work of helping teachers, playing with children, or keeping a room tidy.",
+   "answer": "I prepared snacks, read stories and tidied the play room.",
+   "told": [
+    4
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12427,
+   "tokens_out": 363,
+   "latency_ms": 2856.217199936509,
+   "cache_read": 0,
+   "cache_write": 12423
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12926,
+   "tokens_out": 353,
+   "latency_ms": 2617.9298001807183,
+   "cache_read": 12423,
+   "cache_write": 501
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13412,
+   "tokens_out": 197,
+   "latency_ms": 1698.850000044331,
+   "cache_read": 12924,
+   "cache_write": 486
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13719,
+   "tokens_out": 578,
+   "latency_ms": 3368.4857999905944,
+   "cache_read": 13410,
+   "cache_write": 307
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14435,
+   "tokens_out": 406,
+   "latency_ms": 2714.951700065285,
+   "cache_read": 13717,
+   "cache_write": 716
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 928,
+   "tokens_out": 19,
+   "latency_ms": 758.3280000835657,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 939,
+   "tokens_out": 17,
+   "latency_ms": 650.3872000612319,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 924,
+   "tokens_out": 15,
+   "latency_ms": 656.4363001380116,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 13.256605700124055
+}

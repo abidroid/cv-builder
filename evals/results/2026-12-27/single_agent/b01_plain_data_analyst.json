@@ -1,0 +1,412 @@
+{
+ "case_id": "b01_plain_data_analyst",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Sana Mirza",
+   "email": "sana.mirza@example.com",
+   "phone": "+92 300 0000001",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "Data analyst with four years of experience in retail reporting.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Summary",
+    "quote": "Data analyst with four years of experience in retail reporting."
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Northwind Retail",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "title",
+    "value": "Data Analyst",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f4",
+    "type": "date",
+    "value": "Mar 2021 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Built weekly sales dashboards in Power BI for 12 stores.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Built weekly sales dashboards in Power BI for 12 stores."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Wrote SQL queries that replaced a manual Excel report.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Wrote SQL queries that replaced a manual Excel report."
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Helped the finance team prepare the monthly stock review.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Helped the finance team prepare the monthly stock review."
+   },
+   {
+    "id": "f8",
+    "type": "employer",
+    "value": "Blue Harbor Foods",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Junior Analyst, Blue Harbor Foods, Jul 2019 - Feb 2021"
+   },
+   {
+    "id": "f9",
+    "type": "title",
+    "value": "Junior Analyst",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Junior Analyst, Blue Harbor Foods, Jul 2019 - Feb 2021"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "Jul 2019 - Feb 2021",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Junior Analyst, Blue Harbor Foods, Jul 2019 - Feb 2021"
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "Cleaned supplier data in Excel and Python.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Cleaned supplier data in Excel and Python."
+   },
+   {
+    "id": "f12",
+    "type": "achievement",
+    "value": "Answered data requests from the purchasing team.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Answered data requests from the purchasing team."
+   },
+   {
+    "id": "f13",
+    "type": "degree",
+    "value": "BSc Statistics",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Statistics, Riverside University, 2015 - 2019"
+   },
+   {
+    "id": "f14",
+    "type": "institution",
+    "value": "Riverside University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Statistics, Riverside University, 2015 - 2019"
+   },
+   {
+    "id": "f15",
+    "type": "tool",
+    "value": "SQL",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f16",
+    "type": "tool",
+    "value": "Power BI",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f17",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f18",
+    "type": "tool",
+    "value": "Python (pandas)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f19",
+    "type": "language",
+    "value": "English",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "English, Urdu"
+   },
+   {
+    "id": "f20",
+    "type": "language",
+    "value": "Urdu",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "English, Urdu"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Data analyst with four years of experience in retail reporting.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Built weekly sales dashboards in Power BI for 12 stores.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c3",
+      "text": "Wrote SQL queries that replaced a manual Excel report.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c4",
+      "text": "Helped the finance team prepare the monthly stock review.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c5",
+      "text": "Cleaned supplier data in Excel and Python.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c6",
+      "text": "Answered data requests from the purchasing team.",
+      "fact_ids": [
+       "f12"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "SQL",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "Power BI",
+    "fact_ids": [
+     "f16"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "Excel",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Python (pandas)",
+    "fact_ids": [
+     "f18"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "languages"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Sana Mirza",
+   "email": "sana.mirza@example.com",
+   "phone": "+92 300 0000001",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Data analyst with four years of experience in retail reporting.",
+  "experience": [
+   {
+    "employer": "Northwind Retail",
+    "title": "Data Analyst",
+    "dates": "Mar 2021 - Present",
+    "bullets": [
+     "Built weekly sales dashboards in Power BI for 12 stores.",
+     "Wrote SQL queries that replaced a manual Excel report.",
+     "Helped the finance team prepare the monthly stock review."
+    ]
+   },
+   {
+    "employer": "Blue Harbor Foods",
+    "title": "Junior Analyst",
+    "dates": "Jul 2019 - Feb 2021",
+    "bullets": [
+     "Cleaned supplier data in Excel and Python.",
+     "Answered data requests from the purchasing team."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BSc Statistics",
+    "institution": "Riverside University",
+    "dates": "",
+    "details": []
+   }
+  ],
+  "skills": [
+   "SQL",
+   "Power BI",
+   "Excel",
+   "Python (pandas)"
+  ],
+  "certifications": [],
+  "languages": [
+   "English",
+   "Urdu"
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "languages",
+   "projects",
+   "certifications"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Your CV mentions Excel. What do you do with Excel in your work (for example formulas, pivot tables, macros), and for how long have you used it?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14586,
+   "tokens_out": 2137,
+   "latency_ms": 10420.200000051409,
+   "cache_read": 0,
+   "cache_write": 14582
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 16998,
+   "tokens_out": 121,
+   "latency_ms": 1435.358399990946,
+   "cache_read": 14582,
+   "cache_write": 2414
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17150,
+   "tokens_out": 667,
+   "latency_ms": 4004.090600181371,
+   "cache_read": 16996,
+   "cache_write": 152
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17896,
+   "tokens_out": 656,
+   "latency_ms": 3559.808999998495,
+   "cache_read": 17148,
+   "cache_write": 746
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 19.42777459998615
+}

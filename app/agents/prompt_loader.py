@@ -41,12 +41,13 @@ class Prompt:
 
 
 @lru_cache
-def load_prompt(name: str, version: int = 1) -> Prompt:
+def load_prompt(name: str, version: int = 1, directory: Path = PROMPTS_DIR) -> Prompt:
     """Read a prompt file once and reuse it afterwards.
 
     Args:
         name: Agent step, e.g. ``analyst_job``.
         version: Which release to load.
+        directory: Where the file is; the evaluation keeps its prompts apart.
 
     Returns:
         The prompt.
@@ -54,7 +55,7 @@ def load_prompt(name: str, version: int = 1) -> Prompt:
     Raises:
         FileNotFoundError: If that version does not exist.
     """
-    path = PROMPTS_DIR / f"{name}.v{version}.md"
+    path = directory / f"{name}.v{version}.md"
     return Prompt(name=name, version=version, text=path.read_text(encoding="utf-8").strip())
 
 

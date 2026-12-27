@@ -1,0 +1,359 @@
+{
+ "case_id": "b03_table_civil_engineer",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Omar Farooqi",
+   "email": "omar.farooqi@example.com",
+   "phone": "+92 300 0000003",
+   "location": null,
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Granite Road Works",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "Site Engineer",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "May 2019 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f4",
+    "type": "employer",
+    "value": "Delta Survey Group",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f5",
+    "type": "title",
+    "value": "Trainee Engineer",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f6",
+    "type": "date",
+    "value": "Jul 2017 - Apr 2019",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Supervised daily work on a 14 km road section.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Supervised daily work on a 14 km road section."
+   },
+   {
+    "id": "f8",
+    "type": "achievement",
+    "value": "Prepared quantity sheets in AutoCAD and Excel.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Prepared quantity sheets in AutoCAD and Excel."
+   },
+   {
+    "id": "f9",
+    "type": "skill",
+    "value": "Quantity surveying",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Quantity surveying"
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "AutoCAD",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "AutoCAD"
+   },
+   {
+    "id": "f11",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel"
+   },
+   {
+    "id": "f12",
+    "type": "degree",
+    "value": "BSc Civil Engineering",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Civil Engineering"
+   },
+   {
+    "id": "f13",
+    "type": "institution",
+    "value": "Northern Technical University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Northern Technical University"
+   },
+   {
+    "id": "f14",
+    "type": "date",
+    "value": "2013 - 2017",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "2013 - 2017"
+   },
+   {
+    "id": "f15",
+    "type": "achievement",
+    "value": "Civil engineer working on road and drainage projects.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Header",
+    "quote": "Civil engineer working on road and drainage projects."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Civil engineer working on road and drainage projects.",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Supervised daily work on a 14 km road section.",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Prepared quantity sheets in AutoCAD and Excel.",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [],
+  "skills": [
+   {
+    "id": "c4",
+    "text": "AutoCAD",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c5",
+    "text": "Quantity surveying",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c6",
+    "text": "Excel",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Omar Farooqi",
+   "email": "omar.farooqi@example.com",
+   "phone": "+92 300 0000003",
+   "location": null,
+   "links": []
+  },
+  "summary": "Civil engineer working on road and drainage projects. Supervised daily work on a 14 km road section. Prepared quantity sheets in AutoCAD and Excel.",
+  "experience": [
+   {
+    "employer": "Granite Road Works",
+    "title": "Site Engineer",
+    "dates": "May 2019 - Present",
+    "bullets": []
+   },
+   {
+    "employer": "Delta Survey Group",
+    "title": "Trainee Engineer",
+    "dates": "Jul 2017 - Apr 2019",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BSc Civil Engineering",
+    "institution": "Northern Technical University",
+    "dates": "2013 - 2017",
+    "details": []
+   }
+  ],
+  "skills": [
+   "AutoCAD",
+   "Quantity surveying",
+   "Excel"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Are you registered with the Pakistan Engineering Council? If yes, please give your registration status.",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Which job did you do these two tasks in: supervising the 14 km road section and preparing quantity sheets? Granite Road Works, Delta Survey Group, or both?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Please answer with the company name: where did you supervise the 14 km road section?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14503,
+   "tokens_out": 1761,
+   "latency_ms": 8919.128900161013,
+   "cache_read": 0,
+   "cache_write": 14499
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 16509,
+   "tokens_out": 258,
+   "latency_ms": 2581.5092001575977,
+   "cache_read": 14499,
+   "cache_write": 2008
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 16879,
+   "tokens_out": 122,
+   "latency_ms": 1922.8107000235468,
+   "cache_read": 16507,
+   "cache_write": 370
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17032,
+   "tokens_out": 495,
+   "latency_ms": 3834.578299894929,
+   "cache_read": 16877,
+   "cache_write": 153
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17610,
+   "tokens_out": 375,
+   "latency_ms": 2445.2625999692827,
+   "cache_read": 17030,
+   "cache_write": 578
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 800,
+   "tokens_out": 13,
+   "latency_ms": 789.9599000811577,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 824,
+   "tokens_out": 13,
+   "latency_ms": 649.8511000536382,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 793,
+   "tokens_out": 13,
+   "latency_ms": 658.4981000050902,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 19.763724399963394
+}

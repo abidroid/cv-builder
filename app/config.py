@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     llm_max_output_tokens: int = 24_000
     # Only the evaluation judge uses OpenAI, so the API runs without it.
     openai_api_key: SecretStr | None = None
-    judge_model: str | None = None
+    judge_model: str = "gpt-6.1-terra"
     # Float so a tiny value can demonstrate the 503 path in a test or demo.
     llm_timeout_seconds: float = 60.0
     llm_max_retries: int = 2

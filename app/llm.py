@@ -1,9 +1,9 @@
 """The only module that talks to a language model.
 
 Agents call ``structured(schema, prompt, inputs)`` and get back a validated
-Pydantic object or a domain error, never raw text. `LLMClient` calls Claude;
-`FakeLLM` has the same interface with scripted answers, so tests are free, fast
-and give the same result every time.
+Pydantic object or a domain error, never raw text. `LLMClient` calls Claude (or, for
+the evaluation judge only, an OpenAI model); `FakeLLM` has the same interface with
+scripted answers, so tests are free, fast and give the same result every time.
 
 Two different retries happen here:
 - network errors, overload and rate limits: retried by the Anthropic SDK;
@@ -21,6 +21,7 @@ from typing import Any, Protocol
 import anthropic
 from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import ModelError
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, SecretStr
 
@@ -32,6 +33,8 @@ logger = logging.getLogger(__name__)
 
 # The first answer plus one retry that shows the model its validation error.
 _MAX_ATTEMPTS = 2
+# How Claude and OpenAI say "I finished normally".
+_FINISHED = ("end_turn", "stop", "completed")
 
 
 @dataclass(frozen=True)
@@ -104,16 +107,27 @@ def build_messages(
     return [SystemMessage(prompt.text), HumanMessage(content)]
 
 
-class LLMClient:
-    """Calls one Claude model. Create one per agent step, so `calls` is its log."""
+def is_provider_error(exc: Exception) -> bool:
+    """Tell a failed call from a bug in our code.
 
-    def __init__(self, chat: ChatAnthropic) -> None:
+    OpenAI's errors are recognised by their module, so the API need not import it.
+    """
+    from_openai = type(exc).__module__.partition(".")[0] == "openai"
+    return isinstance(exc, (ModelError, anthropic.APIError)) or from_openai
+
+
+class LLMClient:
+    """Calls one model. Create one per agent step, so `calls` is its log."""
+
+    def __init__(self, chat: BaseChatModel, model: str) -> None:
         """Wrap a chat model.
 
         Args:
             chat: A configured LangChain model (tests pass a stub).
+            model: Its id, for the call log.
         """
         self._chat = chat
+        self._model = model
         self.calls: list[LLMCall] = []
 
     async def structured[T: BaseModel](
@@ -141,7 +155,7 @@ class LLMClient:
         Raises:
             LLMOutputError: If the model refused, was cut off, or gave invalid
                 output twice (503).
-            UpstreamUnavailableError: If Anthropic could not be reached (503).
+            UpstreamUnavailableError: If the provider could not be reached (503).
         """
         # json_schema, not LangChain's default (a forced tool call): Sonnet 5.5
         # cannot be forced to call a tool. include_raw gives us the token usage
@@ -153,8 +167,11 @@ class LLMClient:
             result = await self._call(model, messages, prompt)
             # Refused ("refusal") or cut off ("max_tokens"): asking again with a
             # validation error would not help, so stop here.
-            stop_reason = result["raw"].response_metadata.get("stop_reason")
-            if stop_reason != "end_turn":
+            details = result["raw"].response_metadata
+            stop_reason = (
+                details.get("stop_reason") or details.get("finish_reason") or details.get("status")
+            )
+            if stop_reason not in _FINISHED:
                 logger.warning("LLM stopped early: prompt=%s reason=%s", prompt.label, stop_reason)
                 raise LLMOutputError()
             if result["parsed"] is None:
@@ -193,14 +210,16 @@ class LLMClient:
         try:
             # The name of the span in Langfuse: agent step and prompt version.
             result = await model.ainvoke(messages, config={"run_name": prompt.label})
-        except (ModelError, anthropic.APIError) as exc:
+        except Exception as exc:
+            if not is_provider_error(exc):
+                raise
             # Type only: an API error message can repeat parts of the request.
             logger.error("LLM call failed: prompt=%s error=%s", prompt.label, type(exc).__name__)
             raise UpstreamUnavailableError() from None
         usage = result["raw"].usage_metadata or {}
         self.calls.append(
             LLMCall(
-                model=self._chat.model,
+                model=self._model,
                 prompt=prompt.label,
                 tokens_in=usage.get("input_tokens", 0),
                 tokens_out=usage.get("output_tokens", 0),
@@ -210,8 +229,10 @@ class LLMClient:
         return result
 
 
-def create_llm(model: str, effort: Effort, api_key: SecretStr | None = None) -> LLMClient:
-    """Build a client with the timeout, retries and limits from the settings.
+def create_chat(
+    model: str, effort: Effort, api_key: SecretStr | None = None, timeout: float | None = None
+) -> ChatAnthropic:
+    """Build a Claude chat model with the timeout, retries and limits from the settings.
 
     No temperature is sent: Sonnet 5.5 and Haiku 5.5 reject any value but the
     default. Effort (how much the model thinks) is the control they offer.
@@ -220,21 +241,25 @@ def create_llm(model: str, effort: Effort, api_key: SecretStr | None = None) -> 
         model: Claude model id.
         effort: ``low`` to ``max``; higher is slower and costs more.
         api_key: Overrides the configured key (used by live tests).
+        timeout: Overrides the configured seconds (used by the evaluation baseline).
 
     Returns:
-        A ready-to-use client with an empty call log.
+        The LangChain model. Agents use it through `LLMClient`.
     """
-    return LLMClient(
-        # LangChain documents these argument names but declares others to type checkers.
-        ChatAnthropic(  # type: ignore[call-arg]
-            model=model,
-            effort=effort,
-            max_tokens=settings.llm_max_output_tokens,
-            timeout=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-            api_key=api_key or settings.anthropic_api_key,
-        )
+    # LangChain documents these argument names but declares others to type checkers.
+    return ChatAnthropic(  # type: ignore[call-arg]
+        model=model,
+        effort=effort,
+        max_tokens=settings.llm_max_output_tokens,
+        timeout=timeout or settings.llm_timeout_seconds,
+        max_retries=settings.llm_max_retries,
+        api_key=api_key or settings.anthropic_api_key,
     )
+
+
+def create_llm(model: str, effort: Effort, api_key: SecretStr | None = None) -> LLMClient:
+    """Wrap a Claude model as a client with an empty call log; see `create_chat`."""
+    return LLMClient(create_chat(model, effort, api_key), model)
 
 
 def haiku() -> LLMClient:
@@ -245,6 +270,27 @@ def haiku() -> LLMClient:
 def sonnet() -> LLMClient:
     """Build the stronger client, for interviewing, writing and checking."""
     return create_llm(settings.model_sonnet, settings.effort_sonnet)
+
+
+def judge(timeout: float = 180.0) -> LLMClient:
+    """Build the evaluation judge: an OpenAI model, so Claude does not grade Claude.
+
+    Args:
+        timeout: Seconds. Longer than in the product: one call checks a whole case.
+
+    Returns:
+        A client with an empty call log.
+    """
+    # Imported here, because the API never calls the judge and should not load it.
+    from langchain_openai import ChatOpenAI
+
+    chat = ChatOpenAI(
+        model=settings.judge_model,
+        api_key=settings.openai_api_key,
+        timeout=timeout,
+        max_retries=settings.llm_max_retries,
+    )
+    return LLMClient(chat, settings.judge_model)
 
 
 class FakeLLM:

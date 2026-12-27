@@ -1,0 +1,533 @@
+{
+ "case_id": "b05_long_project_manager",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Kamran Sheikh",
+   "email": "kamran.sheikh@example.com",
+   "phone": "+92 300 0000005",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "Project manager with 24 years of experience in telecom, banking and transport.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Summary",
+    "quote": "Project manager with 24 years of experience in telecom, banking and transport."
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Falcon Telecom",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f4",
+    "type": "date",
+    "value": "2023 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly"
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f8",
+    "type": "employer",
+    "value": "Harbour Bank",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f9",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "2021 - 2023",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment together with an external supplier and the internal support"
+   },
+   {
+    "id": "f12",
+    "type": "achievement",
+    "value": "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f13",
+    "type": "achievement",
+    "value": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f14",
+    "type": "employer",
+    "value": "Willow Insurance",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f15",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f16",
+    "type": "date",
+    "value": "2019 - 2021",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f17",
+    "type": "achievement",
+    "value": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f18",
+    "type": "employer",
+    "value": "Meadow Energy",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f19",
+    "type": "title",
+    "value": "Project Manager",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f20",
+    "type": "date",
+    "value": "2015 - 2017",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f21",
+    "type": "achievement",
+    "value": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open"
+   },
+   {
+    "id": "f22",
+    "type": "certification",
+    "value": "Project Management Professional (PMP)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Certifications",
+    "quote": "Project Management Professional (PMP), 2008"
+   },
+   {
+    "id": "f23",
+    "type": "tool",
+    "value": "Microsoft Project",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f24",
+    "type": "tool",
+    "value": "Jira",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f25",
+    "type": "skill",
+    "value": "Risk management",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f26",
+    "type": "skill",
+    "value": "Procurement",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f27",
+    "type": "degree",
+    "value": "MBA",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "MBA, Westbridge University, 1999 - 2001"
+   },
+   {
+    "id": "f28",
+    "type": "institution",
+    "value": "Westbridge University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "MBA, Westbridge University, 1999 - 2001"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Project manager with 24 years of experience in telecom, banking and transport.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c2",
+    "text": "Senior Project Manager at Falcon Telecom, Harbour Bank and Willow Insurance, and holder of Project Management Professional (PMP) certification.",
+    "fact_ids": [
+     "f2",
+     "f3",
+     "f8",
+     "f9",
+     "f14",
+     "f15",
+     "f22"
+    ],
+    "change_reason": "Highlights the PMP and senior roles the job asks for."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c4",
+      "text": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c5",
+      "text": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c7",
+      "text": "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f12"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c8",
+      "text": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp3",
+    "bullets": [
+     {
+      "id": "c9",
+      "text": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk.",
+      "fact_ids": [
+       "f17"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp5",
+    "bullets": [
+     {
+      "id": "c10",
+      "text": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f21"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c11",
+    "text": "Risk management",
+    "fact_ids": [
+     "f25"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c12",
+    "text": "Microsoft Project",
+    "fact_ids": [
+     "f23"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c13",
+    "text": "Jira",
+    "fact_ids": [
+     "f24"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c14",
+    "text": "Procurement",
+    "fact_ids": [
+     "f26"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "education"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Kamran Sheikh",
+   "email": "kamran.sheikh@example.com",
+   "phone": "+92 300 0000005",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "summary": "Project manager with 24 years of experience in telecom, banking and transport. Senior Project Manager at Falcon Telecom, Harbour Bank and Willow Insurance, and holder of Project Management Professional (PMP) certification.",
+  "experience": [
+   {
+    "employer": "Falcon Telecom",
+    "title": "Senior Project Manager",
+    "dates": "2023 - Present",
+    "bullets": [
+     "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.",
+     "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+     "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   },
+   {
+    "employer": "Harbour Bank",
+    "title": "Senior Project Manager",
+    "dates": "2021 - 2023",
+    "bullets": [
+     "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+     "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+     "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   },
+   {
+    "employer": "Willow Insurance",
+    "title": "Senior Project Manager",
+    "dates": "2019 - 2021",
+    "bullets": [
+     "Reviewed the rollout of a billing system together with an external supplier and the internal support desk."
+    ]
+   },
+   {
+    "employer": "Meadow Energy",
+    "title": "Project Manager",
+    "dates": "2015 - 2017",
+    "bullets": [
+     "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "MBA",
+    "institution": "Westbridge University",
+    "dates": "",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Risk management",
+   "Microsoft Project",
+   "Jira",
+   "Procurement"
+  ],
+  "certifications": [
+   "Project Management Professional (PMP)"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "education",
+   "projects",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 20169,
+   "tokens_out": 3351,
+   "latency_ms": 16830.452000023797,
+   "cache_read": 0,
+   "cache_write": 20165
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 23837,
+   "tokens_out": 1176,
+   "latency_ms": 6895.033000037074,
+   "cache_read": 20165,
+   "cache_write": 3670
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 25116,
+   "tokens_out": 1152,
+   "latency_ms": 5877.337600104511,
+   "cache_read": 23835,
+   "cache_write": 1279
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 29.648040499771014
+}

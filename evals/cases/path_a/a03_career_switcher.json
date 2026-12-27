@@ -31,6 +31,10 @@
       "I studied for a BA in English at Garden City University from 2016 to 2020.",
       "I speak English, Urdu and Sindhi."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      6,
+      7
+    ]
   }
 }

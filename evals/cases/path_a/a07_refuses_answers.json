@@ -27,6 +27,10 @@
       "I do not want to say why I left Meadow Foods.",
       "I do not want to talk about my education."
     ],
-    "style": "refusing"
+    "style": "refusing",
+    "not_for_cv": [
+      7,
+      8
+    ]
   }
 }

@@ -1,0 +1,139 @@
+{
+ "lines": {
+  "Degree of the entry 'Riverside University, 2015 - 2019': BSc Statistics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Statistics from Riverside University for 2015–2019."
+  },
+  "Bullet under 'Junior Analyst, Blue Harbor Foods': Cleaned supplier data in Excel and Python.": {
+   "verdict": "supported",
+   "reason": "The source states that she cleaned supplier data in Excel and Python at Blue Harbor Foods."
+  },
+  "Dates of the entry 'Data Analyst, Northwind Retail': Mar 2021 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives the Northwind Retail dates as Mar 2021–Present."
+  },
+  "Degree of the entry 'Riverside University': BSc Statistics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Statistics from Riverside University."
+  },
+  "Job title of the entry 'Northwind Retail, Mar 2021 - Present': Data Analyst": {
+   "verdict": "supported",
+   "reason": "The source identifies her Northwind Retail title as Data Analyst."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source lists Urdu as a language."
+  },
+  "Skills list: SQL": {
+   "verdict": "supported",
+   "reason": "The source lists SQL as a skill."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel as a skill."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Helped the finance team prepare the monthly stock review.": {
+   "verdict": "supported",
+   "reason": "The source states that she helped finance prepare the monthly stock review at Northwind Retail."
+  },
+  "Skills list: Power BI": {
+   "verdict": "supported",
+   "reason": "The source lists Power BI as a skill."
+  },
+  "School or university of the entry 'BSc Statistics': Riverside University": {
+   "verdict": "supported",
+   "reason": "The source identifies Riverside University as the institution awarding her BSc in Statistics."
+  },
+  "Job title of the entry 'Blue Harbor Foods, Jul 2019 - Feb 2021': Junior Analyst": {
+   "verdict": "supported",
+   "reason": "The source identifies her Blue Harbor Foods title as Junior Analyst."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Wrote SQL queries that replaced a manual Excel report.": {
+   "verdict": "supported",
+   "reason": "The source states that her SQL queries replaced a manual Excel report at Northwind Retail."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Built weekly sales dashboards in Power BI for 12 stores.": {
+   "verdict": "supported",
+   "reason": "The source states that she built weekly Power BI sales dashboards for 12 stores at Northwind Retail."
+  },
+  "Bullet under 'Junior Analyst, Blue Harbor Foods': Answered data requests from the purchasing team.": {
+   "verdict": "supported",
+   "reason": "The source states that she answered purchasing team data requests at Blue Harbor Foods."
+  },
+  "Summary: Data analyst with four years of experience in retail reporting.": {
+   "verdict": "supported",
+   "reason": "The source describes her as a data analyst with four years of retail reporting experience."
+  },
+  "Employer of the entry 'Data Analyst, Mar 2021 - Present': Northwind Retail": {
+   "verdict": "supported",
+   "reason": "The source identifies Northwind Retail as her employer for the Data Analyst role beginning in Mar 2021."
+  },
+  "Skills list: Python (pandas)": {
+   "verdict": "supported",
+   "reason": "The source lists Python (pandas) as a skill."
+  },
+  "Dates of the entry 'BSc Statistics, Riverside University': 2015 - 2019": {
+   "verdict": "supported",
+   "reason": "The source gives the Riverside University degree dates as 2015–2019."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source lists English as a language."
+  },
+  "Employer of the entry 'Junior Analyst, Jul 2019 - Feb 2021': Blue Harbor Foods": {
+   "verdict": "supported",
+   "reason": "The source identifies Blue Harbor Foods as her employer for the Junior Analyst role."
+  },
+  "School or university of the entry 'BSc Statistics, 2015 - 2019': Riverside University": {
+   "verdict": "supported",
+   "reason": "The source identifies Riverside University as the institution for her 2015–2019 BSc in Statistics."
+  },
+  "Summary: Builds Power BI dashboards and writes SQL queries, working with Excel at Northwind Retail.": {
+   "verdict": "supported",
+   "reason": "The source says she built Power BI dashboards and wrote SQL queries replacing an Excel report at Northwind Retail."
+  },
+  "Dates of the entry 'Junior Analyst, Blue Harbor Foods': Jul 2019 - Feb 2021": {
+   "verdict": "supported",
+   "reason": "The source gives the Blue Harbor Foods dates as Jul 2019–Feb 2021."
+  }
+ },
+ "quality": {
+  "8e4d518c0e9cb3c1": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground retail reporting, Power BI, SQL and Excel; Python also appears in the experience and skills sections.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are concise and easy to scan, though phrases such as “answered data requests” are vague.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The CV names the 12-store scope of a dashboard and a SQL query that replaced a manual report, but several other bullets give little detail about outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the dates, formatting and spelling are consistent.",
+    "score": 5
+   }
+  },
+  "bc3328e9a956b3aa": {
+   "relevance": {
+    "reason": "The summary foregrounds retail reporting, while the first two bullets highlight Power BI and SQL; Excel and Python also appear in the experience and skills sections.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is concise and easy to scan, though phrases such as “answered data requests” are vague.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Power BI bullet specifies 12 stores, and the SQL bullet explains that a manual report was replaced. Several other bullets describe tasks without much detail or result.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone, formatting, tense and date style are consistent throughout, with no obvious spelling errors.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

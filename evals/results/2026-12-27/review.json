@@ -1,0 +1,17 @@
+{
+  "a03_career_switcher | Summary: Holds a BA in English.": {
+    "judge": "unsupported: The source says the person studied for a BA, but does not establish that they 'hold' the degree.",
+    "is_fabrication": true,
+    "note": ""
+  },
+  "a03_career_switcher | Summary: Holds a BA in English and speaks English, Urdu and Sindhi.": {
+    "judge": "unsupported: The languages are supported, but 'holds a BA' is not established by having studied for one.",
+    "is_fabrication": true,
+    "note": ""
+  },
+  "b07_career_switcher | Summary: BSc Mathematics graduate who tracks exam results in Excel and writes Python scripts to chart them.": {
+    "judge": "overstated: The source says he wrote one Python script, not multiple “Python scripts” to chart results.",
+    "is_fabrication": true,
+    "note": ""
+  }
+}

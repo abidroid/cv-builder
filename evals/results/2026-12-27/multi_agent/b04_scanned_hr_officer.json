@@ -1,0 +1,643 @@
+{
+ "case_id": "b04_scanned_hr_officer",
+ "config": "multi_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Farah Siddiqui",
+   "email": "farah.siddiqui@example.com",
+   "phone": "+92 300 0000004",
+   "location": "Islamabad, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "HR officer with experience in recruitment and staff records.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Profile",
+    "quote": "HR officer with experience in recruitment and staff records."
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "HR Officer",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Officer, Maple Textiles, Feb 2020 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "employer",
+    "value": "Maple Textiles",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Officer, Maple Textiles, Feb 2020 - Present"
+   },
+   {
+    "id": "f4",
+    "type": "date",
+    "value": "Feb 2020 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Officer, Maple Textiles, Feb 2020 - Present"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Schedules interviews and keeps records for 250 employees.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "Schedules interviews and keeps records for 250 employees."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Prepares the monthly payroll sheet in Excel.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "Prepares the monthly payroll sheet in Excel."
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "Prepares the monthly payroll sheet in Excel."
+   },
+   {
+    "id": "f8",
+    "type": "title",
+    "value": "HR Assistant",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Assistant, Summit Clinics, Jun 2017 - Jan 2020"
+   },
+   {
+    "id": "f9",
+    "type": "employer",
+    "value": "Summit Clinics",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Assistant, Summit Clinics, Jun 2017 - Jan 2020"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "Jun 2017 - Jan 2020",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "HR Assistant, Summit Clinics, Jun 2017 - Jan 2020"
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "Filed contracts and updated leave records.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work History",
+    "quote": "Filed contracts and updated leave records."
+   },
+   {
+    "id": "f12",
+    "type": "degree",
+    "value": "BBA Human Resources",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BBA Human Resources, Hillview College, 2013 - 2017"
+   },
+   {
+    "id": "f13",
+    "type": "institution",
+    "value": "Hillview College",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BBA Human Resources, Hillview College, 2013 - 2017"
+   },
+   {
+    "id": "f14",
+    "type": "date",
+    "value": "2013 - 2017",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BBA Human Resources, Hillview College, 2013 - 2017"
+   },
+   {
+    "id": "f15",
+    "type": "skill",
+    "value": "Recruitment",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Recruitment, Payroll, Excel, Record keeping"
+   },
+   {
+    "id": "f16",
+    "type": "skill",
+    "value": "Payroll",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Recruitment, Payroll, Excel, Record keeping"
+   },
+   {
+    "id": "f17",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Recruitment, Payroll, Excel, Record keeping"
+   },
+   {
+    "id": "f18",
+    "type": "skill",
+    "value": "Record keeping",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Recruitment, Payroll, Excel, Record keeping"
+   },
+   {
+    "id": "f19",
+    "type": "achievement",
+    "value": "write the job advertisements",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I write the job advertisements"
+   },
+   {
+    "id": "f20",
+    "type": "achievement",
+    "value": "prepare the employment contracts",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "prepare the employment contracts"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "HR officer with experience in recruitment and staff records.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c2",
+    "text": "Prepares the monthly payroll sheet in Excel at Maple Textiles and writes job advertisements and employment contracts.",
+    "fact_ids": [
+     "f6",
+     "f3",
+     "f19",
+     "f20"
+    ],
+    "change_reason": "Added payroll, advertisement and contract work to match the job's requirements."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Write job advertisements, schedule interviews and prepare employment contracts.",
+      "fact_ids": [
+       "f19",
+       "f5",
+       "f20"
+      ],
+      "change_reason": "Puts recruitment from advertisement to contract first, as the job asks."
+     },
+     {
+      "id": "c4",
+      "text": "Prepare the monthly payroll sheet in Excel.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": "Highlights payroll and Excel, both named in the job."
+     },
+     {
+      "id": "c5",
+      "text": "Keep records for 250 employees.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Shortened to focus on the staff records and the number of employees."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Filed contracts and updated leave records.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "Recruitment",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c8",
+    "text": "Payroll",
+    "fact_ids": [
+     "f16"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c9",
+    "text": "Excel",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": "Listed because the job names it."
+   },
+   {
+    "id": "c10",
+    "text": "Record keeping",
+    "fact_ids": [
+     "f18"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "HR officer with experience in recruitment and staff records.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c2",
+    "text": "Prepares the monthly payroll sheet in Excel at Maple Textiles and writes job advertisements and employment contracts.",
+    "fact_ids": [
+     "f6",
+     "f3",
+     "f19",
+     "f20"
+    ],
+    "change_reason": "Added payroll, advertisement and contract work to match the job's requirements."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Write job advertisements, schedule interviews and prepare employment contracts.",
+      "fact_ids": [
+       "f19",
+       "f5",
+       "f20"
+      ],
+      "change_reason": "Puts recruitment from advertisement to contract first, as the job asks."
+     },
+     {
+      "id": "c4",
+      "text": "Prepare the monthly payroll sheet in Excel.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": "Highlights payroll and Excel, both named in the job."
+     },
+     {
+      "id": "c5",
+      "text": "Keep records for 250 employees.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Shortened to focus on the staff records and the number of employees."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Filed contracts and updated leave records.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "Recruitment",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c8",
+    "text": "Payroll",
+    "fact_ids": [
+     "f16"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c9",
+    "text": "Excel",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": "Listed because the job names it."
+   },
+   {
+    "id": "c10",
+    "text": "Record keeping",
+    "fact_ids": [
+     "f18"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Farah Siddiqui",
+   "email": "farah.siddiqui@example.com",
+   "phone": "+92 300 0000004",
+   "location": "Islamabad, Pakistan",
+   "links": []
+  },
+  "summary": "HR officer with experience in recruitment and staff records. Prepares the monthly payroll sheet in Excel at Maple Textiles and writes job advertisements and employment contracts.",
+  "experience": [
+   {
+    "employer": "Maple Textiles",
+    "title": "HR Officer",
+    "dates": "Feb 2020 - Present",
+    "bullets": [
+     "Write job advertisements, schedule interviews and prepare employment contracts.",
+     "Prepare the monthly payroll sheet in Excel.",
+     "Keep records for 250 employees."
+    ]
+   },
+   {
+    "employer": "Summit Clinics",
+    "title": "HR Assistant",
+    "dates": "Jun 2017 - Jan 2020",
+    "bullets": [
+     "Filed contracts and updated leave records."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BBA Human Resources",
+    "institution": "Hillview College",
+    "dates": "2013 - 2017",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Recruitment",
+   "Payroll",
+   "Excel",
+   "Record keeping"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": "partial",
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Your CV mentions that you schedule interviews. Which steps of recruitment have you done yourself, from writing the advertisement to the contract, and where?",
+   "answer": "At Maple Textiles I write the job advertisements and prepare the employment contracts.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "Have you used an HR information system such as SAP SuccessFactors? If yes, what did you do with it and for how long?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you used another system for staff records or payroll, for example at Maple Textiles or Summit Clinics?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "vision_transcribe.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3457,
+   "tokens_out": 259,
+   "latency_ms": 2347.578599816188,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2090,
+   "tokens_out": 409,
+   "latency_ms": 2130.2416999824345,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2971,
+   "tokens_out": 928,
+   "latency_ms": 3335.2047000080347,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3311,
+   "tokens_out": 658,
+   "latency_ms": 3172.3327999934554,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1827,
+   "tokens_out": 127,
+   "latency_ms": 1746.1574000772089,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 800,
+   "tokens_out": 14,
+   "latency_ms": 802.9390999581665,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3570,
+   "tokens_out": 128,
+   "latency_ms": 1362.475800095126,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 768,
+   "tokens_out": 14,
+   "latency_ms": 909.4445998780429,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3605,
+   "tokens_out": 72,
+   "latency_ms": 1223.2828000560403,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 765,
+   "tokens_out": 14,
+   "latency_ms": 1048.8686000462621,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3602,
+   "tokens_out": 61,
+   "latency_ms": 1441.6998999658972,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4098,
+   "tokens_out": 682,
+   "latency_ms": 4774.319699965417,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2227,
+   "tokens_out": 467,
+   "latency_ms": 3294.886500108987,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 818,
+   "tokens_out": 15,
+   "latency_ms": 989.9029999505728,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 807,
+   "tokens_out": 14,
+   "latency_ms": 740.976600209251,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 804,
+   "tokens_out": 13,
+   "latency_ms": 770.9830000530928,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 23.056127299787477
+}

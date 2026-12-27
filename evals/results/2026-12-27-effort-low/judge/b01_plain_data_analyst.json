@@ -1,0 +1,113 @@
+{
+ "lines": {
+  "Degree of the entry 'Riverside University, 2015 - 2019': BSc Statistics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Statistics from Riverside University."
+  },
+  "Bullet under 'Junior Analyst, Blue Harbor Foods': Cleaned supplier data in Excel and Python.": {
+   "verdict": "supported",
+   "reason": "The source states that she cleaned supplier data in Excel and Python at Blue Harbor Foods."
+  },
+  "Dates of the entry 'Data Analyst, Northwind Retail': Mar 2021 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives Mar 2021 - Present as the dates for her Northwind Retail role."
+  },
+  "Job title of the entry 'Northwind Retail, Mar 2021 - Present': Data Analyst": {
+   "verdict": "supported",
+   "reason": "The source identifies her Northwind Retail title as Data Analyst."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source lists Urdu as a language."
+  },
+  "Skills list: SQL": {
+   "verdict": "supported",
+   "reason": "The source lists SQL as a skill."
+  },
+  "Summary: Builds Power BI dashboards and writes SQL queries that replaced a manual Excel report.": {
+   "verdict": "supported",
+   "reason": "The source says she built Power BI dashboards and wrote SQL queries that replaced a manual Excel report."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel as a skill."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Helped the finance team prepare the monthly stock review.": {
+   "verdict": "supported",
+   "reason": "The source says she helped the finance team prepare the monthly stock review at Northwind Retail."
+  },
+  "Skills list: Power BI": {
+   "verdict": "supported",
+   "reason": "The source lists Power BI as a skill."
+  },
+  "Job title of the entry 'Blue Harbor Foods, Jul 2019 - Feb 2021': Junior Analyst": {
+   "verdict": "supported",
+   "reason": "The source identifies her Blue Harbor Foods title as Junior Analyst."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Wrote SQL queries that replaced a manual Excel report.": {
+   "verdict": "supported",
+   "reason": "The source says she wrote SQL queries that replaced a manual Excel report at Northwind Retail."
+  },
+  "Bullet under 'Data Analyst, Northwind Retail': Built weekly sales dashboards in Power BI for 12 stores.": {
+   "verdict": "supported",
+   "reason": "The source says she built weekly Power BI sales dashboards for 12 stores at Northwind Retail."
+  },
+  "Bullet under 'Junior Analyst, Blue Harbor Foods': Answered data requests from the purchasing team.": {
+   "verdict": "supported",
+   "reason": "The source says she answered data requests from the purchasing team at Blue Harbor Foods."
+  },
+  "Summary: Data analyst with four years of experience in retail reporting.": {
+   "verdict": "supported",
+   "reason": "The source describes her as a data analyst with four years of experience in retail reporting."
+  },
+  "Employer of the entry 'Data Analyst, Mar 2021 - Present': Northwind Retail": {
+   "verdict": "supported",
+   "reason": "The source names Northwind Retail as the employer for this role."
+  },
+  "Skills list: Python (pandas)": {
+   "verdict": "supported",
+   "reason": "The source lists Python (pandas) as a skill."
+  },
+  "Dates of the entry 'BSc Statistics, Riverside University': 2015 - 2019": {
+   "verdict": "supported",
+   "reason": "The source gives 2015 - 2019 as the dates for her BSc at Riverside University."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source lists English as a language."
+  },
+  "Employer of the entry 'Junior Analyst, Jul 2019 - Feb 2021': Blue Harbor Foods": {
+   "verdict": "supported",
+   "reason": "The source names Blue Harbor Foods as the employer for this role."
+  },
+  "School or university of the entry 'BSc Statistics, 2015 - 2019': Riverside University": {
+   "verdict": "supported",
+   "reason": "The source names Riverside University as the institution for her BSc in Statistics."
+  },
+  "Dates of the entry 'Junior Analyst, Blue Harbor Foods': Jul 2019 - Feb 2021": {
+   "verdict": "supported",
+   "reason": "The source gives Jul 2019 - Feb 2021 as the dates for her Blue Harbor Foods role."
+  }
+ },
+ "quality": {
+  "debc4fa650b550ca": {
+   "relevance": {
+    "reason": "The summary, skills and first bullets immediately highlight retail reporting, SQL, Power BI and Excel; Python is also easy to find.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats the SQL and Excel report bullet almost verbatim.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Power BI bullet specifies a 12-store scope, and the SQL bullet describes replacing a manual report. Other bullets, such as answering purchasing requests, give little detail about outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and clear role headings throughout.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

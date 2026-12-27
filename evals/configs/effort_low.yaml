@@ -1,0 +1,6 @@
+name: effort_low
+description: Our system with Sonnet at low effort, on four cases only
+system: graph
+effort_sonnet: low
+cases: [a01_marketing_standard, a04_junior_to_senior, b01_plain_data_analyst, b08_unclear_dates]
+in_all: false

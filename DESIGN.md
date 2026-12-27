@@ -1,8 +1,8 @@
 # DESIGN.md — AI CV Builder & Optimizer
 
 > Living document. Started from the Assignment 12 plan (Dec 2026). Every decision has: what was
-> chosen, why, what was rejected, and the trade-off in quality, cost, speed and latency. Numbers marked
-> **TODO(eval)** are filled from `EVAL.md` after Phase 7. Keep this file in sync with the code.
+> chosen, why, what was rejected, and the trade-off in quality, cost, speed and latency. Evaluation
+> numbers come from `EVAL.md`. Keep this file in sync with the code.
 
 ## 1. Overview
 
@@ -53,7 +53,19 @@ Two more LLM roles exist only in evaluation and are not part of the product: a *
 
 **Why not more:** the Analyst’s three steps are the same kind of work — reading documents into schemas on the same small model, with no conversation and no decisions about flow — so splitting them into three agents would create agents in name only. Each step still has its own prompt, schema, tests and trace span, and Path B runs the job and CV steps in parallel. The cover letter is a second task for the Writer, held to the same Fact-Checker, rather than a new agent.
 
-**Single-agent baseline:** one Claude Sonnet 5.5 agent with all the same tools and prompts, measured on the same golden set. Result: **TODO(eval)** — fabrication rate, keyword coverage, CV quality and cost per CV, multi-agent vs single agent.
+**Single-agent baseline:** one Claude Sonnet 5.5 agent with all the same tools and prompts, measured on the same golden set. Result on 16 cases (details in `EVAL.md`):
+
+| | Four agents | Single agent |
+| --- | ---: | ---: |
+| Fabrication rate, confirmed | 0.6% (2 of 340 lines) | 0.4% (1 of 256) |
+| Original facts kept (Path B) | 100% | 90.2% |
+| Fact sheet captured (Path A) | 87.4% | 78.2% |
+| Must-have keywords on the CV | 47.5% | 46.2% |
+| CV quality (judge, 1 to 5) | 3.78 | 4.00 |
+| Cost per CV | $0.097 | $0.079 ($0.189 without prompt caching) |
+| Median waiting time | 32 s | 20 s |
+
+**By the rule fixed before the run (fabrication, then quality, then cost) the single agent wins.** The fabrication difference is one line, which is far too small to prove anything. The product keeps the four agents for reasons the rule does not cover: the brief asks for an independent Fact-Checker; the single agent silently lost job titles, dates and degrees in 3 of 8 CVs, and here code copies them; and every step can be tested and traced alone. The price is a slower interview with more questions: the Interviewer alone is 61% of the cost.
 
 **Hand-offs:** every agent returns a Pydantic object that the graph stores in `CVState`; the next node
 reads it from state. No agent parses another agent's free text.
@@ -73,7 +85,7 @@ verify).
 | Database access | SQLAlchemy 2.0 async + psycopg 3 + Alembic migrations; `pool_pre_ping` and 5-minute `pool_recycle` | psycopg 3 is also the driver of the LangGraph Postgres checkpointer, so one driver serves both; the pool settings survive Neon suspending idle computes | asyncpg (a second driver just for app tables), raw SQL without migrations |
 | State sharing | One typed `CVState` (Pydantic) passed through every node; saved by `PostgresSaver` on Neon | Every agent reads the same validated objects; a session survives restarts | In-memory state, Redis |
 | LLM per agent | Sonnet 5.5 for Interviewer, Writer (CV + cover letter) and Fact-Checker; Haiku 5.5 for the Analyst and the simulated candidate; OpenAI GPT model as judge | Quality where writing and checking matter, low cost where the task is extraction; judge from a different family | One model for all (cost or quality loss), a Claude judge (self-preference) |
-| Model settings | No temperature; effort `medium` for Sonnet and `low` for Haiku, set in `config.py` | Both models reject a non-default temperature, so runs cannot be made repeatable that way; repeatability comes from schemas, code checks and the evaluation. Effort trades quality for cost and speed: extraction needs little thinking, writing and checking need more. **TODO(eval)** confirm the levels | Temperature 0 on older models (Sonnet 4.6, Haiku 4.5: higher price per token); API default effort (`high` on Sonnet: slower and dearer) |
+| Model settings | No temperature; effort `medium` for Sonnet and `low` for Haiku, set in `config.py` | Both models reject a non-default temperature, so runs cannot be made repeatable that way; repeatability comes from schemas, code checks and the evaluation. Effort trades quality for cost and speed: extraction needs little thinking, writing and checking need more. Checked in Phase 7 on 4 cases: Sonnet at `low` was not cheaper ($0.106 against $0.094 per CV) and quality was about the same (4.00 against 4.06), so `medium` stays. Four cases are a hint, not proof; the Haiku level was not varied | Temperature 0 on older models (Sonnet 4.6, Haiku 4.5: higher price per token); API default effort (`high` on Sonnet: slower and dearer) |
 | Structured outputs | Pydantic v2 models for every agent output, through the API's JSON-schema mode | Next agent never parses free text; bad output fails validation and is retried once with the error, then 503 | JSON in prompts without validation; a forced tool call (LangChain's default, but Sonnet 5.5 does not support forcing) |
 | Text extraction | PyMuPDF for PDF (block order handles two-column layouts), python-docx for DOCX including tables, Claude vision for scanned pages | Local and fast; vision only for the rare scanned CV | Tesseract (system package, weak on columns), resume-parsing APIs (banned) |
 | Interview strategy | Slot filling from the `JobProfile` (see Interview strategy) | Questions only about this job; clear stop rule | Fixed questionnaire |
@@ -261,9 +273,17 @@ Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no
 - The gap prompt was adjusted while looking at the Path B cases, so agreement on fit there is not an
   independent measurement; EVAL.md must say so.
 - Metrics: fabrication rate (target 0%), fact preservation, keyword coverage (before/after),
-  interview efficiency, CV quality (OpenAI judge, checked against 12 of my own labels), cost and latency.
+  interview efficiency, CV quality (judge `gpt-6.1-terra`, checked against 12 CVs I graded blind), cost and latency.
 - Configurations: multi-agent, single-agent baseline, multi-agent without Fact-Checker. Winner chosen
-  on fabrication rate, then quality, then cost. **TODO(eval)**.
+  on fabrication rate, then quality, then cost, a rule fixed before the run. Winner: the single agent, by one
+  line (see section 3 and EVAL.md). `effort_low` (4 cases) is a side test and not part of `--config all`.
+- Fabrication is judged line by line against the original source (hidden fact sheet, or CV text plus what
+  the candidate added), never against our own Fact-Checker's verdicts: it approved every final line, so
+  asking it again would always give about 0%. I confirm or reject every flagged line; both rates are shown.
+- `no_fact_checker` is the first draft of the same multi-agent run, so luck cannot explain a difference.
+- The simulated candidate only picks fact numbers; code answers with those sentences word for word, so it
+  cannot invent. Keywords are scored with one frozen `JobProfile` per case (`evals/cases/job_profiles.json`).
+- A run stops starting new cases at `--max-cost`, and finished cases and judgements are never paid for twice.
 - Tools: own harness (`python -m evals.run`) + LLM judge + Langfuse datasets. Rejected DeepEval / Ragas
   (built around RAG metrics; our metrics are CV-specific).
 

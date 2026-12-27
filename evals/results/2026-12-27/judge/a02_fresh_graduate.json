@@ -1,0 +1,154 @@
+{
+ "lines": {
+  "Bullet under 'a project': Wrote the booking and login parts, working with two classmates.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote the booking and login parts with two classmates."
+  },
+  "Bullet under 'a project': Wrote the booking and login parts of the website.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote the booking and login parts of the website."
+  },
+  "Bullet under 'a project': Helped to organise the university coding competition in 2025.": {
+   "verdict": "supported",
+   "reason": "The source says the person helped organise the university coding competition in 2025."
+  },
+  "Dates of the entry 'BS Computer Science, Lakeside Institute': June 2026": {
+   "verdict": "supported",
+   "reason": "The source gives June 2026 as the degree completion date."
+  },
+  "Summary: Works with SQL and Git.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote SQL queries and used Git on the project."
+  },
+  "Bullet under 'BS Computer Science, Lakeside Institute': Took courses in databases, algorithms and web development.": {
+   "verdict": "supported",
+   "reason": "The source lists courses in databases, algorithms and web development."
+  },
+  "Degree of the entry 'Lakeside Institute, June 2026': BS Computer Science": {
+   "verdict": "supported",
+   "reason": "The source identifies the degree as a BS in Computer Science."
+  },
+  "Summary: Built a library booking website in Python with Flask and a MySQL database as a final year project.": {
+   "verdict": "supported",
+   "reason": "The source describes a final year project matching these technologies and purpose."
+  },
+  "Bullet under 'a project': Wrote the SQL queries for the project reports.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote the SQL queries for the project reports."
+  },
+  "Skills list: SQL": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote SQL queries."
+  },
+  "Summary: Computer Science graduate with a BS from Lakeside Institute.": {
+   "verdict": "supported",
+   "reason": "The source says the person finished a BS in Computer Science at Lakeside Institute."
+  },
+  "Bullet under 'a project': Worked on the project with two classmates.": {
+   "verdict": "supported",
+   "reason": "The source says the person worked on the project with two classmates."
+  },
+  "Skills list: Git": {
+   "verdict": "supported",
+   "reason": "The source says the person used Git for the project."
+  },
+  "Summary: Used Git and GitHub in a team final year project.": {
+   "verdict": "supported",
+   "reason": "The source says the person used Git and GitHub on a final year project with two classmates."
+  },
+  "Skills list: Flask": {
+   "verdict": "supported",
+   "reason": "The source says the project was written using Flask."
+  },
+  "Summary: Computer Science graduate from Lakeside Institute with Python, Flask and SQL project experience.": {
+   "verdict": "supported",
+   "reason": "The source supports the degree and project experience with Python, Flask and SQL."
+  },
+  "Skills list: Python": {
+   "verdict": "supported",
+   "reason": "The source says the project was written in Python."
+  },
+  "Dates of the entry 'BS Computer Science, Lakeside Institute': 2022 to June 2026": {
+   "verdict": "supported",
+   "reason": "The source says the person started in 2022 and finished in June 2026."
+  },
+  "Bullet under 'a project': Built a library booking website in Python with Flask and a MySQL database as a final year project.": {
+   "verdict": "supported",
+   "reason": "The source describes the person's final year project as a library booking website using those technologies."
+  },
+  "Bullet under 'a project': Developed a library booking website in Python with Flask and a MySQL database as a final year project.": {
+   "verdict": "supported",
+   "reason": "The source describes the person's final year project as a library booking website using those technologies."
+  },
+  "Skills list: GitHub": {
+   "verdict": "supported",
+   "reason": "The source says the person used GitHub for the project."
+  },
+  "School or university of the entry 'BS Computer Science, June 2026': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source identifies Lakeside Institute as the institution."
+  },
+  "Skills list: MySQL": {
+   "verdict": "supported",
+   "reason": "The source says the project used a MySQL database."
+  },
+  "Degree of the entry 'Lakeside Institute, 2022 to June 2026': BS Computer Science": {
+   "verdict": "supported",
+   "reason": "The source identifies the degree as a BS in Computer Science."
+  },
+  "School or university of the entry 'BS Computer Science, 2022 to June 2026': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source identifies Lakeside Institute as the institution."
+  }
+ },
+ "quality": {
+  "43ba33c00b19f2a2": {
+   "relevance": {
+    "reason": "The summary immediately highlights the degree, Python, Flask, MySQL, SQL and Git. The coding competition entry is less relevant and appears before the skills list.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the library website description is repeated in the summary and projects section, and 'booking and login parts' is vague.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The project bullets identify the website, technologies and SQL reporting work, but provide few details about the contributions or results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, tense and spelling are consistent. Listing the coding competition under Projects is a small organisational inconsistency.",
+    "score": 4
+   }
+  },
+  "9d0f0777d8697af3": {
+   "relevance": {
+    "reason": "The summary immediately highlights Python, SQL, Flask and Git, while the education and project sections support the graduate role.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and project bullets are easy to scan, though the summary, projects and skills repeat some technologies.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The project bullets identify the website, technologies and individual contributions, but give few details about outcomes or scope.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent past tense and clear education dates.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "d1217ff5074da364": {
+   "repeated": [
+    9
+   ],
+   "irrelevant": []
+  },
+  "47c04c475446bd0f": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

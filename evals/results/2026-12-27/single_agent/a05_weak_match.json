@@ -1,0 +1,280 @@
+{
+ "case_id": "a05_weak_match",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Danish Iqbal",
+   "email": "danish.iqbal@example.com",
+   "phone": "+92 300 0000105",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Sous Chef",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I am a Sous Chef at the Saffron Hotel in Karachi since 2020"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Saffron Hotel",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Saffron Hotel in Karachi"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since 2020",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since 2020"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "run the evening shift in the kitchen with six cooks",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I run the evening shift in the kitchen with six cooks"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "check food safety and keep the temperature records",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I check food safety and keep the temperature records"
+   },
+   {
+    "id": "f6",
+    "type": "degree",
+    "value": "Diploma in Culinary Arts",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Diploma in Culinary Arts"
+   },
+   {
+    "id": "f7",
+    "type": "institution",
+    "value": "Coastal Hotel School",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Coastal Hotel School"
+   },
+   {
+    "id": "f8",
+    "type": "date",
+    "value": "2016",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "2016"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Sous Chef at the Saffron Hotel who runs an evening shift.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Run the evening kitchen shift with six cooks.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Check food safety and keep temperature records.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Danish Iqbal",
+   "email": "danish.iqbal@example.com",
+   "phone": "+92 300 0000105",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Sous Chef at the Saffron Hotel who runs an evening shift.",
+  "experience": [
+   {
+    "employer": "Saffron Hotel",
+    "title": "Sous Chef",
+    "dates": "since 2020",
+    "bullets": [
+     "Run the evening kitchen shift with six cooks.",
+     "Check food safety and keep temperature records."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "Diploma in Culinary Arts",
+    "institution": "Coastal Hotel School",
+    "dates": "2016",
+    "details": []
+   }
+  ],
+  "skills": [],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "projects",
+   "skills",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Please tell me about your current job: employer, job title, and dates. What do you do there?",
+   "answer": "I am a Sous Chef at the Saffron Hotel in Karachi since 2020. I run the evening shift in the kitchen with six cooks. I check food safety and keep the temperature records.",
+   "told": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "question": "Have you ever worked in a security operations centre or done any incident response, SIEM (such as Splunk), network or firewall work? Please say where and for how long.",
+   "answer": "I am interested in computers but I have no training or work experience in IT. I have never used any security tool and I do not write code.",
+   "told": [
+    7,
+    8
+   ]
+  },
+  {
+   "question": "What is your education? Please give the degree, the subject, the institution and the dates.",
+   "answer": "I have a Diploma in Culinary Arts from the Coastal Hotel School, 2016.",
+   "told": [
+    6
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12501,
+   "tokens_out": 527,
+   "latency_ms": 3556.5567000303417,
+   "cache_read": 0,
+   "cache_write": 12497
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13221,
+   "tokens_out": 513,
+   "latency_ms": 3303.9979999884963,
+   "cache_read": 12497,
+   "cache_write": 722
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13894,
+   "tokens_out": 111,
+   "latency_ms": 1996.2468000594527,
+   "cache_read": 13219,
+   "cache_write": 673
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14061,
+   "tokens_out": 515,
+   "latency_ms": 3070.466300006956,
+   "cache_read": 13892,
+   "cache_write": 167
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14732,
+   "tokens_out": 276,
+   "latency_ms": 2000.8897001389414,
+   "cache_read": 14059,
+   "cache_write": 671
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 962,
+   "tokens_out": 19,
+   "latency_ms": 824.9891998711973,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 991,
+   "tokens_out": 18,
+   "latency_ms": 837.1331999078393,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 972,
+   "tokens_out": 15,
+   "latency_ms": 718.2495999149978,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 13.928278500214219
+}

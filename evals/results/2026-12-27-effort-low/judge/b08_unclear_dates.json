@@ -1,0 +1,121 @@
+{
+ "lines": {
+  "Dates of the entry 'BCom, Eastgate College': 2014": {
+   "verdict": "supported",
+   "reason": "The source gives 2014 as the BCom date."
+  },
+  "Bullet under 'Cashier, Corner Lane Bakery': Handled cash and daily closing.": {
+   "verdict": "supported",
+   "reason": "The source says she handled cash and daily closing at Corner Lane Bakery."
+  },
+  "Employer of the entry 'Accounts Officer, 2022 onwards': Birchwood Foods": {
+   "verdict": "supported",
+   "reason": "The source identifies Birchwood Foods as her employer in the Accounts Officer role."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "Excel is listed as a skill in the source."
+  },
+  "Summary: Accounts Officer at Birchwood Foods, recording supplier invoices in QuickBooks and preparing the monthly bank reconciliation.": {
+   "verdict": "supported",
+   "reason": "The source states the role, employer, and both duties."
+  },
+  "Job title of the entry 'Birchwood Foods, 2022 onwards': Accounts Officer": {
+   "verdict": "supported",
+   "reason": "The source gives her Birchwood Foods title as Accounts Officer."
+  },
+  "Bullet under 'Accounts Officer, Birchwood Foods': Record supplier invoices in QuickBooks.": {
+   "verdict": "supported",
+   "reason": "The source says she records supplier invoices in QuickBooks at Birchwood Foods."
+  },
+  "Skills list: pivot tables": {
+   "verdict": "supported",
+   "reason": "The source says she uses pivot tables in Excel."
+  },
+  "Skills list: lookup formulas": {
+   "verdict": "supported",
+   "reason": "The source says she uses lookup formulas in Excel."
+  },
+  "School or university of the entry 'BCom, 2014': Eastgate College": {
+   "verdict": "supported",
+   "reason": "The source identifies Eastgate College as the institution for her BCom."
+  },
+  "Bullet under 'Accounts Assistant, Stonebridge Traders': Helped with the yearly stock count.": {
+   "verdict": "supported",
+   "reason": "The source says she helped with the yearly stock count at Stonebridge Traders."
+  },
+  "Dates of the entry 'Accounts Assistant, Stonebridge Traders': 2015 - 17": {
+   "verdict": "supported",
+   "reason": "The source dates her Stonebridge Traders role to 2015–17."
+  },
+  "Skills list: Bank reconciliation": {
+   "verdict": "supported",
+   "reason": "Bank reconciliation is listed as a skill in the source."
+  },
+  "Summary: Holds a BCom from Eastgate College.": {
+   "verdict": "supported",
+   "reason": "The source lists a BCom from Eastgate College."
+  },
+  "Bullet under 'Accounts Assistant, Stonebridge Traders': Filed invoices and receipts.": {
+   "verdict": "supported",
+   "reason": "The source says she filed invoices and receipts at Stonebridge Traders."
+  },
+  "Job title of the entry 'Stonebridge Traders, 2015 - 17': Accounts Assistant": {
+   "verdict": "supported",
+   "reason": "The source gives her Stonebridge Traders title as Accounts Assistant."
+  },
+  "Employer of the entry 'Cashier': Corner Lane Bakery": {
+   "verdict": "supported",
+   "reason": "The source identifies Corner Lane Bakery as her employer in the Cashier role."
+  },
+  "Job title of the entry 'Corner Lane Bakery': Cashier": {
+   "verdict": "supported",
+   "reason": "The source gives her Corner Lane Bakery title as Cashier."
+  },
+  "Skills list: QuickBooks": {
+   "verdict": "supported",
+   "reason": "QuickBooks is listed as a skill in the source."
+  },
+  "Dates of the entry 'Accounts Officer, Birchwood Foods': 2022 onwards": {
+   "verdict": "supported",
+   "reason": "The source dates her Birchwood Foods role from 2022 onwards."
+  },
+  "Degree of the entry 'Eastgate College, 2014': BCom": {
+   "verdict": "supported",
+   "reason": "The source lists her Eastgate College degree as a BCom."
+  },
+  "Bullet under 'Accounts Officer, Birchwood Foods': Prepare the monthly bank reconciliation.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly bank reconciliation at Birchwood Foods."
+  },
+  "Skills list: Invoicing": {
+   "verdict": "supported",
+   "reason": "Invoicing is listed as a skill in the source."
+  },
+  "Employer of the entry 'Accounts Assistant, 2015 - 17': Stonebridge Traders": {
+   "verdict": "supported",
+   "reason": "The source identifies Stonebridge Traders as her employer in the Accounts Assistant role."
+  }
+ },
+ "quality": {
+  "c084d0fdb6a8973c": {
+   "relevance": {
+    "reason": "The summary, first bullets and skills put QuickBooks, bank reconciliation, accounting experience and Excel prominently, with the BCom easy to find.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, but the summary, experience and skills repeat QuickBooks and bank reconciliation.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets identify concrete tasks, including monthly reconciliation and recording invoices in QuickBooks, but give little scope or evidence of results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and tense are professional, though the date formats vary and the cashier role has no dates.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

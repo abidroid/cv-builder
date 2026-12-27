@@ -1,0 +1,135 @@
+{
+ "lines": {
+  "Bullet under 'HR Officer, Maple Textiles': Prepares the monthly payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly payroll sheet in Excel at Maple Textiles."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Keep records for 250 employees.": {
+   "verdict": "supported",
+   "reason": "The source says she keeps records for 250 employees at Maple Textiles."
+  },
+  "Summary: Prepares the monthly payroll sheet at Maple Textiles.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly payroll sheet at Maple Textiles."
+  },
+  "School or university of the entry 'BBA Human Resources, 2013 - 2017': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source names Hillview College as the institution for her BBA."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "Excel appears in the source's skills list and work history."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Schedules interviews and keeps records for 250 employees.": {
+   "verdict": "supported",
+   "reason": "The source states both duties under her Maple Textiles role."
+  },
+  "Skills list: Record keeping": {
+   "verdict": "supported",
+   "reason": "Record keeping appears in the source's skills list."
+  },
+  "Job title of the entry 'Maple Textiles, Feb 2020 - Present': HR Officer": {
+   "verdict": "supported",
+   "reason": "The source identifies her Maple Textiles title as HR Officer."
+  },
+  "Degree of the entry 'Hillview College, 2013 - 2017': BBA Human Resources": {
+   "verdict": "supported",
+   "reason": "The source identifies the degree as BBA Human Resources."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Prepare the monthly payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly payroll sheet in Excel at Maple Textiles."
+  },
+  "Summary: Prepares the monthly payroll sheet in Excel at Maple Textiles and writes job advertisements and employment contracts.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the payroll sheet in Excel and writes job advertisements and prepares employment contracts at Maple Textiles."
+  },
+  "Dates of the entry 'BBA Human Resources, Hillview College': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives 2013–2017 as the dates for the BBA."
+  },
+  "Skills list: Payroll": {
+   "verdict": "supported",
+   "reason": "Payroll appears in the source's skills list."
+  },
+  "Dates of the entry 'HR Officer, Maple Textiles': Feb 2020 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives Feb 2020–Present as the dates for her Maple Textiles role."
+  },
+  "Job title of the entry 'Summit Clinics, Jun 2017 - Jan 2020': HR Assistant": {
+   "verdict": "supported",
+   "reason": "The source identifies her Summit Clinics title as HR Assistant."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Write job advertisements, schedule interviews and prepare employment contracts.": {
+   "verdict": "supported",
+   "reason": "The source attributes all three duties to her Maple Textiles role."
+  },
+  "Summary: HR officer with experience in recruitment and staff records.": {
+   "verdict": "supported",
+   "reason": "The source describes her as an HR officer with experience in recruitment and staff records."
+  },
+  "Employer of the entry 'HR Assistant, Jun 2017 - Jan 2020': Summit Clinics": {
+   "verdict": "supported",
+   "reason": "The source names Summit Clinics as the employer for her HR Assistant role."
+  },
+  "Skills list: Recruitment": {
+   "verdict": "supported",
+   "reason": "Recruitment appears in the source's skills list."
+  },
+  "Employer of the entry 'HR Officer, Feb 2020 - Present': Maple Textiles": {
+   "verdict": "supported",
+   "reason": "The source names Maple Textiles as the employer for her HR Officer role."
+  },
+  "Dates of the entry 'HR Assistant, Summit Clinics': Jun 2017 - Jan 2020": {
+   "verdict": "supported",
+   "reason": "The source gives Jun 2017–Jan 2020 as the dates for her Summit Clinics role."
+  },
+  "Bullet under 'HR Assistant, Summit Clinics': Filed contracts and updated leave records.": {
+   "verdict": "supported",
+   "reason": "The source states both duties under her Summit Clinics role."
+  },
+  "Degree of the entry 'no details': BBA Human Resources": {
+   "verdict": "supported",
+   "reason": "The source states that she has a BBA in Human Resources."
+  }
+ },
+ "quality": {
+  "347b580e651305a1": {
+   "relevance": {
+    "reason": "The summary, skills and first bullets foreground recruitment, contracts, payroll and Excel; the CV also highlights records for 250 employees.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The short bullets are easy to scan, though the summary repeats several details from the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets specify tasks, Excel use and responsibility for records for 250 employees, but give little detail about outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV has a professional tone, consistent date formatting and appropriate tenses for current and past roles.",
+    "score": 5
+   }
+  },
+  "7e2a61b085761675": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground recruitment, payroll and Excel, while contract-related experience appears lower down.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, although the summary and first bullet repeat the payroll point.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, including records for 250 employees and payroll preparation in Excel, but say little about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, dates and formatting are consistent, and current and previous roles use appropriate tenses.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

@@ -1,0 +1,1204 @@
+{
+  "a01_marketing_standard": {
+    "is_job_description": true,
+    "role": "Digital Marketing Executive",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "At least 2 years of experience in digital marketing",
+        "keywords": [
+          "digital marketing"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Hands-on experience with Google Ads",
+        "keywords": [
+          "Google Ads"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Email marketing with Mailchimp or a similar tool",
+        "keywords": [
+          "Email marketing",
+          "Mailchimp"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Good written English",
+        "keywords": [
+          "written English"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r5",
+        "text": "Google Analytics",
+        "keywords": [
+          "Google Analytics"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Basic Canva skills",
+        "keywords": [
+          "Canva"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Experience in e-commerce",
+        "keywords": [
+          "e-commerce"
+        ]
+      }
+    ],
+    "keywords": [
+      "Google Ads",
+      "digital marketing",
+      "email marketing",
+      "Mailchimp",
+      "Google Analytics",
+      "Canva",
+      "e-commerce",
+      "written English",
+      "organic marketing",
+      "newsletter"
+    ]
+  },
+  "a02_fresh_graduate": {
+    "is_job_description": true,
+    "role": "Junior Python Developer",
+    "seniority": "junior",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "Degree in Computer Science or a related field",
+        "keywords": [
+          "Computer Science",
+          "degree"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Good knowledge of Python",
+        "keywords": [
+          "Python"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Understanding of relational databases",
+        "keywords": [
+          "relational databases"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "SQL",
+        "keywords": [
+          "SQL"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Familiar with Git",
+        "keywords": [
+          "Git"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Experience with Django or Flask",
+        "keywords": [
+          "Django",
+          "Flask"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Docker",
+        "keywords": [
+          "Docker"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "An internship",
+        "keywords": [
+          "internship"
+        ]
+      }
+    ],
+    "keywords": [
+      "Python",
+      "SQL",
+      "relational databases",
+      "Git",
+      "Computer Science",
+      "Django",
+      "Flask",
+      "Docker",
+      "internship"
+    ]
+  },
+  "a03_career_switcher": {
+    "is_job_description": true,
+    "role": "Customer Success Associate",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "2+ years in a customer-facing role",
+        "keywords": [
+          "customer-facing",
+          "customer"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Clear spoken and written English",
+        "keywords": [
+          "English"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Able to explain technical topics in simple words",
+        "keywords": [
+          "technical topics",
+          "explain"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Organised, with experience handling many customers at once",
+        "keywords": [
+          "Organised",
+          "handling many customers"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r5",
+        "text": "Experience with a CRM such as HubSpot or Salesforce",
+        "keywords": [
+          "CRM",
+          "HubSpot",
+          "Salesforce"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Experience in a software (SaaS) company",
+        "keywords": [
+          "SaaS",
+          "software"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Knowledge of payroll",
+        "keywords": [
+          "payroll"
+        ]
+      }
+    ],
+    "keywords": [
+      "Customer Success",
+      "customer-facing",
+      "English",
+      "technical topics",
+      "Organised",
+      "CRM",
+      "HubSpot",
+      "Salesforce",
+      "SaaS",
+      "payroll"
+    ]
+  },
+  "a04_junior_to_senior": {
+    "is_job_description": true,
+    "role": "Senior QA Engineer",
+    "seniority": "senior",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "5+ years of experience in software testing",
+        "keywords": [
+          "software testing",
+          "5+ years"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Strong test automation skills with Selenium or Playwright",
+        "keywords": [
+          "test automation",
+          "Selenium",
+          "Playwright"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Experience leading or mentoring testers",
+        "keywords": [
+          "leading",
+          "mentoring",
+          "testers"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "API testing with Postman",
+        "keywords": [
+          "API testing",
+          "Postman"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Writing test plans and test strategies",
+        "keywords": [
+          "test plans",
+          "test strategies"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Performance testing with JMeter",
+        "keywords": [
+          "performance testing",
+          "JMeter"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "ISTQB certification",
+        "keywords": [
+          "ISTQB"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "Experience with payment systems",
+        "keywords": [
+          "payment systems"
+        ]
+      }
+    ],
+    "keywords": [
+      "QA",
+      "test automation",
+      "Selenium",
+      "Playwright",
+      "API testing",
+      "Postman",
+      "test plans",
+      "test strategies",
+      "JMeter",
+      "ISTQB",
+      "payment systems"
+    ]
+  },
+  "a05_weak_match": {
+    "is_job_description": true,
+    "role": "Cyber Security Analyst",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "3 years of experience in a security operations centre",
+        "keywords": [
+          "security operations centre",
+          "3 years"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Experience with a SIEM such as Splunk",
+        "keywords": [
+          "SIEM",
+          "Splunk"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Good knowledge of networks and firewalls",
+        "keywords": [
+          "networks",
+          "firewalls"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Incident response",
+        "keywords": [
+          "Incident response"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Degree in Computer Science or Information Security",
+        "keywords": [
+          "Computer Science",
+          "Information Security",
+          "degree"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "CEH or Security+ certification",
+        "keywords": [
+          "CEH",
+          "Security+"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Scripting in Python",
+        "keywords": [
+          "Python",
+          "scripting"
+        ]
+      }
+    ],
+    "keywords": [
+      "SIEM",
+      "Splunk",
+      "firewalls",
+      "networks",
+      "Incident response",
+      "security operations centre",
+      "Computer Science",
+      "Information Security",
+      "CEH",
+      "Security+",
+      "Python"
+    ]
+  },
+  "a06_unclear_dates": {
+    "is_job_description": true,
+    "role": "Office Administrator",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "Experience in office administration",
+        "keywords": [
+          "office administration"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Good knowledge of Microsoft Word",
+        "keywords": [
+          "Microsoft Word"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Good knowledge of Excel",
+        "keywords": [
+          "Excel"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Experience in arranging meetings",
+        "keywords": [
+          "arranging meetings"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Experience in arranging travel",
+        "keywords": []
+      },
+      {
+        "id": "r6",
+        "text": "Friendly and professional on the phone",
+        "keywords": [
+          "phone"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r7",
+        "text": "Basic bookkeeping",
+        "keywords": [
+          "bookkeeping"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "Experience with ordering office supplies",
+        "keywords": [
+          "office supplies"
+        ]
+      }
+    ],
+    "keywords": [
+      "office administration",
+      "Microsoft Word",
+      "Excel",
+      "meetings",
+      "travel",
+      "phone",
+      "bookkeeping",
+      "office supplies"
+    ]
+  },
+  "a07_refuses_answers": {
+    "is_job_description": true,
+    "role": "Warehouse Supervisor",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "3+ years of warehouse experience",
+        "keywords": [
+          "warehouse experience"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Experience supervising a team",
+        "keywords": [
+          "supervising",
+          "team"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Forklift licence",
+        "keywords": [
+          "Forklift licence"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Stock control and inventory counts",
+        "keywords": [
+          "Stock control",
+          "inventory counts"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Knowledge of safety rules",
+        "keywords": [
+          "safety rules"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Experience with SAP",
+        "keywords": [
+          "SAP"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Experience in shipping or logistics",
+        "keywords": [
+          "shipping",
+          "logistics"
+        ]
+      }
+    ],
+    "keywords": [
+      "warehouse",
+      "supervising",
+      "forklift licence",
+      "stock control",
+      "inventory counts",
+      "safety rules",
+      "SAP",
+      "shipping",
+      "logistics"
+    ]
+  },
+  "a08_vague_job": {
+    "is_job_description": true,
+    "role": "Kindergarten Helper",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "Warm, patient attitude",
+        "keywords": [
+          "warm",
+          "patient"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Helps teachers during the day",
+        "keywords": [
+          "teachers"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Plays with children",
+        "keywords": [
+          "children"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Keeps rooms tidy",
+        "keywords": []
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r5",
+        "text": "Experience welcome",
+        "keywords": [
+          "experience"
+        ]
+      }
+    ],
+    "keywords": [
+      "Kindergarten",
+      "warm",
+      "patient",
+      "teachers",
+      "children",
+      "tidy"
+    ]
+  },
+  "b01_plain_data_analyst": {
+    "is_job_description": true,
+    "role": "Data Analyst",
+    "seniority": "mid",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "3+ years of experience as a data analyst",
+        "keywords": [
+          "data analyst",
+          "3+ years"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Strong SQL",
+        "keywords": [
+          "SQL"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Power BI dashboards",
+        "keywords": [
+          "Power BI",
+          "dashboards"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Advanced Excel",
+        "keywords": [
+          "Excel"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r5",
+        "text": "Python",
+        "keywords": [
+          "Python"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Experience in retail",
+        "keywords": [
+          "retail"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Tableau",
+        "keywords": [
+          "Tableau"
+        ]
+      }
+    ],
+    "keywords": [
+      "SQL",
+      "Power BI",
+      "dashboards",
+      "Excel",
+      "Python",
+      "Tableau",
+      "data analyst",
+      "retail"
+    ]
+  },
+  "b02_two_column_backend": {
+    "is_job_description": true,
+    "role": "Backend Engineer",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "4+ years of backend development in Python",
+        "keywords": [
+          "backend development",
+          "Python"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Experience with FastAPI or Django",
+        "keywords": [
+          "FastAPI",
+          "Django"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "PostgreSQL",
+        "keywords": [
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Docker and Kubernetes",
+        "keywords": [
+          "Docker",
+          "Kubernetes"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "AWS",
+        "keywords": [
+          "AWS"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Experience with payment integrations",
+        "keywords": [
+          "payment integrations"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Terraform",
+        "keywords": [
+          "Terraform"
+        ]
+      }
+    ],
+    "keywords": [
+      "Python",
+      "backend development",
+      "FastAPI",
+      "Django",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "payment integrations",
+      "Terraform"
+    ]
+  },
+  "b03_table_civil_engineer": {
+    "is_job_description": true,
+    "role": "Site Engineer (Roads)",
+    "seniority": "mid",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "BSc in Civil Engineering",
+        "keywords": [
+          "BSc",
+          "Civil Engineering"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "At least 4 years on road construction sites",
+        "keywords": [
+          "road construction",
+          "4 years"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Site supervision",
+        "keywords": [
+          "Site supervision"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Quantity surveying",
+        "keywords": [
+          "Quantity surveying"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "AutoCAD",
+        "keywords": [
+          "AutoCAD"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Registered with the Pakistan Engineering Council",
+        "keywords": [
+          "Pakistan Engineering Council",
+          "registered"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r7",
+        "text": "Primavera P6",
+        "keywords": [
+          "Primavera P6"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "Drainage works",
+        "keywords": [
+          "Drainage works"
+        ]
+      }
+    ],
+    "keywords": [
+      "Civil Engineering",
+      "BSc",
+      "road construction",
+      "Site supervision",
+      "Quantity surveying",
+      "AutoCAD",
+      "Pakistan Engineering Council",
+      "Primavera P6",
+      "Drainage works"
+    ]
+  },
+  "b04_scanned_hr_officer": {
+    "is_job_description": true,
+    "role": "HR Generalist",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "4+ years of experience in human resources",
+        "keywords": [
+          "human resources"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Recruitment from advertisement to contract",
+        "keywords": [
+          "recruitment"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Payroll preparation",
+        "keywords": [
+          "payroll"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Good knowledge of Pakistani labour law",
+        "keywords": [
+          "Pakistani labour law",
+          "labour law"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Experience with an HR information system such as SAP SuccessFactors",
+        "keywords": [
+          "HR information system",
+          "SAP SuccessFactors"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Organising staff training",
+        "keywords": [
+          "staff training"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Excel",
+        "keywords": [
+          "Excel"
+        ]
+      }
+    ],
+    "keywords": [
+      "HR",
+      "recruitment",
+      "payroll",
+      "Pakistani labour law",
+      "HR information system",
+      "SAP SuccessFactors",
+      "staff training",
+      "Excel"
+    ]
+  },
+  "b05_long_project_manager": {
+    "is_job_description": true,
+    "role": "Senior Project Manager",
+    "seniority": "senior",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "10+ years of project management experience",
+        "keywords": [
+          "project management",
+          "10+ years"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "PMP certification",
+        "keywords": [
+          "PMP"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Managing external vendors and contracts",
+        "keywords": [
+          "contracts"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Risk management",
+        "keywords": [
+          "risk management"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Reporting to a steering committee",
+        "keywords": [
+          "steering committee",
+          "reporting"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Microsoft Project or Jira",
+        "keywords": [
+          "Microsoft Project",
+          "Jira"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r7",
+        "text": "Experience in telecom or energy",
+        "keywords": [
+          "telecom",
+          "energy"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "PRINCE2",
+        "keywords": [
+          "PRINCE2"
+        ]
+      },
+      {
+        "id": "r9",
+        "text": "Scrum Master certification",
+        "keywords": [
+          "Scrum Master"
+        ]
+      }
+    ],
+    "keywords": [
+      "project management",
+      "PMP",
+      "contracts",
+      "risk management",
+      "steering committee",
+      "Microsoft Project",
+      "Jira",
+      "PRINCE2",
+      "Scrum Master",
+      "telecom",
+      "energy"
+    ]
+  },
+  "b06_linkedin_weak_match": {
+    "is_job_description": true,
+    "role": "Data Engineer",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "3+ years of experience as a data engineer",
+        "keywords": [
+          "data engineer",
+          "3+ years"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Python",
+        "keywords": [
+          "Python"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "SQL",
+        "keywords": [
+          "SQL"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Apache Spark",
+        "keywords": [
+          "Apache Spark"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Airflow or a similar scheduler",
+        "keywords": [
+          "Airflow",
+          "scheduler"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Data warehouse design",
+        "keywords": [
+          "data warehouse",
+          "data warehouse design"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "AWS or Azure",
+        "keywords": [
+          "AWS",
+          "Azure"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r8",
+        "text": "Kafka",
+        "keywords": [
+          "Kafka"
+        ]
+      },
+      {
+        "id": "r9",
+        "text": "dbt",
+        "keywords": [
+          "dbt"
+        ]
+      }
+    ],
+    "keywords": [
+      "Data Engineer",
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "Airflow",
+      "data warehouse",
+      "AWS",
+      "Azure",
+      "Kafka",
+      "dbt"
+    ]
+  },
+  "b07_career_switcher": {
+    "is_job_description": true,
+    "role": "Junior Data Analyst",
+    "seniority": "junior",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "Degree with a strong numerical part",
+        "keywords": [
+          "degree",
+          "numerical"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Good Excel skills",
+        "keywords": [
+          "Excel"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Basic SQL",
+        "keywords": [
+          "SQL"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "Python for data analysis",
+        "keywords": [
+          "Python",
+          "data analysis"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Able to present results to non-technical people",
+        "keywords": [
+          "present results"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r6",
+        "text": "Power BI or Tableau",
+        "keywords": [
+          "Power BI",
+          "Tableau"
+        ]
+      },
+      {
+        "id": "r7",
+        "text": "Work experience as an analyst",
+        "keywords": [
+          "analyst",
+          "work experience"
+        ]
+      }
+    ],
+    "keywords": [
+      "Excel",
+      "SQL",
+      "Python",
+      "data analysis",
+      "Power BI",
+      "Tableau",
+      "degree"
+    ]
+  },
+  "b08_unclear_dates": {
+    "is_job_description": true,
+    "role": "Accountant",
+    "seniority": "unspecified",
+    "must_have": [
+      {
+        "id": "r1",
+        "text": "Degree in commerce or accounting",
+        "keywords": [
+          "Degree",
+          "commerce",
+          "accounting"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "3+ years of accounting experience",
+        "keywords": [
+          "accounting experience"
+        ]
+      },
+      {
+        "id": "r3",
+        "text": "Bank reconciliation",
+        "keywords": [
+          "Bank reconciliation"
+        ]
+      },
+      {
+        "id": "r4",
+        "text": "QuickBooks",
+        "keywords": [
+          "QuickBooks"
+        ]
+      },
+      {
+        "id": "r5",
+        "text": "Preparing sales tax returns",
+        "keywords": [
+          "sales tax returns"
+        ]
+      },
+      {
+        "id": "r6",
+        "text": "Month-end closing",
+        "keywords": [
+          "Month-end closing"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "r7",
+        "text": "ACCA (part-qualified is fine)",
+        "keywords": [
+          "ACCA"
+        ]
+      },
+      {
+        "id": "r8",
+        "text": "Advanced Excel",
+        "keywords": [
+          "Advanced Excel"
+        ]
+      }
+    ],
+    "keywords": [
+      "accounting",
+      "Bank reconciliation",
+      "QuickBooks",
+      "sales tax returns",
+      "Month-end closing",
+      "ACCA",
+      "Advanced Excel",
+      "Degree"
+    ]
+  }
+}

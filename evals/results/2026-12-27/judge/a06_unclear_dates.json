@@ -1,0 +1,139 @@
+{
+ "lines": {
+  "Job title of the entry 'Delta Survey Group, 2014, around 2018': Office Assistant": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Delta Survey Group as Office Assistant."
+  },
+  "Summary: Former Office Assistant at Delta Survey Group who arranged meetings and ordered office supplies.": {
+   "verdict": "supported",
+   "reason": "The source says the person was an Office Assistant at Delta Survey Group and arranged meetings and ordered office supplies there."
+  },
+  "Employer of the entry 'Office Assistant, 2014, around 2018': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source identifies Delta Survey Group as the employer for the Office Assistant role."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Excel for simple lists."
+  },
+  "Certificate: Intermediate certificate in Commerce": {
+   "verdict": "supported",
+   "reason": "The source states that the person has an Intermediate certificate in Commerce."
+  },
+  "Dates of the entry 'Office Assistant, Delta Survey Group': 2014": {
+   "verdict": "supported",
+   "reason": "The source says the person started at Delta Survey Group in 2014."
+  },
+  "Employer of the entry 'Office Assistant, 2014 to around 2018': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source identifies Delta Survey Group as the employer for the Office Assistant role."
+  },
+  "Bullet under 'Receptionist, Summit Clinics': Answer the phone and book appointments for four doctors.": {
+   "verdict": "supported",
+   "reason": "The source says the person answers the phone and books appointments for four doctors at Summit Clinics."
+  },
+  "Job title of the entry 'Delta Survey Group, 2014 to around 2018': Office Assistant": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Delta Survey Group as Office Assistant."
+  },
+  "Summary: Receptionist at Summit Clinics who answers the phone and books appointments.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Receptionist at Summit Clinics who answers the phone and books appointments."
+  },
+  "Employer of the entry 'Receptionist, Since September 2025': Summit Clinics": {
+   "verdict": "supported",
+   "reason": "The source identifies Summit Clinics as the employer for the Receptionist role."
+  },
+  "Skills list: Microsoft Word": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Microsoft Word well."
+  },
+  "Summary: Previously an Office Assistant at Delta Survey Group, where they arranged meetings and ordered office supplies.": {
+   "verdict": "supported",
+   "reason": "The source says the person was an Office Assistant at Delta Survey Group and arranged meetings and ordered office supplies there."
+  },
+  "Job title of the entry 'Summit Clinics, Since September 2025': Receptionist": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Summit Clinics as Receptionist."
+  },
+  "Skills list: Excel for simple lists": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Excel for simple lists."
+  },
+  "Bullet under 'Office Assistant, Delta Survey Group': Arranged meetings.": {
+   "verdict": "supported",
+   "reason": "The source says the person arranged meetings at Delta Survey Group."
+  },
+  "Dates of the entry 'Office Assistant, Delta Survey Group': around 2018": {
+   "verdict": "supported",
+   "reason": "The source says the person left Delta Survey Group around 2018."
+  },
+  "Dates of the entry 'Receptionist, Summit Clinics': Since September 2025": {
+   "verdict": "supported",
+   "reason": "The source says the person has worked at Summit Clinics since September 2025."
+  },
+  "Degree of the entry 'no details': Intermediate certificate in Commerce": {
+   "verdict": "supported",
+   "reason": "The source states that the person has an Intermediate certificate in Commerce."
+  },
+  "Bullet under 'Office Assistant, Delta Survey Group': Ordered office supplies.": {
+   "verdict": "supported",
+   "reason": "The source says the person ordered office supplies at Delta Survey Group."
+  },
+  "Dates of the entry 'Office Assistant, Delta Survey Group': 2014 to around 2018": {
+   "verdict": "supported",
+   "reason": "The source says the person started at Delta Survey Group in 2014 and left around 2018."
+  }
+ },
+ "quality": {
+  "8d22db899cb1056c": {
+   "relevance": {
+    "reason": "The summary immediately highlights phone work, meeting arrangements and office supplies, while the skills section lists Word and Excel. The relevant skills appear after the experience section rather than near the top.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The bullets are short and easy to scan, but Excel is listed twice and the dates “2014, around 2018” are unclear.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The CV identifies concrete tasks and specifies that appointments are booked for four doctors. The other bullets give little detail about scope or results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional and the sections are consistent, but “2014, around 2018” makes the Office Assistant dates ambiguous.",
+    "score": 3
+   }
+  },
+  "540bb7de38479801": {
+   "relevance": {
+    "reason": "The summary leads with phone work, appointments, meetings and supplies, while Word and Excel appear in the skills section. The skills could be brought forward to make the match quicker to see.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The bullets are short and easy to scan, although the summary repeats much of the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets identify concrete tasks and give some scope, such as booking appointments for four doctors, but offer few details about results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and tense are professional, but “Since September 2025” and “2014 to around 2018” use inconsistent date formats, and the latter is imprecise.",
+    "score": 3
+   }
+  }
+ },
+ "interviews": {
+  "2fc16a0781f74c2d": {
+   "repeated": [
+    3,
+    7
+   ],
+   "irrelevant": []
+  },
+  "3d214473b8338b05": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}
