@@ -1,18 +1,44 @@
 """The cover letter: the same truth loop as the CV, and its own place in the API."""
 
+import asyncio
 import logging
+from datetime import UTC, datetime, timedelta
 
+import httpx
+import pymupdf
 import pytest
 from langgraph.types import Command
+from sqlalchemy import update
 
 from app.agents.writer import RewrittenClaims
 from app.config import settings
-from app.exceptions import LLMOutputError
+from app.exceptions import InvalidStageError, LLMOutputError
 from app.llm import FakeLLM
+from app.models import CVSession
 from app.schemas.letter import CoverLetter
-from tests.builders import claim, judge, make_draft, make_job, make_letter, make_plan, make_profile
+from app.services import session_service
+from tests.builders import (
+    claim,
+    judge,
+    make_draft,
+    make_job,
+    make_letter,
+    make_plan,
+    make_profile,
+)
 from tests.conftest import GraphHarness
 from tests.test_graph_routing import PATH_A, steps
+from tests.test_sessions_path_a import (
+    DRAFT,
+    TABLEAU,
+    MakeUser,
+    Sessions,
+    UseModels,
+    answer,
+    finish_interview,
+    make_row,
+    start,
+)
 
 CV = (make_draft(skills=[claim("c1", "Power BI", "f5")]), judge(c1="supported"))
 HONEST = claim("c1", "At Northwind Retail I make weekly Power BI dashboards.", "f2", "f4")
@@ -98,3 +124,104 @@ async def test_new_cv_removes_the_old_letter(harness: type[GraphHarness]) -> Non
 
     assert state.letter is None
     assert await run.waiting_in() == ()
+
+
+# --- Over HTTP --------------------------------------------------------------------
+
+
+async def generate_cv(
+    api: httpx.AsyncClient, use_models: UseModels, ada: dict[str, str], *letter_answers: object
+) -> str:
+    """Bring a session to stage ``done`` and return its address."""
+    use_models(
+        FakeLLM(make_job()),
+        FakeLLM(make_plan("s4"), TABLEAU, DRAFT, judge(c1="supported"), *letter_answers),
+    )
+    state = (await answer(api, ada, (await start(api, ada)).json(), "I know Tableau")).json()
+    url = f"/sessions/{(await finish_interview(api, ada, state))['id']}"
+    early = await api.post(f"{url}/cover-letter", headers=ada)
+    assert (early.status_code, early.json()["error"]["code"]) == (409, "invalid_stage")
+    assert (await api.post(f"{url}/generate", headers=ada, json={})).status_code == 202
+    return url
+
+
+async def test_letter_from_request_to_files(
+    api: httpx.AsyncClient, use_models: UseModels, make_user: MakeUser
+) -> None:
+    ada = await make_user("ada@example.com")
+    letter = make_letter(claim("c1", "I know Tableau.", "f1"))
+    url = await generate_cv(api, use_models, ada, letter, judge(c1="supported"))
+    assert (await api.get(url, headers=ada)).json()["letter"] is None
+    missing = await api.get(f"{url}/cover-letter.pdf", headers=ada)
+    assert (missing.status_code, missing.json()["error"]["code"]) == (404, "letter_not_generated")
+
+    accepted = await api.post(f"{url}/cover-letter", headers=ada)
+    done = (await api.get(url, headers=ada)).json()
+
+    assert (accepted.status_code, accepted.json()["letter_status"]) == (202, "writing")
+    assert (done["stage"], done["letter"]["status"]) == ("done", "done")
+    assert done["letter"]["document"]["body"][0][0]["fact_ids"] == ["f1"]
+    assert done["letter"]["fact_check"]["verdicts"][0]["verdict"] == "supported"
+    assert done["cv"]["skills"] == ["Tableau"]
+    for template in ("classic", "modern"):
+        look = {"template": template}
+        pdf = await api.get(f"{url}/cover-letter.pdf", headers=ada, params=look)
+        word = await api.get(f"{url}/cover-letter.docx", headers=ada, params=look)
+        cv = await api.get(f"{url}/cv.pdf", headers=ada, params=look)
+        assert [r.status_code for r in (pdf, word, cv)] == [200, 200, 200]
+        with pymupdf.open(stream=pdf.content) as opened:
+            assert "I know Tableau." in opened[0].get_text()
+    wrong = await api.get(f"{url}/cv.pdf", headers=ada, params={"template": "comic"})
+    assert wrong.status_code == 422
+
+    # New facts make the letter outdated, exactly like the CV.
+    edit = {"contact": done["profile"]["contact"], "facts": [{"type": "tool", "value": "Excel"}]}
+    edited = await api.put(f"{url}/profile", headers=ada, json=edit)
+    assert edited.json()["letter"] is None
+    assert (await api.get(f"{url}/cover-letter.pdf", headers=ada)).status_code == 404
+
+
+async def test_failed_letter_leaves_the_cv_alone(
+    api: httpx.AsyncClient, use_models: UseModels, make_user: MakeUser
+) -> None:
+    ada = await make_user("ada@example.com")
+    letter = make_letter(claim("c1", "I know Tableau.", "f1"))
+    url = await generate_cv(api, use_models, ada, LLMOutputError(), letter, judge(c1="supported"))
+
+    await api.post(f"{url}/cover-letter", headers=ada)
+    failed = (await api.get(url, headers=ada)).json()
+    await api.post(f"{url}/cover-letter", headers=ada)
+    again = (await api.get(url, headers=ada)).json()
+
+    assert (failed["stage"], failed["letter"]["status"]) == ("done", "failed")
+    assert failed["cv"]["skills"] == ["Tableau"]
+    assert failed["activity"][-1]["decision"] == "failed: llm_output_invalid"
+    assert (await api.get(f"{url}/cv.pdf", headers=ada)).status_code == 200
+    assert again["letter"]["status"] == "done"
+
+
+async def test_letter_in_the_making_blocks_changes_until_it_is_clearly_dead(
+    make_user: MakeUser, db_sessionmaker: Sessions
+) -> None:
+    await make_user("ada@example.com")
+    row = await make_row(db_sessionmaker, stage="done")
+
+    async def ask() -> None:
+        async with db_sessionmaker() as db:
+            await session_service.claim_letter(db, row.owner_id, row.id)
+
+    async def generate() -> None:
+        async with db_sessionmaker() as db:
+            await session_service.claim_generation(db, row.owner_id, row.id, "classic")
+
+    # A double click: one wins.
+    clicks = await asyncio.gather(ask(), ask(), return_exceptions=True)
+    assert [type(result) for result in clicks if result] == [InvalidStageError]
+    with pytest.raises(InvalidStageError):
+        await generate()
+
+    async with db_sessionmaker() as db:
+        long_ago = datetime.now(UTC) - timedelta(hours=1)
+        await db.execute(update(CVSession).values(updated_at=long_ago))
+        await db.commit()
+    await generate()

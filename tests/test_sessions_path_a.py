@@ -240,6 +240,9 @@ async def test_every_session_route_needs_a_token(api: httpx.AsyncClient) -> None
         ("POST", f"{url}/generate"),
         ("GET", f"{url}/cv.pdf"),
         ("GET", f"{url}/cv.docx"),
+        ("POST", f"{url}/cover-letter"),
+        ("GET", f"{url}/cover-letter.pdf"),
+        ("GET", f"{url}/cover-letter.docx"),
         ("DELETE", url),
     ]:
         response = await api.request(method, path)
@@ -261,6 +264,9 @@ async def test_other_users_session_looks_like_it_does_not_exist(
         ("POST", "/generate", {}),
         ("GET", "/cv.pdf", None),
         ("GET", "/cv.docx", None),
+        ("POST", "/cover-letter", None),
+        ("GET", "/cover-letter.pdf", None),
+        ("GET", "/cover-letter.docx", None),
         ("DELETE", "", None),
     ]
 

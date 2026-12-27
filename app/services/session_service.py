@@ -1,4 +1,4 @@
-"""CV sessions: start, answer, review, generate, download, delete.
+"""CV sessions: start, answer, review, generate, cover letter, download, delete.
 
 The row in ``cv_sessions`` knows the stage and the results; the LangGraph
 checkpoint (same id) knows the interview. This service decides what is allowed in
@@ -30,6 +30,7 @@ from app.exceptions import (
     DomainError,
     InvalidInputError,
     InvalidStageError,
+    LetterNotReadyError,
     SessionNotFoundError,
 )
 from app.graph import Pipeline
@@ -44,6 +45,8 @@ from app.schemas.activity import ActivityEntry
 from app.schemas.api import (
     ActivityResponse,
     AnswerRequest,
+    LetterResponse,
+    LetterStatus,
     ProfileUpdate,
     SessionResponse,
     SessionStage,
@@ -51,6 +54,7 @@ from app.schemas.api import (
     TemplateName,
 )
 from app.schemas.cv import CVDocument
+from app.schemas.letter import CoverLetter, LetterWork
 from app.schemas.profile import CandidateProfile, Fact
 from app.schemas.state import CVState
 
@@ -65,7 +69,7 @@ _STAGE_BY_NODE: dict[str, SessionStage] = {
 # Stages in which the profile can be edited and a CV generated.
 _AFTER_INTERVIEW: tuple[SessionStage, ...] = ("review", "done", "failed")
 _NOT_FINISHED = "The interview is not finished yet."
-_RUNNING = "The CV is being generated. Please wait a moment."
+_RUNNING = "The CV or its cover letter is being written. Please wait a moment."
 
 # Sessions whose answer is being read right now. In memory: we run one process.
 _busy: set[uuid.UUID] = set()
@@ -251,6 +255,7 @@ async def get_state(
         change_log=state.change_log if done else [],
         fact_check=state.fact_check if done else None,
         rejected_claims=state.rejected if done else [],
+        letter=_letter_response(row, state.letter),
         activity=[ActivityResponse.model_validate(event) for event in events],
     )
 
@@ -432,6 +437,32 @@ async def claim_generation(
     await _claim(db, session_id, stage="generating", template=template)
 
 
+async def claim_letter(db: AsyncSession, owner_id: uuid.UUID, session_id: uuid.UUID) -> None:
+    """Reserve the session for writing one cover letter; an older letter is removed.
+
+    Args:
+        db: Database session.
+        owner_id: The logged-in user.
+        session_id: The session.
+
+    Raises:
+        SessionNotFoundError: Not this user's session (404).
+        InvalidStageError: No finished CV, or a letter is already being written (409).
+    """
+    row = await _get_owned(db, owner_id, session_id)
+    if _stage(row) != "done":
+        raise InvalidStageError("Please generate the CV first; the letter uses the same facts.")
+    result = await db.execute(
+        update(CVSession)
+        .where(CVSession.id == session_id, CVSession.stage == "done", _no_letter_running())
+        .values(letter_status="writing", letter_json=null())
+    )
+    await db.commit()
+    assert isinstance(result, CursorResult)
+    if result.rowcount == 0:
+        raise InvalidStageError(_RUNNING)
+
+
 async def run_generation(
     sessions: async_sessionmaker[AsyncSession], pipeline: Pipeline, session_id: uuid.UUID
 ) -> None:
@@ -442,68 +473,119 @@ async def run_generation(
         pipeline: The graph.
         session_id: A session reserved by `claim_generation`.
     """
+    await _run_in_background(sessions, pipeline, session_id, task="generate")
+
+
+async def run_letter(
+    sessions: async_sessionmaker[AsyncSession], pipeline: Pipeline, session_id: uuid.UUID
+) -> None:
+    """Write and check the cover letter. Runs in the background after the 202 response.
+
+    Args:
+        sessions: Opens a database session of its own.
+        pipeline: The graph.
+        session_id: A session reserved by `claim_letter`.
+    """
+    await _run_in_background(sessions, pipeline, session_id, task="cover letter")
+
+
+async def _run_in_background(
+    sessions: async_sessionmaker[AsyncSession],
+    pipeline: Pipeline,
+    session_id: uuid.UUID,
+    task: Literal["generate", "cover letter"],
+) -> None:
+    """Let the graph work without anybody waiting for the answer.
+
+    Args:
+        sessions: Opens a database session of its own.
+        pipeline: The graph.
+        session_id: The reserved session.
+        task: What to write. If the letter fails, the CV is still finished.
+    """
+    is_letter = task == "cover letter"
     try:
         async with asyncio.timeout(settings.generation_timeout_s), sessions() as db:
             row = await db.get_one(CVSession, session_id)
             await db.commit()
-            # "As if the review had just ended with this profile". Works the first
-            # time, after a failure and for a finished CV alike.
+            # "As if the review had just ended with this profile", or "as if the CV had
+            # just been finished and a letter was wanted". Works the first time, after a
+            # failure and for a repetition alike.
+            change: dict[str, Any] = (
+                {"letter": LetterWork()}
+                if is_letter
+                else {"profile": CandidateProfile.model_validate(row.profile)}
+            )
             await pipeline.graph.aupdate_state(
-                _config(session_id),
-                {"profile": CandidateProfile.model_validate(row.profile)},
-                as_node="review_profile",
+                _config(session_id), change, as_node="finish" if is_letter else "review_profile"
             )
             await _advance(db, pipeline, row, None)
     except SessionNotFoundError:
-        logger.info("Session was deleted while its CV was being written")
+        logger.info("Session was deleted during: %s", task)
     except Exception as exc:
         # Nobody waits for this task, so an error must end up in the session.
         reason = exc.code if isinstance(exc, DomainError) else type(exc).__name__
-        logger.error("Generation failed: %s", reason)
+        logger.error("Background task failed: %s: %s", task, reason)
+        failed = {"letter_status": "failed"} if is_letter else {"stage": "failed"}
         async with sessions() as db:
-            await db.execute(
-                update(CVSession).where(CVSession.id == session_id).values(stage="failed")
-            )
+            await db.execute(update(CVSession).where(CVSession.id == session_id).values(**failed))
             await db.commit()
             await _erase_if_orphaned(db, pipeline.checkpointer, session_id)
         await pipeline.record(
             ActivityEntry(
                 session_id=str(session_id),
                 agent="System",
-                step="generate",
+                step=task,
                 decision=f"failed: {reason}",
             )
         )
 
 
 async def render_file(
-    db: AsyncSession, owner_id: uuid.UUID, session_id: uuid.UUID, kind: Literal["pdf", "docx"]
+    db: AsyncSession,
+    owner_id: uuid.UUID,
+    session_id: uuid.UUID,
+    content: Literal["cv", "letter"],
+    kind: Literal["pdf", "docx"],
+    template: TemplateName | None,
 ) -> bytes:
-    """Make the PDF or DOCX of a finished CV. Files are never stored.
+    """Make the PDF or DOCX of a finished CV or cover letter. Files are never stored.
 
     Args:
         db: Database session.
         owner_id: The logged-in user.
         session_id: The session.
+        content: Which of the two documents.
         kind: The file format.
+        template: The look; None takes the one chosen when the CV was generated.
 
     Returns:
         The file.
 
     Raises:
         SessionNotFoundError: Not this user's session (404).
-        CVNotReadyError: Nothing generated yet (404).
+        CVNotReadyError: No CV generated yet (404).
+        LetterNotReadyError: No letter written yet (404).
         InvalidStageError: Still being generated (409).
     """
     row = await _get_owned(db, owner_id, session_id)
     if _stage(row) == "generating":
         raise InvalidStageError(_RUNNING)
-    if row.cv_json is None:
-        raise CVNotReadyError()
+    document: CVDocument | CoverLetter
+    if content == "cv":
+        if row.cv_json is None:
+            raise CVNotReadyError()
+        document = CVDocument.model_validate(row.cv_json)
+    else:
+        if _letter_status(row) == "writing":
+            raise InvalidStageError(_RUNNING)
+        if row.letter_json is None:
+            raise LetterNotReadyError()
+        document = CoverLetter.model_validate(row.letter_json)
     await db.commit()
     render = render_pdf if kind == "pdf" else render_docx
-    document = CVDocument.model_validate(row.cv_json)
-    return await anyio.to_thread.run_sync(render, document, row.template or "classic")
+    look = template or row.template or "classic"
+    return await anyio.to_thread.run_sync(render, document, look)
 
 
 # --- Delete ---------------------------------------------------------------------
@@ -599,11 +681,45 @@ def _stage(row: CVSession) -> SessionStage:
     return row.stage
 
 
+def _letter_status(row: CVSession) -> LetterStatus | None:
+    """Return the letter's status; like `_stage`, interrupted work counts as failed."""
+    if row.letter_status == "writing" and row.updated_at < _stuck_since():
+        return "failed"
+    return row.letter_status
+
+
+def _letter_response(row: CVSession, work: LetterWork | None) -> LetterResponse | None:
+    """Describe the letter for the frontend; None if nobody asked for one.
+
+    The row decides: the checkpoint still holds an old letter after the profile was edited.
+    """
+    status = _letter_status(row)
+    if status is None:
+        return None
+    done = status == "done" and work is not None
+    return LetterResponse(
+        status=status,
+        document=work.document if done else None,
+        fact_check=work.fact_check if done else None,
+        rejected_claims=work.rejected if done else [],
+    )
+
+
+def _no_letter_running() -> ColumnElement[bool]:
+    """Say in SQL that no letter is being written, or that its writer is long dead."""
+    return or_(
+        CVSession.letter_status.is_(None),
+        CVSession.letter_status != "writing",
+        CVSession.updated_at < _stuck_since(),
+    )
+
+
 async def _claim(db: AsyncSession, session_id: uuid.UUID, **values: Any) -> None:
     """Change the stage only if no other request did so in the meantime.
 
     Check and change are one SQL statement, so of two clicks at the same moment
-    only one can win. Earlier results are cleared.
+    only one can win. Earlier results are cleared. A letter in the making blocks this
+    too: finishing later, it would put the old CV back.
 
     Args:
         db: Database session.
@@ -619,8 +735,8 @@ async def _claim(db: AsyncSession, session_id: uuid.UUID, **values: Any) -> None
     )
     result = await db.execute(
         update(CVSession)
-        .where(CVSession.id == session_id, free)
-        .values(cv_json=null(), ats_after=None, **values)
+        .where(CVSession.id == session_id, free, _no_letter_running())
+        .values(cv_json=null(), ats_after=None, letter_json=null(), letter_status=None, **values)
     )
     await db.commit()
     assert isinstance(result, CursorResult)
@@ -667,6 +783,7 @@ async def _advance(
     def dump(part: Any) -> Any:
         return part.model_dump(mode="json") if part else null()
 
+    letter = state.letter.document if state.letter else None
     result = await db.execute(
         update(CVSession)
         .where(CVSession.id == session_id)
@@ -679,6 +796,8 @@ async def _advance(
             ats_before=state.ats_before.score if state.ats_before else None,
             ats_after=state.ats_after.score if state.ats_after else None,
             fit=state.gap_report.assessment.fit if state.gap_report else None,
+            letter_json=dump(letter),
+            letter_status="done" if letter else None,
         )
     )
     await db.commit()
