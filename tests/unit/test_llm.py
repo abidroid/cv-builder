@@ -54,7 +54,7 @@ class StubChat:
 
 def stub_client(chat: StubChat) -> LLMClient:
     """Build a client around the stub; the cast tells type checkers it is deliberate."""
-    return LLMClient(cast(ChatAnthropic, chat))
+    return LLMClient(cast(ChatAnthropic, chat), chat.model)
 
 
 async def test_fake_llm_returns_a_valid_job_profile() -> None:

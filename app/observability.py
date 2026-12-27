@@ -196,11 +196,13 @@ def _mask_errors(*, params: MaskOtelSpansParams) -> MaskOtelSpansResult:
     )
 
 
-def setup_tracing(exporter: SpanExporter | None = None) -> None:
+def setup_tracing(exporter: SpanExporter | None = None, environment: str | None = None) -> None:
     """Connect to Langfuse if both keys are set; otherwise tracing stays off.
 
     Args:
         exporter: Tests collect the spans here instead of sending them.
+        environment: Label in Langfuse, default ``APP_ENV``. The evaluation uses its
+            own, so its runs do not mix with those of real users.
     """
     global _langfuse
     if settings.langfuse_public_key is None or settings.langfuse_secret_key is None:
@@ -212,7 +214,7 @@ def setup_tracing(exporter: SpanExporter | None = None) -> None:
         public_key=settings.langfuse_public_key.get_secret_value(),
         secret_key=settings.langfuse_secret_key.get_secret_value(),
         base_url=settings.langfuse_host,
-        environment=settings.app_env,
+        environment=environment or settings.app_env,
         mask=_mask_content,
         mask_otel_spans=_mask_errors,
         # The Anthropic library makes spans of its own. Sent as well, they would
