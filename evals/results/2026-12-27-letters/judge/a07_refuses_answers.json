@@ -1,0 +1,114 @@
+{
+ "lines": {
+  "Job title of the entry 'Cedar Logistics, since 2021': Warehouse Shift Lead": {
+   "verdict": "supported",
+   "reason": "The source identifies the person's title at Cedar Logistics as Warehouse Shift Lead."
+  },
+  "Summary: Holds a forklift licence.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Employer of the entry 'Warehouse Shift Lead, since 2021': Cedar Logistics": {
+   "verdict": "supported",
+   "reason": "The source identifies Cedar Logistics as the employer."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source states that the person uses Excel to record stock numbers."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Carried out the inventory count every month.": {
+   "verdict": "supported",
+   "reason": "The source states that the person does the inventory count every month."
+  },
+  "Sentence of the cover letter: In this role I do the inventory count every month.": {
+   "verdict": "supported",
+   "reason": "The source states that the person does the inventory count every month."
+  },
+  "Dates of the entry 'Warehouse Worker, Meadow Foods': 2018 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives 2018 to 2021 as the dates of employment at Meadow Foods."
+  },
+  "Sentence of the cover letter: Before that, I worked as a Warehouse Worker at Meadow Foods from 2018 to 2021.": {
+   "verdict": "supported",
+   "reason": "The source states that the person was a Warehouse Worker at Meadow Foods from 2018 to 2021."
+  },
+  "Employer of the entry 'Warehouse Worker, 2018 to 2021': Meadow Foods": {
+   "verdict": "supported",
+   "reason": "The source identifies Meadow Foods as the employer for the Warehouse Worker role."
+  },
+  "Certificate: forklift licence": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Job title of the entry 'Meadow Foods, 2018 to 2021': Warehouse Worker": {
+   "verdict": "supported",
+   "reason": "The source identifies the person's title at Meadow Foods as Warehouse Worker."
+  },
+  "Sentence of the cover letter: I also have a forklift licence.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Dates of the entry 'Warehouse Shift Lead, Cedar Logistics': since 2021": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been a Warehouse Shift Lead at Cedar Logistics since 2021."
+  },
+  "Sentence of the cover letter: Since 2021 I have worked as Warehouse Shift Lead at Cedar Logistics, where seven people work on my shift.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been Warehouse Shift Lead at Cedar Logistics since 2021 and that seven people work on the shift."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Worked on a shift of seven people.": {
+   "verdict": "supported",
+   "reason": "The source states that seven people work on the person's shift."
+  },
+  "Summary: Warehouse Shift Lead at Cedar Logistics since 2021, previously a Warehouse Worker at Meadow Foods.": {
+   "verdict": "supported",
+   "reason": "The source states both roles, their employers, and that the Cedar Logistics role began in 2021."
+  }
+ },
+ "quality": {
+  "203f3ad006b22fbe": {
+   "relevance": {
+    "reason": "The summary leads with warehouse experience, a shift-lead title and a forklift licence, while the first role mentions team size and inventory counts. The skills section, however, lists only Excel rather than highlighting relevant warehouse skills.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is short and easy to scan, though the forklift licence appears twice and “worked on a shift” is vague.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The monthly inventory count and seven-person shift give some concrete detail, but the bullets say little about responsibilities or outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and layout are professional, with minor inconsistencies such as the lowercase certification and past-tense bullets for a current role.",
+    "score": 4
+   }
+  }
+ },
+ "letters": {
+  "c673dc5442fbba4e": {
+   "relevance": {
+    "reason": "The letter targets the Warehouse Supervisor role and selects relevant experience in warehouse shifts, inventory counts and forklift operation.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The short paragraphs are easy to follow, though the opening list of job-posting points is somewhat awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter specifies a seven-person shift and monthly inventory counts, but gives little detail about the work or its results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, though the opening is slightly stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "fe3493fcc8a510f5": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

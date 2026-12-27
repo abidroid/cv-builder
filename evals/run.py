@@ -104,7 +104,7 @@ class Runner:
                 error = type(exc).__name__
                 logger.warning("%s %s failed: %s", config.name, case.id, error, exc_info=True)
                 continue
-            self.budget.add(*result.usage, *result.candidate_usage)
+            self.budget.add(*_all_usage(result))
             logger.info(
                 "%s %s done in %.0f s; spent $%.2f",
                 config.name,
@@ -228,6 +228,12 @@ def _add_judge_cost(folder: Path, usage: list[Usage]) -> None:
         file.writelines(call.model_dump_json() + "\n" for call in usage)
 
 
+def _all_usage(result: CaseResult) -> list[Usage]:
+    """List every call that producing a result needed, except the judge's."""
+    letter = result.letter.usage if result.letter else []
+    return [*result.usage, *result.candidate_usage, *letter]
+
+
 def _total_cost(folder: Path, configs: list[EvalConfig]) -> float:
     """Add up what the saved results cost, however many starts it took."""
     budget = Budget(0)
@@ -236,7 +242,7 @@ def _total_cost(folder: Path, configs: list[EvalConfig]) -> float:
             continue  # its calls are part of the full run
         for file in (folder / config.name).glob("*.json"):
             result = CaseResult.model_validate_json(file.read_text("utf-8"))
-            budget.add(*result.usage, *result.candidate_usage)
+            budget.add(*_all_usage(result))
     judge_usage = folder / "judge" / "usage.jsonl"
     if judge_usage.exists():
         lines = judge_usage.read_text("utf-8").splitlines()

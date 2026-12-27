@@ -99,6 +99,10 @@ _HAS = re.compile(r"\b(?:have|hold|did)\b", re.IGNORECASE)
 _STUDIED = re.compile(r"\b(?:stud(?:y|ied|ying)|started|dropped|left)\b", re.IGNORECASE)
 _NEGATION = re.compile(r"\b(?:not|never|without)\b|n['\u2019]t\b", re.IGNORECASE)
 
+_MONTHS = frozenset(
+    "January February March April May June July August September October November December".split()
+)
+
 _WORD = re.compile(r"[^\W\d_][\w+#]*(?:\.[^\W_][\w+#]*)*")
 
 
@@ -276,6 +280,8 @@ def _names_in(text: str) -> list[str]:
     names = []
     for match in _WORD.finditer(text):
         word = match.group()
+        if word == "I":  # cover letters are written in the first person
+            continue
         before = text[: match.start()].rstrip()
         starts_sentence = not before or before[-1] in ".!?:"
         capitals_after_first = any(letter.isupper() for letter in word[1:])
@@ -285,7 +291,12 @@ def _names_in(text: str) -> list[str]:
 
 
 def _is_named(source: str, name: str) -> bool:
-    """Check that the facts contain a name, accepting "KPI" for "KPIs" and back."""
-    return any(
-        contains_verbatim(source, form) for form in {name, name + "s", name.removesuffix("s")}
-    )
+    """Check that the facts contain a name.
+
+    "KPI" is accepted for "KPIs" and back, and "March" for "Mar", which is how most CVs
+    write it: a letter spells months out.
+    """
+    forms = {name, name + "s", name.removesuffix("s")}
+    if name in _MONTHS:
+        forms |= {name[:3], name[:4]}
+    return any(contains_verbatim(source, form) for form in forms)

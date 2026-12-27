@@ -1,0 +1,546 @@
+{
+ "case_id": "b03_table_civil_engineer",
+ "config": "multi_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Omar Farooqi",
+   "email": "omar.farooqi@example.com",
+   "phone": "+92 300 0000003",
+   "location": null,
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "Civil engineer working on road and drainage projects.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Header",
+    "quote": "Civil engineer working on road and drainage projects."
+   },
+   {
+    "id": "f2",
+    "type": "date",
+    "value": "May 2019 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f3",
+    "type": "title",
+    "value": "Site Engineer",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f4",
+    "type": "employer",
+    "value": "Granite Road Works",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "May 2019 - Present | Site Engineer | Granite Road Works"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Supervised daily work on a 14 km road section.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Supervised daily work on a 14 km road section."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Prepared quantity sheets in AutoCAD and Excel.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Prepared quantity sheets in AutoCAD and Excel."
+   },
+   {
+    "id": "f7",
+    "type": "date",
+    "value": "Jul 2017 - Apr 2019",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f8",
+    "type": "title",
+    "value": "Trainee Engineer",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f9",
+    "type": "employer",
+    "value": "Delta Survey Group",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jul 2017 - Apr 2019 | Trainee Engineer | Delta Survey Group"
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "AutoCAD",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "AutoCAD"
+   },
+   {
+    "id": "f11",
+    "type": "skill",
+    "value": "Quantity surveying",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Quantity surveying"
+   },
+   {
+    "id": "f12",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel"
+   },
+   {
+    "id": "f13",
+    "type": "degree",
+    "value": "BSc Civil Engineering",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Civil Engineering"
+   },
+   {
+    "id": "f14",
+    "type": "institution",
+    "value": "Northern Technical University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Northern Technical University"
+   },
+   {
+    "id": "f15",
+    "type": "date",
+    "value": "2013 - 2017",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "2013 - 2017"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Civil engineer working on road and drainage projects.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept close to the original and placed first as the profile."
+   },
+   {
+    "id": "c2",
+    "text": "Site Engineer at Granite Road Works since May 2019, supervising daily work on a 14 km road section.",
+    "fact_ids": [
+     "f3",
+     "f4",
+     "f2",
+     "f5"
+    ],
+    "change_reason": "Puts the current role and site supervision, which the job asks for, up front."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Supervised daily work on a 14 km road section.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c4",
+      "text": "Prepared quantity sheets in AutoCAD and Excel.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "AutoCAD",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c6",
+    "text": "Quantity surveying",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c7",
+    "text": "Excel",
+    "fact_ids": [
+     "f12"
+    ],
+    "change_reason": "Kept as a supporting tool."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Civil engineer working on road and drainage projects.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept close to the original and placed first as the profile."
+   },
+   {
+    "id": "c2",
+    "text": "Site Engineer at Granite Road Works since May 2019, supervising daily work on a 14 km road section.",
+    "fact_ids": [
+     "f3",
+     "f4",
+     "f2",
+     "f5"
+    ],
+    "change_reason": "Puts the current role and site supervision, which the job asks for, up front."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Supervised daily work on a 14 km road section.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c4",
+      "text": "Prepared quantity sheets in AutoCAD and Excel.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "AutoCAD",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c6",
+    "text": "Quantity surveying",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c7",
+    "text": "Excel",
+    "fact_ids": [
+     "f12"
+    ],
+    "change_reason": "Kept as a supporting tool."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Omar Farooqi",
+   "email": "omar.farooqi@example.com",
+   "phone": "+92 300 0000003",
+   "location": null,
+   "links": []
+  },
+  "summary": "Civil engineer working on road and drainage projects. Site Engineer at Granite Road Works since May 2019, supervising daily work on a 14 km road section.",
+  "experience": [
+   {
+    "employer": "Granite Road Works",
+    "title": "Site Engineer",
+    "dates": "May 2019 - Present",
+    "bullets": [
+     "Supervised daily work on a 14 km road section.",
+     "Prepared quantity sheets in AutoCAD and Excel."
+    ]
+   },
+   {
+    "employer": "Delta Survey Group",
+    "title": "Trainee Engineer",
+    "dates": "Jul 2017 - Apr 2019",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BSc Civil Engineering",
+    "institution": "Northern Technical University",
+    "dates": "2013 - 2017",
+    "details": []
+   }
+  ],
+  "skills": [
+   "AutoCAD",
+   "Quantity surveying",
+   "Excel"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": "strong",
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Have you used Primavera P6? What did you do with it, and in which job, course or project?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2065,
+   "tokens_out": 456,
+   "latency_ms": 2186.140700010583,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2960,
+   "tokens_out": 791,
+   "latency_ms": 3002.5567000266165,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3245,
+   "tokens_out": 712,
+   "latency_ms": 3253.0898998957127,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1751,
+   "tokens_out": 53,
+   "latency_ms": 1357.075500069186,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 758,
+   "tokens_out": 14,
+   "latency_ms": 775.8189998567104,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3800,
+   "tokens_out": 79,
+   "latency_ms": 1403.2105000223964,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4116,
+   "tokens_out": 474,
+   "latency_ms": 3639.7589999251068,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1932,
+   "tokens_out": 319,
+   "latency_ms": 2439.095700159669,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 797,
+   "tokens_out": 14,
+   "latency_ms": 729.7886000014842,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 15.440653999801725,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Omar Farooqi",
+    "email": "omar.farooqi@example.com",
+    "phone": "+92 300 0000003",
+    "location": null,
+    "links": []
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Site Engineer (Roads). I would like to respond to these points of your job posting: Site supervision; Quantity surveying; AutoCAD.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "Since May 2019 I have worked as a Site Engineer at Granite Road Works, where I supervised daily work on a 14 km road section.",
+      "fact_ids": [
+       "f2",
+       "f3",
+       "f4",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "In the same role I prepared quantity sheets in AutoCAD and Excel.",
+      "fact_ids": [
+       "f3",
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Quantity surveying is among my listed skills, and AutoCAD is one of my tools.",
+      "fact_ids": [
+       "f10",
+       "f11"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c4",
+      "text": "Before that, from July 2017 to April 2019, I worked as a Trainee Engineer at Delta Survey Group.",
+      "fact_ids": [
+       "f7",
+       "f8",
+       "f9"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "My work as a civil engineer has covered road and drainage projects.",
+      "fact_ids": [
+       "f1"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 0,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3354,
+    "tokens_out": 395,
+    "latency_ms": 3287.8976999782026,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2015,
+    "tokens_out": 285,
+    "latency_ms": 2436.815100023523,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 5.743659000145271
+ }
+}

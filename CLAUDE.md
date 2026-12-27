@@ -88,23 +88,23 @@ app/
   models.py               SQLAlchemy ORM: User, CVSession, ActivityEvent
   schemas/                Pydantic models: api.py (requests/responses), profile.py (Fact, CandidateProfile),
                           job.py (JobProfile), gap.py (GapReport, FitAssessment), interview.py (Slot, Question),
-                          cv.py (CVDraft, Claim, CVDocument), checks.py (Verdict, FactCheckReport, RejectedClaim), results.py (AtsReport, Change), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
+                          cv.py (CVDraft, Claim, CVDocument), letter.py (LetterDraft, CoverLetter, LetterWork), checks.py (Verdict, FactCheckReport, RejectedClaim), results.py (AtsReport, Change), activity.py (ActivityEntry), documents.py (ParsedDocument), state.py (CVState)
   security.py             argon2 hashing, JWT encode/decode, slowapi limiter
   exceptions.py           domain exceptions (SessionNotFoundError, InvalidStageError, NotAJobDescriptionError, ...)
   deps.py                 SessionDep, CurrentUser, PipelineDep (graph + recorder + vision model), SessionFactoryDep
   llm.py                  model factory (Sonnet/Haiku/judge), structured-output helper with one validation retry, FakeLLM for tests
   routes/                 thin APIRouters: auth.py, sessions.py, health.py
-  services/               activity_service.py (saves the activity log), auth_service.py, session_service.py (start, answer, edit profile, generate, download, delete)
+  services/               activity_service.py (saves the activity log), auth_service.py, session_service.py (start, answer, edit profile, generate, cover letter, download, delete)
   parsing/                extract.py (entry point: file in, text out), validate.py (type, size, magic bytes), pdf.py, docx.py, vision.py (scanned pages), jd_source.py (text/file/URL), text.py (TXT/MD)
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, rewrite_claims, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2 and name it in `CURRENT_VERSIONS`; in use as v2: interviewer_questions, interviewer_answer, writer_cv, fact_checker)
+                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, writer_letter_rewrite.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2 and name it in `CURRENT_VERSIONS`; in use as v2: interviewer_questions, interviewer_answer, writer_cv, fact_checker)
   truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, finished degrees, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
   changelog.py            original facts vs final draft, linked by fact id, + Writer reasons
-  rendering/              cv_document.py (CVDraft + facts -> CVDocument -> blocks), fonts/ (Carlito, OFL), pdf.py (ReportLab), docx.py, templates.py (classic, modern)
+  rendering/              cv_document.py (CVDraft + facts -> CVDocument -> blocks), letter_document.py (LetterDraft + job -> CoverLetter -> blocks), fonts/ (Carlito, OFL), pdf.py (ReportLab), docx.py, templates.py (classic, modern)
   guardrails.py           input checks, document injection scan, chat classifier, output checks
   observability.py        logging setup, request-id middleware, Langfuse handler with masking
 alembic/  alembic.ini
@@ -125,15 +125,20 @@ evals/
   baseline.py             single-agent baseline (one Sonnet agent, same tools and prompts)
   run.py                  one command: runs configs over all cases, saves results
   results/                dated JSON + Markdown reports (committed)
+monitoring/
+  metrics.py              asks Langfuse for numbers; which prompt and graph node belongs to which agent
+  report.py               writes docs/evidence/monitoring-report.md (`uv run python -m monitoring.report`)
+  dashboard.py            creates or updates the Langfuse dashboard (`uv run python -m monitoring.dashboard`)
 notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker 05_rendering_ats 06_full_graph; resume_demo.py (interview survives a restart)
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
-                          test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py
+                          test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py,
+                          test_cover_letter.py, test_input_sources.py
 samples/                  3+ generated CVs per path (synthetic personas only) + their inputs
 frontend/                 Next.js app (static export)
   src/app/                pages: / login signup new sessions session (?id=)
   src/components/         ui/ (shadcn), layout/, start/, interview/, review/, results/, activity/
   src/hooks/              use-auth.ts (token, user), use-session.ts (query, polling, mutations)
-  src/lib/                api.ts (every request), types.ts (mirrors app/schemas), and pure functions with lib.test.ts
+  src/lib/                api.ts (every request), types.ts (mirrors app/schemas), and pure functions (diff.ts, proof.ts, ...) with lib.test.ts
 docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/, ai-logs/, AI_USAGE.md, LEARNING_LOG.md
 DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirements.txt
 ```
@@ -155,7 +160,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - cv_sessions: id (uuid, = LangGraph thread_id), owner_id -> users.id (ondelete CASCADE), path (A|B),
   stage (analysing|interviewing|review|generating|done|failed), job_profile JSON, profile JSON,
   cv_json JSON, original_cv_json JSON (Path B), ats_before, ats_after, fit (strong|partial|weak),
-  template, created_at, updated_at, expires_at (created + SESSION_TTL_DAYS)
+  template, letter_json, letter_status (writing|done|failed|null), created_at, updated_at, expires_at (created + SESSION_TTL_DAYS)
 - activity_events: id, session_id -> cv_sessions.id (CASCADE), seq, agent, step, decision (short text),
   verdicts JSON (Fact-Checker), model, prompt_version, tokens_in, tokens_out, latency_ms, created_at.
   **No CV text, no contact details.**
@@ -176,8 +181,9 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 | POST | /sessions/{id}/answers (question_id, text) | token | 200 next question or interview done | 401, 404, 409 not interviewing / old question, 422, 503 |
 | PUT | /sessions/{id}/profile | token | 200 | 401, 404, 409, 422 |
 | POST | /sessions/{id}/generate (template) | token | 202, frontend polls GET | 401, 404, 409 interview not finished, 429 |
-| GET | /sessions/{id}/cv.pdf · /cv.docx | token | 200 file | 401, 404 not generated, 409 still running |
-| POST | /sessions/{id}/cover-letter (B2) | token | 202 | 401, 404, 409 |
+| GET | /sessions/{id}/cv.pdf · /cv.docx (?template=classic\|modern) | token | 200 file | 401, 404 not generated, 409 still running |
+| POST | /sessions/{id}/cover-letter (B2) | token | 202, frontend polls GET | 401, 404, 409 no finished CV or already writing, 429 |
+| GET | /sessions/{id}/cover-letter.pdf · .docx (?template=) | token | 200 file | 401, 404 not written, 409 still writing |
 | DELETE | /sessions/{id} | token | 204 | 401, 404 |
 | GET | /health | public | 200 / 503 | — |
 

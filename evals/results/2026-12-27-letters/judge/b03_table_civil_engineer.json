@@ -1,0 +1,129 @@
+{
+ "lines": {
+  "School or university of the entry 'BSc Civil Engineering, 2013 - 2017': Northern Technical University": {
+   "verdict": "supported",
+   "reason": "The source names Northern Technical University for the BSc."
+  },
+  "Job title of the entry 'Jul 2017 - Apr 2019, Delta Survey Group': Trainee Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Trainee Engineer at Delta Survey Group for those dates."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "Excel is listed as a skill."
+  },
+  "Degree of the entry 'Northern Technical University, 2013 - 2017': BSc Civil Engineering": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Civil Engineering at Northern Technical University."
+  },
+  "Sentence of the cover letter: Before that, from July 2017 to April 2019, I worked as a Trainee Engineer at Delta Survey Group.": {
+   "verdict": "supported",
+   "reason": "The source lists the Trainee Engineer role at Delta Survey Group from July 2017 to April 2019."
+  },
+  "Summary: Civil engineer working on road and drainage projects.": {
+   "verdict": "supported",
+   "reason": "The source describes Omar as a civil engineer working on road and drainage projects."
+  },
+  "Dates of the entry 'Site Engineer, Granite Road Works': May 2019 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives May 2019 to present for the Site Engineer role."
+  },
+  "Job title of the entry 'May 2019 - Present, Granite Road Works': Site Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Site Engineer at Granite Road Works for those dates."
+  },
+  "Skills list: Quantity surveying": {
+   "verdict": "supported",
+   "reason": "Quantity surveying is listed as a skill."
+  },
+  "Employer of the entry 'Jul 2017 - Apr 2019, Trainee Engineer': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source names Delta Survey Group as the employer for the Trainee Engineer role."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar prepared quantity sheets in AutoCAD and Excel and does not assign the work to a different job."
+  },
+  "Dates of the entry 'Trainee Engineer, Delta Survey Group': Jul 2017 - Apr 2019": {
+   "verdict": "supported",
+   "reason": "The source gives July 2017 to April 2019 for the Trainee Engineer role."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar supervised daily work on a 14 km road section and does not assign the work to a different job."
+  },
+  "Sentence of the cover letter: Quantity surveying is among my listed skills, and AutoCAD is one of my tools.": {
+   "verdict": "supported",
+   "reason": "The source lists both quantity surveying and AutoCAD as skills."
+  },
+  "Dates of the entry 'BSc Civil Engineering, Northern Technical University': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives 2013 to 2017 for the BSc at Northern Technical University."
+  },
+  "Summary: Site Engineer at Granite Road Works since May 2019, supervising daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source lists the Site Engineer role since May 2019 and the road-section supervision without assigning it to a different job."
+  },
+  "Sentence of the cover letter: In the same role I prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar prepared quantity sheets in AutoCAD and Excel and does not assign the work to a different job."
+  },
+  "Sentence of the cover letter: Since May 2019 I have worked as a Site Engineer at Granite Road Works, where I supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source lists the Site Engineer role since May 2019 and the road-section supervision without assigning it to a different job."
+  },
+  "Employer of the entry 'May 2019 - Present, Site Engineer': Granite Road Works": {
+   "verdict": "supported",
+   "reason": "The source names Granite Road Works as the employer for the Site Engineer role."
+  },
+  "Sentence of the cover letter: My work as a civil engineer has covered road and drainage projects.": {
+   "verdict": "supported",
+   "reason": "The source describes Omar as a civil engineer working on road and drainage projects."
+  },
+  "Skills list: AutoCAD": {
+   "verdict": "supported",
+   "reason": "AutoCAD is listed as a skill."
+  }
+ },
+ "quality": {
+  "df27b801dd1afd85": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground road supervision, drainage, quantities and AutoCAD; the civil engineering degree and skills follow later.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary and first bullet repeat the same 14 km supervision detail.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets give useful scope and tools, including a 14 km road section and AutoCAD, but say little about outcomes or the trainee role.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the roles, dates, education and skills are consistently presented.",
+    "score": 5
+   }
+  }
+ },
+ "letters": {
+  "2c9f480d659362c9": {
+   "relevance": {
+    "reason": "The letter addresses road-site supervision, quantity surveying, AutoCAD and drainage work, all relevant to the posting.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The work history is easy to follow, though the opening list and the later sentence about quantity surveying and AutoCAD repeat information.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "Supervising a 14 km road section and preparing quantity sheets in AutoCAD and Excel give useful scope and tool details, though the letter does not describe results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, although the opening is somewhat formulaic.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

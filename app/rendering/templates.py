@@ -1,7 +1,8 @@
 """Looks of the CV: fonts, sizes, colours and spacing, but never content.
 
-All templates are ATS-friendly by design: one column and real text. Phase 8 adds
-a second one.
+All templates are ATS-friendly by design: one column, real text, standard headings and
+the same words in the same order. A template cannot change any of that, because it only
+holds the values below.
 """
 
 from dataclasses import dataclass
@@ -21,6 +22,8 @@ class Template:
         margin: Page margin on all sides.
         section_gap: Space above a heading.
         entry_gap: Space above a job or course.
+        heading_line: Whether a thin line is drawn under each heading. It is a drawing,
+            not characters, so a parser never reads it.
     """
 
     word_font: str
@@ -31,6 +34,7 @@ class Template:
     margin: float
     section_gap: float
     entry_gap: float
+    heading_line: bool
 
 
 TEMPLATES = {
@@ -43,5 +47,17 @@ TEMPLATES = {
         margin=50,
         section_gap=10,
         entry_gap=5,
+        heading_line=False,
+    ),
+    "modern": Template(
+        word_font="Calibri",
+        name_size=26,
+        heading_size=11.5,
+        body_size=10,
+        accent="0F766E",
+        margin=56,
+        section_gap=14,
+        entry_gap=6,
+        heading_line=True,
     ),
 }

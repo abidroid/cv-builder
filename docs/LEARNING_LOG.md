@@ -201,3 +201,26 @@ questions and prompt caching; without caching it would cost $0.189. Fabrication 
 The judge is a model too, so it can be wrong or too generous. Its scores mean little until they are compared
 with a person's. We gave the same grade 27% of the time and were within one point 77% of the time, and the
 judge was almost one point higher. So its scores allow a rough comparison, not exact values.
+
+## Phase 8 — Monitoring, cover letter, diff and templates
+
+> Prepared answers, written by the AI assistant and not in my own words yet. I will learn them and then
+> rewrite them myself.
+
+**1. Where does "cost per CV" come from?**
+Every model call is stored in Langfuse with its tokens. Langfuse multiplies them by the model's price. Our
+report adds up all calls of one path and divides by its finished CVs, counted by the graph step `finish`:
+$0.126 for Path A and $0.097 for Path B, letters included. Sessions that were not finished count too, because
+they cost money. The evaluation counts by itself, with its own price list and without the letters: $0.088.
+
+**2. How is the cover letter held to the no-invention rule?**
+The model writes only the sentences about the person, and each must cite fact ids. Code writes the greeting, the
+opening and the closing, so there is no place for invented enthusiasm. The sentences go through the same two
+checks as the CV: first code rules, then the Fact-Checker model. A failing sentence is rewritten at most twice
+and then dropped. If no sentence is left, there is no letter. The judge flagged 0 of 76 sentences.
+
+**3. What makes the second template still ATS-friendly?**
+A template is only a set of values: font sizes, colour, spacing and a line under the headings. Both templates
+style the same list of blocks, so the words, their order, the standard headings and the single column cannot
+change. The line is a drawing, not text, so a parser does not read it. A test reads both PDFs back with our own
+parser and gets the same ATS score as for the original text.

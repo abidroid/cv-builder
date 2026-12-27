@@ -30,6 +30,9 @@ def test_all_planned_routes_exist() -> None:
         f"POST {session}/generate",
         f"GET {session}/cv.pdf",
         f"GET {session}/cv.docx",
+        f"POST {session}/cover-letter",
+        f"GET {session}/cover-letter.pdf",
+        f"GET {session}/cover-letter.docx",
         f"DELETE {session}",
     }
 

@@ -11,6 +11,7 @@ from app.ats import score_cv
 from app.rendering.cv_document import document_text, to_blocks
 from app.schemas.cv import CVDocument, CVDraft
 from app.schemas.job import JobProfile
+from app.schemas.letter import CoverLetter
 from app.schemas.profile import CandidateProfile, Fact
 from app.truth import contains_verbatim
 from evals.golden import PathACase, PathBCase
@@ -81,6 +82,18 @@ def cv_lines(profile: CandidateProfile, draft: CVDraft) -> list[CVLine]:
     lines += [CVLine(claim.text, "Skills list") for claim in draft.skills]
     lines += [copied(fact) for fact in profile.facts if fact.type in _COPIED]
     return list(dict.fromkeys(lines))
+
+
+def letter_lines(letter: CoverLetter) -> list[CVLine]:
+    """List what a cover letter states about the person.
+
+    The greeting, opening and closing are written by code and state nothing about them.
+    """
+    return [
+        CVLine(claim.text, "Sentence of the cover letter")
+        for sentences in letter.body
+        for claim in sentences
+    ]
 
 
 def _others(profile: CandidateProfile, fact: Fact) -> str:

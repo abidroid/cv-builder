@@ -25,16 +25,20 @@ flowchart TD
     I -- interrupt() --> U([User answers])
     U -- resume from checkpoint --> I
     I -- no open slot left,<br/>12 questions or 3 off-topic --> PR([Profile review<br/>user confirms facts])
-    PR --> W[Writer<br/>Sonnet, cites fact_ids · CV or cover letter]
+    PR --> W[Writer<br/>Sonnet, cites fact_ids]
     W --> FC[Fact-Checker<br/>layer 1 code + layer 2 Sonnet]
     FC -- unsupported / overstated,<br/>rewrites < 2 --> W
     FC -- all supported, or<br/>rewrite limit → drop + log --> A[ATS scorer + change log<br/>code]
     A --> X[Render PDF + DOCX<br/>ReportLab + python-docx]
+    A -. only if the user asks .-> WL[Writer · cover letter<br/>Sonnet, cites fact_ids]
+    WL --> FL[Fact-Checker<br/>the same two layers]
+    FL -- failing, rewrites < 2 --> WL
+    FL -- supported or dropped --> X
 ```
 
 Stop conditions: the interview stops when no slot is open (each is filled or declined), after 12
 questions, or after 3 off-topic turns in a row. The Writer ↔ Fact-Checker loop stops when all claims
-are supported or after 2 rewrites (3 drafts); claims still failing are dropped and logged.
+are supported or after 2 rewrites (3 drafts); claims still failing are dropped and logged. The cover letter has its own loop with the same limits.
 
 ## 3. Agents
 
@@ -44,7 +48,7 @@ The system uses **four agents, one per stage of the brief’s pipeline**: Analys
 | --- | --- | --- | --- | --- | --- |
 | Analyst | Three internal steps: (1) job analysis, incl. checking the text is a real JD; (2) CV parsing in Path B, every fact tagged with its CV section, scanned pages read through Claude vision; (3) gap analysis in Path B: matched, missing and transferable requirements, plausible gaps, fit | Claude Haiku 5.5 | JD text → `JobProfile`; CV text or page images → `CandidateProfile`; both → `GapReport` + `FitAssessment` | Free-form job ads and CVs need language understanding; “transferable” and “plausible” are judgement calls, not string matches | Each step returns one structured output |
 | Interviewer | Plans and asks questions, follows up on vague answers, records each answer as facts with its source | Claude Sonnet 5.5 | `JobProfile`, `CandidateProfile`, `GapReport` (Path B) → next `Question` or `InterviewDone`; new `Fact` items | Must adapt each next question to the last answer, across paused turns | No slot open, 12 questions asked, or 3 off-topic turns in a row |
-| Writer | CV summary, experience bullets, skills and section order from profile facts only, with a reason for each change (Path B); bonus task: a cover letter for the same job | Claude Sonnet 5.5 | Confirmed `CandidateProfile` + `JobProfile` → `CVDraft` or `CoverLetter`, every claim listing the `fact_ids` it rests on | Tailoring wording to a job is the core language task | Draft returned, or rewrite requested by the Fact-Checker |
+| Writer | CV summary, experience bullets, skills and section order from profile facts only, with a reason for each change (Path B); bonus task: a cover letter for the same job | Claude Sonnet 5.5 | Confirmed `CandidateProfile` + `JobProfile` → `CVDraft` or `LetterDraft`, every claim listing the `fact_ids` it rests on | Tailoring wording to a job is the core language task | Draft returned, or rewrite requested by the Fact-Checker |
 | Fact-Checker | Checks every claim against the cited facts, independently of the Writer | Claude Sonnet 5.5 + deterministic checks | Draft + `CandidateProfile` → `FactCheckReport` (verdict per claim: supported, unsupported or overstated, with reason) | Whether a reworded sentence still says only what the fact says is a meaning question | All claims pass, or the retry limit is reached |
 
 Two more LLM roles exist only in evaluation and are not part of the product: a **Simulated Candidate** (Haiku) that answers Path A interviews from a hidden fact sheet, and a **Judge** (an OpenAI GPT model) that scores CV quality.
@@ -98,7 +102,10 @@ verify).
 | Truthfulness | Fact IDs on every claim + deterministic checks + LLM entailment check (see No-invention method) | Two independent layers; rules catch numbers and names exactly, the LLM catches meaning | LLM check alone, rules alone |
 | ATS scoring | Code: must-have keyword coverage (60%), nice-to-have coverage (15%), standard sections present (15%), length and format (10%), fuzzy matching with rapidfuzz | Same scorer before and after; every point explainable. The original is scored on its raw text, so a fact we failed to parse does not make it look worse | An LLM score (not repeatable), third-party ATS checkers (banned) |
 | CV template and rendering | One `CVDocument` JSON → one list of blocks (heading, line, bullet) → ReportLab (PDF) and python-docx (DOCX), which only style the blocks; single column, standard headings, real text, no tables or text boxes | Same content in both files by construction, and tested; readable by ATS parsers | HTML-to-PDF (extra system libraries), two-column designs |
+| Two templates (B4) | `classic` and `modern` are two sets of values (font sizes, colour, spacing, a line under headings) for the same blocks. Chosen per download with `?template=` | A template holds no text and no layout, so it cannot break the ATS rules. The line is a drawing, not characters. A test reads each PDF back with our own parser and gets the same ATS score. A new look costs no model call | A template per design file (two places to keep correct); a sidebar design (ATS parsers mix the columns) |
+| Cover letter (B2) | The Writer’s second task: the model writes only sentences about the person, each citing facts; code writes the greeting, the opening (role and up to 3 requirements copied from the job profile), closing and name | A letter tempts a model to invent motivation (“I have always admired…”). It never gets the chance to write that part. Price: the frame sounds plain | The model writes the whole letter (needs exceptions in the Fact-Checker for sentences without facts); a fifth agent |
 | Change log (Path B) | Code links old and new lines by fact id: each original bullet is one fact, each new line cites the facts it came from; plus the Writer’s reason per change | The link is exact even when no word is the same; removed lines are found too | LLM-written change log (may miss changes); comparing texts by similarity (guesses which lines belong together) |
+| Side-by-side diff (B4) | The change log gives the pairs of lines; `lib/diff.ts` adds the unchanged lines and marks changed words (longest common subsequence, about 40 lines) | The user sees the whole CV, not only the changes | A diff library (compares lines by position, so it would lose our links by fact id) |
 | Rewrites | Only the rejected claims go back to the Writer, with the reasons; code puts the repairs in place | An approved line cannot change or break again; the second check is short (about 100 output tokens instead of 500) | A complete new draft each time (every line must be checked again) |
 | Numbers on the CV | No calculated numbers: “5 years of experience” needs a fact that says so | The Golden Rule: no number the user did not give. “3+ years” is therefore not counted as an ATS keyword either, for the old or the new CV | Letting code add up the dates (gaps, overlaps and part-time work make the sum a guess) |
 | CV length | At most 6 bullets per job and 20 in total; the Writer gets the limits, code enforces them | A CV at the limits fits two pages (tested) | Shrinking the font until it fits |
@@ -150,6 +157,8 @@ Every line of the CV must point to a stored fact, and two independent layers che
 6. **Weak match stays honest:** the Analyst’s `FitAssessment` is shown to the user, and the Fact-Checker rejects summary sentences that claim a fit the facts do not support.
 7. **Visible verdicts:** every verdict is shown in the Agent Activity panel, including rejected claims. The activity log stores claim id, verdict and layer; the wording and the reason, which quotes the CV, stay in the session state and are deleted with it.
 
+**The cover letter goes through the same loop.** Its sentences are handed to `check_draft` and `rewrite_claims` as if they were summary lines, so there is no second, weaker route for a lie. Two rules learned to read letters: “I” is not an invented name, and “March” is found in “Mar 2021”. If no sentence survives, the letter fails instead of being sent empty; the CV is not affected.
+
 **Known limits.** An invented name that is the first word of a sentence is left to layer 2. The check is strict on links: if “newsletter” and “Mailchimp” were stored as two facts, “newsletter with Mailchimp” is rejected even if the user said so. That loses a detail but never invents one.
 
 Tests plant fabrications (a fake employer, an invented percentage, an upgraded title) and require the Fact-Checker to reject each one. Fabrication rate is the first metric in EVAL.md, and any slip is reported there.
@@ -164,7 +173,7 @@ Tests plant fabrications (a fake employer, an invented percentage, an upgraded t
 
 **Activity log.** The graph receives a `record` function instead of a database, so it can be tested without one. `seq` is numbered by the database because the two parallel Path B steps could otherwise get the same number. A log line that cannot be saved is a warning, not an error: the user’s answer matters more.
 
-**Stages.** `analysing → interviewing → review → generating → done`, or `failed`. `failed` can always be tried again from the confirmed profile, without repeating the interview.
+**Stages.** `analysing → interviewing → review → generating → done`, or `failed`. `failed` can always be tried again from the confirmed profile, without repeating the interview. The letter has a status of its own (`writing`, `done`, `failed`) instead of a stage, because the finished CV stays available while its letter is written or after it failed.
 
 | Situation | What happens | Why |
 | --- | --- | --- |
@@ -175,6 +184,7 @@ Tests plant fabrications (a fake employer, an invented percentage, an upgraded t
 | Model fails while reading an answer | 503; the same question stays open and the user can send a corrected answer | Nothing typed is lost, nothing is counted twice |
 | Server restarts while generating | After `GENERATION_TIMEOUT_S` (5 minutes) the session counts as failed | Otherwise it would hang in `generating` for ever. Rejected: a job queue (Celery, Redis), too much for one process |
 | Profile edited after a CV was made | Back to `review`, the old CV is removed | A CV must never disagree with its facts |
+| Profile edited or CV generated while a letter is written | 409 until the letter is ready (or counts as failed after 5 minutes). Afterwards both remove the letter | A late letter would otherwise bring back the state it started from |
 | Session deleted while a step runs | The step finds no row and deletes its checkpoints again | No personal data may stay behind |
 | Session older than 7 days | 404 at once; a job at startup and every 24 hours deletes the data | The server never sleeps, so cleaning only at startup would break the promise |
 
@@ -189,16 +199,17 @@ A session-based REST API. Every session and CV route needs a JWT, and a user can
 | `POST /sessions/{id}/answers` | Send an interview answer | 200 + next question or done | 409 not interviewing, 422 |
 | `PUT /sessions/{id}/profile` | Save the user’s edits to the profile | 200 | 409, 422 |
 | `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished, already running or no facts, 429 |
-| `GET /sessions/{id}/cv.pdf` and `cv.docx` | Download | 200 file | 404 not generated, 409 still running |
+| `GET /sessions/{id}/cv.pdf` and `cv.docx` | Download; `?template=classic` or `modern` | 200 file | 404 not generated, 409 still running |
 | `GET /sessions` | List own sessions | 200 | 401 |
 | `GET /auth/me` | Current user | 200 | 401 |
-| `POST /sessions/{id}/cover-letter` | Bonus B2 (Phase 8) | 202 | 409 |
+| `POST /sessions/{id}/cover-letter` | Write a cover letter (B2) | 202, then poll state | 409 no finished CV or already writing, 429 |
+| `GET /sessions/{id}/cover-letter.pdf` and `.docx` | Download; `?template=` as above | 200 file | 404 not written, 409 still writing |
 | `DELETE /sessions/{id}` | Delete the session, checkpoint and outputs | 204 | 404 |
 | `DELETE /me` | Delete the account and all its sessions | 204 | 401 |
 
 Any LLM failure after retries returns 503 with a retry hint. Every error, including 422 validation errors and unexpected 500s, uses one JSON shape: `{"error": {"code": ..., "message": ..., "request_id": ...}}`; the same request id is in the `X-Request-ID` header and on every log line for that request, so a reported id leads straight to its logs. A request for another user’s session returns 404, so the API never confirms that it exists.
 
-**Data (Neon):** `users`; `cv_sessions` (owner, path, stage, profile JSON, CV JSON, created and expiry times); `activity_events` (agent, step, verdict, tokens, latency — no CV text); LangGraph checkpoint tables. Uploaded files are parsed and then discarded; PDF and DOCX files are rendered on demand from the stored CV JSON.
+**Data (Neon):** `users`; `cv_sessions` (owner, path, stage, profile JSON, CV JSON, letter JSON and status, created and expiry times); `activity_events` (agent, step, verdict, tokens, latency — no CV text); LangGraph checkpoint tables. Uploaded files are parsed and then discarded; PDF and DOCX files are rendered on demand from the stored CV JSON.
 
 **Guardrails:**
 
@@ -207,7 +218,7 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 - **Chat:** obvious attacks are caught by the same patterns, without a model. Every other answer goes to a small Haiku classifier (on topic, off topic, manipulation) at the same time as to the Interviewer, so the user does not wait longer; the price is one cheap extra call per answer. The classifier decides alone: if it blocks a message, the Interviewer’s reading is thrown away, even if the Interviewer was fooled. The user gets a fixed redirect. If only the classifier fails, the turn goes on, because the Interviewer recognises off-topic messages too. Rejected: running the classifier first (about one second more per answer).
 - **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
 - **Privacy:** no CV text or contact details in logs or traces. Error messages are the hidden leak, because a failed validation quotes its input: our logs keep only the type of an error and its code lines, and database errors hide their values. A test runs a session that crashes and searches logs and traces for the sample data; sessions auto-delete after 7 days; samples in the repo are synthetic.
-- **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
+- **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, cover letter 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
 
 ### Frontend
 
@@ -216,7 +227,7 @@ state, and its `stage` picks the screen, so a refresh at any moment shows the sa
 
 | Question | Choice | Why | Rejected, and the price |
 | --- | --- | --- | --- |
-| How does the page know the CV is finished? | It asks every 2 seconds while `stage` is `generating`, and stops at `done` or `failed` | One endpoint serves the screen and the live activity log | WebSockets (a second channel to secure and reconnect). Price: up to 2 seconds late |
+| How does the page know the CV is finished? | It asks every 2 seconds while `stage` is `generating` or a letter is being written, and stops at `done` or `failed` | One endpoint serves the screen and the live activity log | WebSockets (a second channel to secure and reconnect). Price: up to 2 seconds late |
 | Addresses | `/session/?id=...` | A static export cannot create a page for an id it does not know at build time | `/session/<id>` (needs a server) |
 | Login token | `localStorage`, valid 60 minutes | Survives a refresh; the API and the site have different domains | An httpOnly cookie, which a script cannot read, but it needs one shared domain and CSRF protection. We lower the risk by showing all text as text, never as HTML |
 | Downloads | Fetch the file with the token, then hand it to the browser | A plain link cannot send the token | The token in the address (it would end up in logs and history) |
@@ -283,6 +294,9 @@ Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no
 - Fabrication is judged line by line against the original source (hidden fact sheet, or CV text plus what
   the candidate added), never against our own Fact-Checker's verdicts: it approved every final line, so
   asking it again would always give about 0%. I confirm or reject every flagged line; both rates are shown.
+- Cover letters: `multi_agent` writes one per case in the same session. The judge checks their sentences
+  together with the CV lines and grades them with a prompt of its own. Cost and time are kept apart, so
+  "cost per CV" means the same in every run. The single agent writes no letters.
 - `no_fact_checker` is the first draft of the same multi-agent run, so luck cannot explain a difference.
 - The simulated candidate only picks fact numbers; code answers with those sentences word for word, so it
   cannot invent. Keywords are scored with one frozen `JobProfile` per case (`evals/cases/job_profiles.json`).
@@ -304,11 +318,12 @@ Both parts run on Render from one `render.yaml` Blueprint, and every session is 
 **Monitoring with Langfuse Cloud:**
 
 - one trace per session: its id is derived from the session id, so the start, every answer and the generation (separate HTTP requests) join one trace;
-- each graph node is a span; inside it the model call has its tokens and cost, under a span named after agent step and prompt version (`writer_cv.v1`); tagged with the path;
+- each graph node is a span; inside it the model call has its tokens and cost and is named after agent step and prompt version (`writer_cv.v2`), so Langfuse can split tokens and cost by agent; tagged with the path. Calls from before 27 December 2026, 12:10 UTC are all named `ChatAnthropic` and cannot be split;
 - every input, output and error message is masked before sending, and image upload is switched off, because Langfuse would upload scanned pages before masking. If masking fails, nothing is sent;
 - known limits: scanned pages are read before the graph starts, so those calls are in the activity log but not in the trace; LangChain adds helper spans, so one session makes about 150–280 spans;
-- a dashboard showing p50 and p95 latency, tokens and cost per CV, and error rate, each split by agent and by path;
-- Fact-Checker rejections counted per run, so a rise in fabrication attempts is visible.
+- a dashboard, built by `monitoring/dashboard.py`: p50 and p95 latency, tokens and cost per agent step and per path, finished CVs, failed steps;
+- `monitoring/report.py` writes `docs/evidence/monitoring-report.md` with the same numbers and the two that need a division, which our widgets do not do: cost per CV (all model calls of a path ÷ finished CVs) and error rate (failed ÷ all graph steps);
+- rewrites asked for by the Fact-Checker are counted, so a rise in fabrication attempts is visible.
 
 Screenshots of the dashboard go into `docs/evidence/`.
 

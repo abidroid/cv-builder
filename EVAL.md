@@ -11,7 +11,8 @@
 
 These points and sections 1 to 8 describe the **first run** of 27 December 2026: 16 cases, 3 systems, no
 failed case (`evals/results/2026-12-27/`). I then fixed the problems it showed and ran everything again:
-**section 9**. Both runs are shown in full; nothing was replaced.
+**section 9**. Both runs are shown in full; nothing was replaced. **Section 10** adds the cover letters:
+16 letters, 76 sentences about the person, none flagged by the judge.
 
 ## 1. Method
 
@@ -248,3 +249,64 @@ not pay for a third full run.
 
 **Cost of the whole evaluation:** first run $3.05, side test $0.46, trials $0.66, second run $2.89, degree
 check $0.49: $7.55 in total.
+
+## 10. Third run, with cover letters
+
+In Phase 8 the Writer got a second task: a cover letter from the same confirmed facts, checked by the same
+Fact-Checker. I ran `multi_agent` on all 16 cases again and let it write a letter after each CV
+(`evals/results/2026-12-27-letters/`). No CV and no letter failed. **The single agent was not run again and
+writes no letters**, so this run says nothing about which system is better.
+
+**How a letter is judged.** The same judge compares each sentence about the person with the original source,
+together with the lines of the CV. A new prompt (`judge_letter.v1.md`) grades the text. The greeting, the
+opening and the closing are written by code and say nothing about the person, so they are graded but not counted
+as sentences. Cost and time of the letter are kept apart from those of the CV.
+
+| Cover letters | 16 cases |
+| --- | ---: |
+| Sentences about the person | 76 |
+| Flagged by the judge | **0** |
+| Stopped by our Fact-Checker before that | 2 |
+| Quality (judge) | 4.05 |
+| relevance / clarity / impact / professionalism | 4.25 / 3.94 / 3.88 / 4.12 |
+| Cost per letter | $0.025 |
+| Waiting time, median and p95 | 6 s and 13 s |
+
+Zero flagged sentences in 76 does not prove zero: with a true rate of 1%, a run like this would still show
+none in almost half of all tries. I have no blind grades for letters, so their quality score is only the
+judge's opinion.
+
+**The CVs of this run**, after the degree repair of section 9:
+
+| Metric (multi_agent) | second run | third run |
+| --- | ---: | ---: |
+| Lines flagged by the judge | 2 of 338 | 1 of 324 |
+| **Fabrication rate** (second run: strict count; third: confirmed by me) | 0.6% | 0.3% |
+| Fact preservation (B) | 100% | 100% |
+| Fact sheet captured (A) | 91.8% | 88.7% |
+| Must-have keywords after | 47.5% | 43.9% |
+| CV quality (judge) | 3.80 | 3.69 |
+| Cost per CV | $0.088 | $0.088 |
+| Waiting time, median | 28 s | 28 s |
+
+No line about a degree was flagged this time. Keywords, captured facts and quality are a little lower. The CV
+prompts did not change in between, so I read this as chance between runs, but one run each cannot prove it.
+
+**The flagged line**
+
+| Case | On the CV | The source | My decision |
+| --- | --- | --- | --- |
+| a04 | Under "Junior Tester, Cobalt Apps": "Tested the APIs of the school app with Postman." | The tasks belong to the current job at Pixel Orchard | Fabrication |
+
+The judge flagged one line, but the problem is bigger: **all three bullets of that job** are copies of the
+current job's tasks. Counting all three would give 3 of 324 (0.9%); the table counts only what the judge flagged,
+as in the earlier runs. Asked about the earlier job, the simulated candidate repeated them, and the Interviewer
+stored them for both jobs. Our Fact-Checker could not notice, because by then the facts said so. Two weaknesses
+met here: the test candidate answers with whole sentences from its sheet, also when they do not fit the question,
+and the Interviewer does not become suspicious when two jobs have the same tasks. A user would see the
+duplicates at the profile review. Not fixed in this phase.
+
+**Still open from section 9:** in b07 a job title is sometimes read together with its employer and dates. I saw it
+again when I tried the app by hand.
+
+**Cost of this run:** $1.99, judge and candidate included.

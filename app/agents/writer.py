@@ -1,8 +1,8 @@
-"""The Writer agent: words the CV, using only confirmed facts.
+"""The Writer agent: words the CV and the cover letter, using only confirmed facts.
 
-Two steps on Claude Sonnet: `write_cv` makes the draft, `rewrite_claims` repairs
-only the claims the Fact-Checker rejected. The draft has no field for employers,
-titles, dates or degrees, so the Writer cannot change them.
+Three steps on Claude Sonnet: `write_cv` and `write_cover_letter` make a draft,
+`rewrite_claims` repairs only the claims the Fact-Checker rejected. The CV draft has no
+field for employers, titles, dates or degrees, so the Writer cannot change them.
 """
 
 import json
@@ -15,6 +15,7 @@ from app.llm import StructuredLLM
 from app.schemas.checks import Verdict
 from app.schemas.cv import Claim, CVDraft, DraftEntry
 from app.schemas.job import JobProfile
+from app.schemas.letter import LetterDraft
 from app.schemas.profile import CandidateProfile
 
 
@@ -43,9 +44,7 @@ async def write_cv(
         LLMOutputError: If the model gives no usable answer (503).
     """
     inputs = {
-        "job": job.model_dump_json(
-            include={"role", "seniority", "must_have", "nice_to_have"}, indent=1
-        ),
+        "job": _job_for_prompt(job),
         "candidate_facts": facts_for_prompt(profile),
         "limits": f"At most {settings.max_bullets_per_entry} bullets per entry and "
         f"{settings.max_bullets_total} bullets in total.",
@@ -58,6 +57,11 @@ async def write_cv(
         check=lambda answer: _find_draft_problems(answer, profile),
     )
     return _enforce_limits(draft, profile)
+
+
+def _job_for_prompt(job: JobProfile) -> str:
+    """Show the Writer what it needs of the job: role, level and requirements."""
+    return job.model_dump_json(include={"role", "seniority", "must_have", "nice_to_have"}, indent=1)
 
 
 def _known_entries(profile: CandidateProfile) -> set[str]:
@@ -113,8 +117,60 @@ def _enforce_limits(draft: CVDraft, profile: CandidateProfile) -> CVDraft:
     return draft.model_copy(update={"entries": list(entries.values())})
 
 
+async def write_cover_letter(
+    profile: CandidateProfile, job: JobProfile, llm: StructuredLLM
+) -> LetterDraft:
+    """Write the first draft of a cover letter for the same job.
+
+    Args:
+        profile: The facts the user confirmed; the same ones the CV rests on.
+        job: What the job asks for.
+        llm: The Writer's model (Sonnet).
+
+    Returns:
+        A draft in which every sentence cites facts. Not checked for truth yet.
+
+    Raises:
+        UpstreamUnavailableError: If the model cannot be reached (503).
+        LLMOutputError: If the model gives no usable answer (503).
+    """
+    known = {requirement.id for requirement in job.requirements()}
+    limit = settings.max_letter_sentences
+
+    def find_problems(answer: LetterDraft) -> list[str]:
+        named = {rid for part in answer.paragraphs for rid in part.requirement_ids}
+        problems = [f"There is no requirement {rid}." for rid in sorted(named - known)]
+        if len(named) > settings.max_letter_requirements:
+            problems.append(
+                f"Name at most {settings.max_letter_requirements} requirement_ids in total."
+            )
+        if len(answer.as_cv_draft().summary) > limit:
+            problems.append(f"Too long; write at most {limit} sentences.")
+        return problems
+
+    draft = await llm.structured(
+        LetterDraft,
+        load_prompt("writer_letter"),
+        {
+            "job": _job_for_prompt(job),
+            "candidate_facts": facts_for_prompt(profile),
+            "limits": f"At most {limit} sentences and {settings.max_letter_requirements} "
+            "different requirement_ids in the whole letter.",
+        },
+        check=find_problems,
+    )
+    # What is still too long after the retry is cut at the end. Wrong requirement ids do
+    # no harm: `build_letter` prints the first few that are in the job profile.
+    written = draft.as_cv_draft()
+    return draft.keep_only(written.model_copy(update={"summary": written.summary[:limit]}))
+
+
 async def rewrite_claims(
-    draft: CVDraft, failed: list[Verdict], profile: CandidateProfile, llm: StructuredLLM
+    draft: CVDraft,
+    failed: list[Verdict],
+    profile: CandidateProfile,
+    llm: StructuredLLM,
+    prompt: str = "writer_rewrite",
 ) -> CVDraft:
     """Repair the rejected claims and leave every approved one untouched.
 
@@ -123,6 +179,7 @@ async def rewrite_claims(
         failed: The verdicts that were not ``supported``.
         profile: The facts the user confirmed.
         llm: The Writer's model (Sonnet).
+        prompt: ``writer_letter_rewrite`` for a letter, which is written as "I".
 
     Returns:
         The draft with repaired claims; those the Writer gave up are gone.
@@ -134,7 +191,7 @@ async def rewrite_claims(
     failed_ids = {verdict.claim_id for verdict in failed}
     answer = await llm.structured(
         RewrittenClaims,
-        load_prompt("writer_rewrite"),
+        load_prompt(prompt),
         {
             "rejected_claims": _describe_rejected(draft, failed),
             "candidate_facts": facts_for_prompt(profile),

@@ -4,7 +4,14 @@
  * All requests go through `send`, so the base URL, the token and the error
  * handling live in one place. There is no React in this file.
  */
-import type { ProfileUpdate, Session, SessionSummary, User } from "@/lib/types"
+import type {
+  FileFormat,
+  ProfileUpdate,
+  Session,
+  SessionSummary,
+  TemplateName,
+  User,
+} from "@/lib/types"
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "")
 const TOKEN_KEY = "cv-builder-token"
@@ -170,9 +177,19 @@ export async function generateCv(id: string): Promise<void> {
   await send(`/sessions/${id}/generate`, json("POST", { template: "classic" }))
 }
 
-/** Fetch the finished CV. A plain link cannot send the token, so we fetch the file. */
-export async function downloadCv(id: string, format: "pdf" | "docx"): Promise<Blob> {
-  return (await send(`/sessions/${id}/cv.${format}`)).blob()
+/** Start writing the cover letter. Like `generateCv`, it answers before the work is done. */
+export async function writeCoverLetter(id: string): Promise<void> {
+  await send(`/sessions/${id}/cover-letter`, { method: "POST" })
+}
+
+/** Fetch a finished file. A plain link cannot send the token, so we fetch it. */
+export async function downloadFile(
+  id: string,
+  document: "cv" | "cover-letter",
+  format: FileFormat,
+  template: TemplateName,
+): Promise<Blob> {
+  return (await send(`/sessions/${id}/${document}.${format}?template=${template}`)).blob()
 }
 
 /** Delete a session for good. */

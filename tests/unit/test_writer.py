@@ -1,10 +1,11 @@
 """The Writer's code: shape checks, limits and repairs that touch nothing else."""
 
-from app.agents.writer import RewrittenClaims, rewrite_claims, write_cv
+from app.agents.writer import RewrittenClaims, rewrite_claims, write_cover_letter, write_cv
 from app.llm import FakeLLM
+from app.rendering.letter_document import build_letter
 from app.schemas.checks import Verdict
 from app.schemas.cv import CVDraft, DraftEntry
-from tests.builders import claim, make_draft, make_job, make_profile
+from tests.builders import claim, make_draft, make_job, make_letter, make_profile
 
 
 def draft_with(entry_id: str, count: int) -> CVDraft:
@@ -60,3 +61,45 @@ async def test_rewrite_changes_only_the_rejected_claims() -> None:
 
     assert [c.text for c in result.summary] == ["Good.", "Better."]
     assert "Good." not in llm.received[0]["rejected_claims"]
+
+
+# --- Cover letter -----------------------------------------------------------------
+
+
+async def test_letter_sees_facts_but_no_contact_details() -> None:
+    llm = FakeLLM(make_letter(claim("c1", "I use Power BI.", "f5")))
+
+    await write_cover_letter(make_profile(), make_job(), llm)
+
+    assert "Northwind Retail" in llm.received[0]["candidate_facts"]
+    assert "sana@example.com" not in str(llm.received)
+
+
+async def test_long_letter_is_cut_after_one_retry() -> None:
+    long = make_letter(*[claim(f"c{n}", f"Sentence {n}.", "f4") for n in range(12)])
+    llm = FakeLLM(long, long)
+
+    draft = await write_cover_letter(make_profile(), make_job(), llm)
+
+    assert len(llm.calls) == 2
+    assert [c.id for c in draft.paragraphs[0].sentences] == [f"c{n}" for n in range(8)]
+
+
+def test_frame_of_the_letter_is_written_by_code() -> None:
+    job = make_job(("Power BI", "SQL", "Python"))
+    draft = make_letter(claim("c1", "I use Power BI.", "f5"), requirements=("r1", "r2", "r99"))
+
+    letter = build_letter(make_profile().contact, job, draft)
+
+    assert letter.opening.startswith("I am applying for the position of Data Analyst. ")
+    assert letter.opening.endswith("points of your job posting: Power BI; SQL.")
+
+
+def test_requirement_disappears_with_its_last_sentence() -> None:
+    draft = make_letter(claim("c1", "I use Power BI.", "f5"), requirements=("r1",))
+
+    emptied = draft.keep_only(make_draft())
+
+    letter = build_letter(make_profile().contact, make_job(), emptied)
+    assert letter.body == []
+    assert "Power BI" not in letter.opening

@@ -1,4 +1,4 @@
-"""Session routes: start, answer, review, generate, download, delete.
+"""Session routes: start, answer, review, generate, cover letter, download, delete.
 
 Every route needs a token. A session of another user answers 404, like one that
 does not exist.
@@ -7,7 +7,7 @@ does not exist.
 import uuid
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, Request, Response, UploadFile
+from fastapi import APIRouter, BackgroundTasks, File, Form, Query, Request, Response, UploadFile
 
 from app.config import settings
 from app.deps import CurrentUser, PipelineDep, SessionDep, SessionFactoryDep
@@ -15,9 +15,11 @@ from app.schemas.api import (
     AnswerRequest,
     GenerateRequest,
     GenerateResponse,
+    LetterStartedResponse,
     ProfileUpdate,
     SessionResponse,
     SessionSummary,
+    TemplateName,
     error_responses,
 )
 from app.security import limiter, user_or_ip
@@ -31,6 +33,13 @@ _JD_EXAMPLE = (
     "We are hiring a Data Analyst. You know SQL and Power BI and build reports for our "
     "stores. Tableau is a plus."
 )
+
+TemplateQuery = Annotated[
+    TemplateName | None,
+    Query(description="Look of the file. Default: the one chosen when generating."),
+]
+_PDF_FILE = {200: {"content": {"application/pdf": {"example": "%PDF-1.4 ..."}}}}
+_DOCX_FILE = {200: {"content": {_DOCX: {"example": "(binary Word file)"}}}}
 
 
 async def _read_upload(file: UploadFile | None) -> Upload | None:
@@ -255,23 +264,23 @@ async def generate(
     description="The finished CV. The file is made on request and never stored.",
     response_class=Response,
     status_code=200,
-    responses={
-        200: {"content": {"application/pdf": {"example": "%PDF-1.4 ..."}}},
-        **error_responses(401, 404, 409, 422, 503),
-    },
+    responses={**_PDF_FILE, **error_responses(401, 404, 409, 422, 503)},
 )
-async def download_pdf(session_id: uuid.UUID, user: CurrentUser, db: SessionDep) -> Response:
-    """Download the PDF.
+async def download_pdf(
+    session_id: uuid.UUID, user: CurrentUser, db: SessionDep, template: TemplateQuery = None
+) -> Response:
+    """Download the CV as PDF.
 
     Args:
         session_id: The session.
         user: The logged-in user.
         db: Database session.
+        template: The look of the file.
 
     Returns:
         The file.
     """
-    data = await session_service.render_file(db, user.id, session_id, "pdf")
+    data = await session_service.render_file(db, user.id, session_id, "cv", "pdf", template)
     return _file_response(data, "application/pdf", "cv.pdf")
 
 
@@ -281,24 +290,118 @@ async def download_pdf(session_id: uuid.UUID, user: CurrentUser, db: SessionDep)
     description="The same content as the PDF, for editing in Word.",
     response_class=Response,
     status_code=200,
-    responses={
-        200: {"content": {_DOCX: {"example": "(binary Word file)"}}},
-        **error_responses(401, 404, 409, 422, 503),
-    },
+    responses={**_DOCX_FILE, **error_responses(401, 404, 409, 422, 503)},
 )
-async def download_docx(session_id: uuid.UUID, user: CurrentUser, db: SessionDep) -> Response:
-    """Download the DOCX.
+async def download_docx(
+    session_id: uuid.UUID, user: CurrentUser, db: SessionDep, template: TemplateQuery = None
+) -> Response:
+    """Download the CV as DOCX.
 
     Args:
         session_id: The session.
         user: The logged-in user.
         db: Database session.
+        template: The look of the file.
 
     Returns:
         The file.
     """
-    data = await session_service.render_file(db, user.id, session_id, "docx")
+    data = await session_service.render_file(db, user.id, session_id, "cv", "docx", template)
     return _file_response(data, _DOCX, "cv.docx")
+
+
+@router.post(
+    "/{session_id}/cover-letter",
+    summary="Write a cover letter",
+    description=(
+        "Writes a letter for the same job from the same confirmed facts, checked by the same "
+        "Fact-Checker. Possible when `stage` is `done`; answers at once with 202. Read the "
+        "session until `letter.status` is `done` or `failed`. The CV stays available. Calling it "
+        "again replaces the letter."
+    ),
+    response_model=LetterStartedResponse,
+    status_code=202,
+    responses=error_responses(401, 404, 409, 422, 429, 503),
+)
+@limiter.limit(settings.rate_limit_generate, key_func=user_or_ip)
+async def write_cover_letter(
+    request: Request,
+    session_id: uuid.UUID,
+    user: CurrentUser,
+    db: SessionDep,
+    sessions: SessionFactoryDep,
+    pipeline: PipelineDep,
+    background: BackgroundTasks,
+) -> LetterStartedResponse:
+    """Start writing the cover letter.
+
+    Args:
+        request: Needed by the rate limiter.
+        session_id: The session.
+        user: The logged-in user.
+        db: Database session.
+        sessions: For the background task, which outlives this request.
+        pipeline: The graph.
+        background: Runs the work after the response was sent.
+
+    Returns:
+        The session id and the letter's status.
+    """
+    await session_service.claim_letter(db, user.id, session_id)
+    background.add_task(session_service.run_letter, sessions, pipeline, session_id)
+    return LetterStartedResponse(id=session_id, letter_status="writing")
+
+
+@router.get(
+    "/{session_id}/cover-letter.pdf",
+    summary="Download the cover letter as PDF",
+    description="The finished letter, in the same look as the CV.",
+    response_class=Response,
+    status_code=200,
+    responses={**_PDF_FILE, **error_responses(401, 404, 409, 422, 503)},
+)
+async def download_letter_pdf(
+    session_id: uuid.UUID, user: CurrentUser, db: SessionDep, template: TemplateQuery = None
+) -> Response:
+    """Download the cover letter as PDF.
+
+    Args:
+        session_id: The session.
+        user: The logged-in user.
+        db: Database session.
+        template: The look of the file.
+
+    Returns:
+        The file.
+    """
+    data = await session_service.render_file(db, user.id, session_id, "letter", "pdf", template)
+    return _file_response(data, "application/pdf", "cover-letter.pdf")
+
+
+@router.get(
+    "/{session_id}/cover-letter.docx",
+    summary="Download the cover letter as DOCX",
+    description="The same content as the PDF, for editing in Word.",
+    response_class=Response,
+    status_code=200,
+    responses={**_DOCX_FILE, **error_responses(401, 404, 409, 422, 503)},
+)
+async def download_letter_docx(
+    session_id: uuid.UUID, user: CurrentUser, db: SessionDep, template: TemplateQuery = None
+) -> Response:
+    """Download the cover letter as DOCX.
+
+    Args:
+        session_id: The session.
+        user: The logged-in user.
+        db: Database session.
+        template: The look of the file.
+
+    Returns:
+        The file.
+    """
+    data = await session_service.render_file(db, user.id, session_id, "letter", "docx", template)
+    return _file_response(data, _DOCX, "cover-letter.docx")
 
 
 def _file_response(data: bytes, media_type: str, filename: str) -> Response:

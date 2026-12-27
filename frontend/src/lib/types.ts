@@ -7,6 +7,8 @@
 
 export type Path = "A" | "B"
 export type Stage = "analysing" | "interviewing" | "review" | "generating" | "done" | "failed"
+export type TemplateName = "classic" | "modern"
+export type FileFormat = "pdf" | "docx"
 export type Fit = "strong" | "partial" | "weak"
 
 export interface User {
@@ -178,6 +180,25 @@ export interface Change {
   reason: string
 }
 
+// ---------- Cover letter ----------
+
+export interface CoverLetter {
+  contact: ContactInfo
+  greeting: string
+  opening: string
+  /** Paragraphs of sentences. Only these come from the model; code wrote the rest. */
+  body: Claim[][]
+  closing: string
+  sign_off: string
+}
+
+export interface LetterState {
+  status: "writing" | "done" | "failed"
+  document: CoverLetter | null
+  fact_check: { verdicts: Verdict[] } | null
+  rejected_claims: RejectedClaim[]
+}
+
 // ---------- Session ----------
 
 export interface Activity {
@@ -229,5 +250,7 @@ export interface Session {
   change_log: Change[]
   fact_check: { verdicts: Verdict[] } | null
   rejected_claims: RejectedClaim[]
+  /** Null until the user asks for one. */
+  letter: LetterState | null
   activity: Activity[]
 }

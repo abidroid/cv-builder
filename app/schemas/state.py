@@ -9,6 +9,7 @@ from app.schemas.cv import CVDocument, CVDraft
 from app.schemas.gap import GapReport
 from app.schemas.interview import Exchange, Question, Slot
 from app.schemas.job import JobProfile
+from app.schemas.letter import LetterWork
 from app.schemas.profile import CandidateProfile
 from app.schemas.results import AtsReport, Change
 
@@ -76,6 +77,9 @@ class CVState(BaseModel):
     ats_before: AtsReport | None = Field(default=None, description="Path B only.")
     ats_after: AtsReport | None = None
     change_log: list[Change] = Field(default=[], description="Path B only.")
+    letter: LetterWork | None = Field(
+        default=None, description="Null until the user asks for a cover letter."
+    )
 
 
 # The types a saved state may contain. A checkpoint names the class to rebuild, so
@@ -94,4 +98,5 @@ CHECKPOINTED_TYPES: list[type[BaseModel]] = [
     CVDocument,
     AtsReport,
     Change,
+    LetterWork,
 ]

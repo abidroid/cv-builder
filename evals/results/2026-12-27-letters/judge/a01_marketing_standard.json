@@ -1,0 +1,150 @@
+{
+ "lines": {
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Check website traffic in Google Analytics every week.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks website traffic in Google Analytics every week."
+  },
+  "Sentence of the cover letter: Before that, I was a Marketing Intern at Riverbank Media from June 2021 to April 2022, where I wrote social media posts for four clients.": {
+   "verdict": "supported",
+   "reason": "The source gives the same internship, dates, and work for four clients."
+  },
+  "Skills list: Mailchimp": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Mailchimp to send newsletters."
+  },
+  "Skills list: Google Analytics": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Google Analytics to check website traffic."
+  },
+  "Job title of the entry 'Riverbank Media, June 2021 to April 2022': Marketing Intern": {
+   "verdict": "supported",
+   "reason": "The source identifies the Riverbank Media role as Marketing Intern."
+  },
+  "Dates of the entry 'BBA in Marketing, Hillview College': 2017 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives 2017 to 2021 as the dates for the BBA."
+  },
+  "Summary: Digital Marketing Officer at Lemon Tree Clothing since May 2022, running Google Ads campaigns and email newsletters.": {
+   "verdict": "supported",
+   "reason": "The source supports the role, employer, start date, Google Ads campaigns, and newsletters."
+  },
+  "Degree of the entry 'Hillview College, 2017 to 2021': BBA in Marketing": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a BBA in Marketing from Hillview College."
+  },
+  "Sentence of the cover letter: I also send a newsletter twice a month to about 8,000 subscribers with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source gives the same newsletter frequency, approximate subscriber count, and tool."
+  },
+  "Employer of the entry 'Marketing Intern, June 2021 to April 2022': Riverbank Media": {
+   "verdict": "supported",
+   "reason": "The source identifies Riverbank Media as the internship employer."
+  },
+  "Sentence of the cover letter: Each week I check website traffic in Google Analytics.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks website traffic in Google Analytics every week."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source gives the same newsletter frequency, approximate subscriber count, and tool."
+  },
+  "Summary: Holds a BBA in Marketing from Hillview College.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a BBA in Marketing from Hillview College."
+  },
+  "Bullet under 'Marketing Intern, Riverbank Media': Wrote social media posts for four clients.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote social media posts for four clients as an intern."
+  },
+  "Employer of the entry 'Digital Marketing Officer, since May 2022': Lemon Tree Clothing": {
+   "verdict": "supported",
+   "reason": "The source identifies Lemon Tree Clothing as the employer."
+  },
+  "Sentence of the cover letter: I have a BBA in Marketing from Hillview College, where I studied from 2017 to 2021.": {
+   "verdict": "supported",
+   "reason": "The source gives the same degree, college, and dates."
+  },
+  "Skills list: Canva": {
+   "verdict": "supported",
+   "reason": "The source says the person makes simple banners in Canva."
+  },
+  "Dates of the entry 'Digital Marketing Officer, Lemon Tree Clothing': since May 2022": {
+   "verdict": "supported",
+   "reason": "The source says the person has held the role since May 2022."
+  },
+  "Job title of the entry 'Lemon Tree Clothing, since May 2022': Digital Marketing Officer": {
+   "verdict": "supported",
+   "reason": "The source identifies the Lemon Tree Clothing role as Digital Marketing Officer."
+  },
+  "Sentence of the cover letter: Since May 2022 I have worked as a Digital Marketing Officer at Lemon Tree Clothing, where I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source supports the role, employer, start date, campaign responsibilities, and monthly budget."
+  },
+  "Skills list: Google Ads": {
+   "verdict": "supported",
+   "reason": "The source says the person plans and runs Google Ads campaigns."
+  },
+  "Dates of the entry 'Marketing Intern, Riverbank Media': June 2021 to April 2022": {
+   "verdict": "supported",
+   "reason": "The source gives June 2021 to April 2022 as the internship dates."
+  },
+  "Summary: Uses Google Analytics to check website traffic and makes simple banners in Canva.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks website traffic in Google Analytics and makes simple banners in Canva."
+  },
+  "School or university of the entry 'BBA in Marketing, 2017 to 2021': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the college for the BBA."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source gives the same Google Ads responsibilities and monthly budget."
+  }
+ },
+ "quality": {
+  "56011a79ad73f6d3": {
+   "relevance": {
+    "reason": "The summary and first bullets immediately highlight Google Ads, newsletters, Google Analytics and Canva, with Mailchimp named in the experience section.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats several details from the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets specify a 150,000-rupee monthly ad budget and a newsletter audience of about 8,000, but do not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formats and appropriate present and past tenses.",
+    "score": 5
+   }
+  }
+ },
+ "letters": {
+  "30c2d9a1e72fe66f": {
+   "relevance": {
+    "reason": "The letter addresses Google Ads, Mailchimp and analytics with relevant experience, though it does not discuss reporting results to a sales team.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The experience is easy to follow, but the opening paragraph lists job requirements in a long, stiff sentence.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter gives useful scope and tools, including a 150,000-rupee monthly Google Ads budget and a Mailchimp newsletter sent to about 8,000 subscribers. It does not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The greeting and closing are polite, and the experience is presented confidently. The opening is somewhat formulaic.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "cb22a2870723b671": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

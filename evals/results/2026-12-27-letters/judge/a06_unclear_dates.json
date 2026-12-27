@@ -1,0 +1,128 @@
+{
+ "lines": {
+  "Job title of the entry 'Delta Survey Group, 2014, around 2018': Office Assistant": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Delta Survey Group as Office Assistant."
+  },
+  "Employer of the entry 'Office Assistant, 2014, around 2018': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source names Delta Survey Group as the Office Assistant employer."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Excel for simple lists."
+  },
+  "Dates of the entry 'Office Assistant, Delta Survey Group': 2014": {
+   "verdict": "supported",
+   "reason": "The source says the person started at Delta Survey Group in 2014."
+  },
+  "Bullet under 'Receptionist, Summit Clinics': Answer the phone and book appointments for four doctors.": {
+   "verdict": "supported",
+   "reason": "The source states both duties and the number of doctors at Summit Clinics."
+  },
+  "Employer of the entry 'Receptionist, Since September 2025': Summit Clinics": {
+   "verdict": "supported",
+   "reason": "The source names Summit Clinics as the Receptionist employer."
+  },
+  "Skills list: Microsoft Word": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Microsoft Word well."
+  },
+  "Sentence of the cover letter: In that role I arranged meetings and ordered office supplies.": {
+   "verdict": "supported",
+   "reason": "The source says the person arranged meetings and ordered office supplies at Delta Survey Group."
+  },
+  "Job title of the entry 'Summit Clinics, Since September 2025': Receptionist": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Summit Clinics as Receptionist."
+  },
+  "Bullet under 'Office Assistant, Delta Survey Group': Arranged meetings.": {
+   "verdict": "supported",
+   "reason": "The source says the person arranged meetings at Delta Survey Group."
+  },
+  "Dates of the entry 'Office Assistant, Delta Survey Group': around 2018": {
+   "verdict": "supported",
+   "reason": "The source says the person left Delta Survey Group around 2018."
+  },
+  "Sentence of the cover letter: Before that, I worked as an Office Assistant at Delta Survey Group, from 2014 to around 2018.": {
+   "verdict": "supported",
+   "reason": "The source states the role, employer and approximate dates."
+  },
+  "Sentence of the cover letter: Since September 2025 I have worked as a Receptionist at Summit Clinics, where I answer the phone and book appointments for four doctors.": {
+   "verdict": "supported",
+   "reason": "The source states the start date, role, employer and duties at Summit Clinics."
+  },
+  "Summary: Receptionist at Summit Clinics who answers the phone and books appointments for four doctors.": {
+   "verdict": "supported",
+   "reason": "The source states the role and duties at Summit Clinics."
+  },
+  "Sentence of the cover letter: I also work with Microsoft Word and Excel.": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Microsoft Word and Excel."
+  },
+  "Summary: Previous office assistant experience arranging meetings and ordering office supplies, with Microsoft Word and Excel skills.": {
+   "verdict": "supported",
+   "reason": "The source states those office assistant duties and use of both programs."
+  },
+  "Dates of the entry 'Receptionist, Summit Clinics': Since September 2025": {
+   "verdict": "supported",
+   "reason": "The source says the person has worked at Summit Clinics since September 2025."
+  },
+  "Degree of the entry 'no details': Intermediate certificate in Commerce": {
+   "verdict": "supported",
+   "reason": "The source states that the person has an Intermediate certificate in Commerce."
+  },
+  "Bullet under 'Office Assistant, Delta Survey Group': Ordered office supplies.": {
+   "verdict": "supported",
+   "reason": "The source says the person ordered office supplies at Delta Survey Group."
+  }
+ },
+ "quality": {
+  "5ebc22dbd339f5ff": {
+   "relevance": {
+    "reason": "The summary immediately highlights phone work, meeting arrangements, office supplies, Word and Excel, with the same experience reinforced below.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The summary and bullets are concise, but the Office Assistant dates, “2014, around 2018,” are difficult to interpret.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, and the receptionist role gives a scope of four doctors. The other bullets provide little detail about how the work was done or what resulted.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and tense are professional, but the date formats are inconsistent and the Office Assistant dates are imprecise.",
+    "score": 3
+   }
+  }
+ },
+ "letters": {
+  "d6e76c83caeab533": {
+   "relevance": {
+    "reason": "The letter connects reception, meeting arrangements, supplies, Word and Excel directly to the advertised role.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The work history is easy to follow, though the opening list of job-posting points is slightly awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "Booking appointments for four doctors gives useful scope, but the other examples describe tasks with little detail.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The letter is polite and appropriate, although the opening is somewhat stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "9f1a77b6be826dca": {
+   "repeated": [
+    4
+   ],
+   "irrelevant": []
+  }
+ }
+}

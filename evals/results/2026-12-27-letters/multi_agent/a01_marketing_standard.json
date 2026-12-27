@@ -1,0 +1,895 @@
+{
+ "case_id": "a01_marketing_standard",
+ "config": "multi_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Mahnoor Tariq",
+   "email": "mahnoor.tariq@example.com",
+   "phone": "+92 300 0000101",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Digital Marketing Officer",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I work as a Digital Marketing Officer at Lemon Tree Clothing since May 2022"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Lemon Tree Clothing",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I work as a Digital Marketing Officer at Lemon Tree Clothing since May 2022"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since May 2022",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since May 2022"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "plan and run Google Ads campaigns with a monthly budget of 150,000 rupees",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees."
+   },
+   {
+    "id": "f5",
+    "type": "tool",
+    "value": "Google Ads",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "send a newsletter twice a month to about 8,000 subscribers with Mailchimp",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I send a newsletter twice a month to about 8,000 subscribers with Mailchimp."
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Mailchimp",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I send a newsletter twice a month to about 8,000 subscribers with Mailchimp."
+   },
+   {
+    "id": "f8",
+    "type": "achievement",
+    "value": "check website traffic in Google Analytics every week",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I check website traffic in Google Analytics every week."
+   },
+   {
+    "id": "f9",
+    "type": "tool",
+    "value": "Google Analytics",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I check website traffic in Google Analytics every week."
+   },
+   {
+    "id": "f10",
+    "type": "title",
+    "value": "Marketing Intern",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I was a Marketing Intern at Riverbank Media"
+   },
+   {
+    "id": "f11",
+    "type": "employer",
+    "value": "Riverbank Media",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Marketing Intern at Riverbank Media"
+   },
+   {
+    "id": "f12",
+    "type": "date",
+    "value": "June 2021 to April 2022",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from June 2021 to April 2022"
+   },
+   {
+    "id": "f13",
+    "type": "achievement",
+    "value": "wrote social media posts for four clients",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I wrote social media posts for four clients."
+   },
+   {
+    "id": "f14",
+    "type": "degree",
+    "value": "BBA in Marketing",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "I have a BBA in Marketing"
+   },
+   {
+    "id": "f15",
+    "type": "institution",
+    "value": "Hillview College",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Hillview College"
+   },
+   {
+    "id": "f16",
+    "type": "date",
+    "value": "2017 to 2021",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "2017 to 2021"
+   },
+   {
+    "id": "f17",
+    "type": "tool",
+    "value": "Canva",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q6",
+    "quote": "I make simple banners in Canva"
+   },
+   {
+    "id": "f18",
+    "type": "achievement",
+    "value": "make simple banners in Canva",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q6",
+    "quote": "I make simple banners in Canva"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Digital Marketing Officer at Lemon Tree Clothing since May 2022, running Google Ads campaigns and email newsletters.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f6"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Uses Google Analytics to check website traffic and makes simple banners in Canva.",
+    "fact_ids": [
+     "f8",
+     "f9",
+     "f18"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Holds a BBA in Marketing from Hillview College.",
+    "fact_ids": [
+     "f14",
+     "f15"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+      "fact_ids": [
+       "f4",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Check website traffic in Google Analytics every week.",
+      "fact_ids": [
+       "f8",
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c7",
+      "text": "Wrote social media posts for four clients.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c8",
+    "text": "Google Ads",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "Mailchimp",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Google Analytics",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c11",
+    "text": "Canva",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Digital Marketing Officer at Lemon Tree Clothing since May 2022, running Google Ads campaigns and email newsletters.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f6"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Uses Google Analytics to check website traffic and makes simple banners in Canva.",
+    "fact_ids": [
+     "f8",
+     "f9",
+     "f18"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Holds a BBA in Marketing from Hillview College.",
+    "fact_ids": [
+     "f14",
+     "f15"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+      "fact_ids": [
+       "f4",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Check website traffic in Google Analytics every week.",
+      "fact_ids": [
+       "f8",
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c7",
+      "text": "Wrote social media posts for four clients.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c8",
+    "text": "Google Ads",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "Mailchimp",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Google Analytics",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c11",
+    "text": "Canva",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Mahnoor Tariq",
+   "email": "mahnoor.tariq@example.com",
+   "phone": "+92 300 0000101",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Digital Marketing Officer at Lemon Tree Clothing since May 2022, running Google Ads campaigns and email newsletters. Uses Google Analytics to check website traffic and makes simple banners in Canva. Holds a BBA in Marketing from Hillview College.",
+  "experience": [
+   {
+    "employer": "Lemon Tree Clothing",
+    "title": "Digital Marketing Officer",
+    "dates": "since May 2022",
+    "bullets": [
+     "Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+     "Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+     "Check website traffic in Google Analytics every week."
+    ]
+   },
+   {
+    "employer": "Riverbank Media",
+    "title": "Marketing Intern",
+    "dates": "June 2021 to April 2022",
+    "bullets": [
+     "Wrote social media posts for four clients."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BBA in Marketing",
+    "institution": "Hillview College",
+    "dates": "2017 to 2021",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Google Ads",
+   "Mailchimp",
+   "Google Analytics",
+   "Canva"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I work as a Digital Marketing Officer at Lemon Tree Clothing since May 2022. Lemon Tree Clothing is an online clothing shop. I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees. I send a newsletter twice a month to about 8,000 subscribers with Mailchimp. I check website traffic in Google Analytics every week.",
+   "told": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "question": "What did you do before that? Please list earlier jobs, internships, volunteering or larger projects, each with the employer, your title, the dates and what you did.",
+   "answer": "Before that I was a Marketing Intern at Riverbank Media from June 2021 to April 2022. As an intern I wrote social media posts for four clients.",
+   "told": [
+    7,
+    8
+   ]
+  },
+  {
+   "question": "What did you study? Please give the degree or certificate, the school or university, and the years.",
+   "answer": "I have a BBA in Marketing from Hillview College, 2017 to 2021.",
+   "told": [
+    9
+   ]
+  },
+  {
+   "question": "Can you describe one thing you wrote in English, such as an email, article or post, and where you wrote it?",
+   "answer": "As an intern I wrote social media posts for four clients.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Which language did you write those posts in? On which platforms were they published?",
+   "answer": "As an intern I wrote social media posts for four clients.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Have you used Canva? What did you make with it, and in which job, course or project?",
+   "answer": "I make simple banners in Canva.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "In which job, course or project did you make these banners? What were they for?",
+   "answer": "I make simple banners in Canva.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "Which result from your work or studies are you most proud of? If you measured it, please give the number; if not, just describe it.",
+   "answer": "I never measured how much the campaigns increased sales.",
+   "told": [
+    10
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2144,
+   "tokens_out": 421,
+   "latency_ms": 4338.373499922454,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1219,
+   "tokens_out": 321,
+   "latency_ms": 3590.9909999463707,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 890,
+   "tokens_out": 14,
+   "latency_ms": 997.7458999492228,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3440,
+   "tokens_out": 640,
+   "latency_ms": 4196.003300137818,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 822,
+   "tokens_out": 14,
+   "latency_ms": 807.8747000545263,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3680,
+   "tokens_out": 251,
+   "latency_ms": 1998.0189001653343,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 777,
+   "tokens_out": 14,
+   "latency_ms": 723.4536001924425,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3790,
+   "tokens_out": 175,
+   "latency_ms": 1792.684799991548,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 774,
+   "tokens_out": 14,
+   "latency_ms": 782.1571999229491,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3915,
+   "tokens_out": 480,
+   "latency_ms": 4556.695700157434,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 762,
+   "tokens_out": 14,
+   "latency_ms": 744.0582001581788,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3903,
+   "tokens_out": 121,
+   "latency_ms": 1422.8548000101,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 760,
+   "tokens_out": 14,
+   "latency_ms": 1369.4729001726955,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3893,
+   "tokens_out": 154,
+   "latency_ms": 1777.6308001484722,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 755,
+   "tokens_out": 14,
+   "latency_ms": 701.5156999696046,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3959,
+   "tokens_out": 158,
+   "latency_ms": 1814.7950998973101,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 776,
+   "tokens_out": 14,
+   "latency_ms": 783.6819998919964,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3968,
+   "tokens_out": 77,
+   "latency_ms": 1453.474699985236,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4209,
+   "tokens_out": 650,
+   "latency_ms": 4271.981799975038,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2531,
+   "tokens_out": 533,
+   "latency_ms": 3845.384299987927,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1052,
+   "tokens_out": 29,
+   "latency_ms": 998.1637999881059,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1075,
+   "tokens_out": 18,
+   "latency_ms": 733.7485000025481,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1059,
+   "tokens_out": 15,
+   "latency_ms": 860.0782998837531,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1069,
+   "tokens_out": 15,
+   "latency_ms": 711.3836000207812,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1057,
+   "tokens_out": 15,
+   "latency_ms": 807.609099894762,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1061,
+   "tokens_out": 15,
+   "latency_ms": 833.3566000219434,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1059,
+   "tokens_out": 15,
+   "latency_ms": 730.5853001307696,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1075,
+   "tokens_out": 15,
+   "latency_ms": 747.5688001140952,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 35.322083400562406,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Mahnoor Tariq",
+    "email": "mahnoor.tariq@example.com",
+    "phone": "+92 300 0000101",
+    "location": "Lahore, Pakistan",
+    "links": []
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Digital Marketing Executive. I would like to respond to these points of your job posting: At least 2 years of experience in digital marketing; Hands-on experience with Google Ads; Email marketing with Mailchimp or a similar tool.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "Since May 2022 I have worked as a Digital Marketing Officer at Lemon Tree Clothing, where I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+      "fact_ids": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "I also send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Each week I check website traffic in Google Analytics.",
+      "fact_ids": [
+       "f8",
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c4",
+      "text": "Before that, I was a Marketing Intern at Riverbank Media from June 2021 to April 2022, where I wrote social media posts for four clients.",
+      "fact_ids": [
+       "f10",
+       "f11",
+       "f12",
+       "f13"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "I have a BBA in Marketing from Hillview College, where I studied from 2017 to 2021.",
+      "fact_ids": [
+       "f14",
+       "f15",
+       "f16"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 0,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3448,
+    "tokens_out": 441,
+    "latency_ms": 4523.756299866363,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2191,
+    "tokens_out": 304,
+    "latency_ms": 2311.4034000318497,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 6.8557356998790056
+ }
+}

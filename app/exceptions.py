@@ -90,6 +90,14 @@ class CVNotReadyError(DomainError):
     default_message = "There is no CV yet. Please generate it first."
 
 
+class LetterNotReadyError(DomainError):
+    """The session exists but no cover letter has been written yet."""
+
+    status_code = 404
+    code = "letter_not_generated"
+    default_message = "There is no cover letter yet. Please ask for it first."
+
+
 class InvalidStageError(DomainError):
     """The action is not possible at this point of the session."""
 

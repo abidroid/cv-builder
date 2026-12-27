@@ -1,0 +1,145 @@
+{
+ "lines": {
+  "Employer of the entry 'Content Marketing Specialist, April 2022 - Present': Juniper Media": {
+   "verdict": "supported",
+   "reason": "The source identifies Juniper Media as the employer for this role."
+  },
+  "Degree of the entry 'Garden City University, 2016 - 2020': Bachelor of Arts, English Literature": {
+   "verdict": "supported",
+   "reason": "The source states this degree and subject at Garden City University."
+  },
+  "Sentence of the cover letter: In that role I also work with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source says she works with designers on email campaigns at Juniper Media."
+  },
+  "Sentence of the cover letter: I worked as a Copywriter at Pine Street Agency from June 2020 to March 2022, writing website copy for small business clients.": {
+   "verdict": "supported",
+   "reason": "The source confirms the role, employer, dates and website copy work."
+  },
+  "Skills list: Content Strategy": {
+   "verdict": "supported",
+   "reason": "Content Strategy is listed among her top skills."
+  },
+  "Dates of the entry 'Bachelor of Arts, English Literature, Garden City University': 2016 - 2020": {
+   "verdict": "supported",
+   "reason": "The source gives 2016–2020 as the dates for this degree."
+  },
+  "Language: English (Professional Working)": {
+   "verdict": "supported",
+   "reason": "The source lists English at Professional Working proficiency."
+  },
+  "Dates of the entry 'Content Marketing Specialist, Juniper Media': April 2022 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives April 2022–Present for the Juniper Media role."
+  },
+  "Sentence of the cover letter: I studied English Literature at Garden City University from 2016 to 2020.": {
+   "verdict": "supported",
+   "reason": "The source states that she studied English Literature at Garden City University from 2016 to 2020."
+  },
+  "Summary: Content marketer who plans and writes content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source identifies her as a content marketing specialist who plans and writes content for software companies."
+  },
+  "Skills list: Copywriting": {
+   "verdict": "supported",
+   "reason": "Copywriting is listed among her top skills."
+  },
+  "Job title of the entry 'Juniper Media, April 2022 - Present': Content Marketing Specialist": {
+   "verdict": "supported",
+   "reason": "The source gives Content Marketing Specialist as her title at Juniper Media."
+  },
+  "Dates of the entry 'Copywriter, Pine Street Agency': June 2020 - March 2022": {
+   "verdict": "supported",
+   "reason": "The source gives June 2020–March 2022 for the Pine Street Agency role."
+  },
+  "Sentence of the cover letter: Since April 2022 I have worked as a Content Marketing Specialist at Juniper Media, where I plan the blog calendar and write two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source confirms the role, employer, start date, blog calendar work and writing frequency."
+  },
+  "Job title of the entry 'Pine Street Agency, June 2020 - March 2022': Copywriter": {
+   "verdict": "supported",
+   "reason": "The source gives Copywriter as her title at Pine Street Agency."
+  },
+  "School or university of the entry 'Bachelor of Arts, English Literature, 2016 - 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source identifies Garden City University as the institution for this degree."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Plan the blog calendar and write two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source states that she plans the blog calendar and writes two articles a week at Juniper Media."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Work with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source states that she works with designers on email campaigns at Juniper Media."
+  },
+  "Skills list: SEO": {
+   "verdict": "supported",
+   "reason": "SEO is listed among her top skills."
+  },
+  "Certificate: Digital Marketing Basics": {
+   "verdict": "supported",
+   "reason": "Digital Marketing Basics is listed under certifications."
+  },
+  "Summary: Currently Content Marketing Specialist at Juniper Media, planning a blog calendar and writing two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source confirms her current title and employer and describes those duties."
+  },
+  "Employer of the entry 'Copywriter, June 2020 - March 2022': Pine Street Agency": {
+   "verdict": "supported",
+   "reason": "The source identifies Pine Street Agency as the employer for this role."
+  },
+  "Sentence of the cover letter: I plan and write content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source says she plans and writes content for software companies."
+  },
+  "Language: Urdu (Native or Bilingual)": {
+   "verdict": "supported",
+   "reason": "The source lists Urdu at Native or Bilingual proficiency."
+  },
+  "Bullet under 'Copywriter, Pine Street Agency': Wrote website copy for small business clients.": {
+   "verdict": "supported",
+   "reason": "The source states that she wrote website copy for small business clients at Pine Street Agency."
+  }
+ },
+ "quality": {
+  "122fe995a2b0831f": {
+   "relevance": {
+    "reason": "The summary, experience and skills focus on content marketing and do not connect the CV to the data engineering role.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the blog calendar and two-articles-a-week detail from the first bullet.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, including writing two articles a week, but do not show outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and appropriate present and past tenses.",
+    "score": 5
+   }
+  }
+ },
+ "letters": {
+  "25cd16abfe5204db": {
+   "relevance": {
+    "reason": "The letter names the Data Engineer role, but its examples focus on marketing and copywriting rather than the work described in the posting.",
+    "score": 2
+   },
+   "clarity": {
+    "reason": "The work history is easy to follow, though the sentences about planning and writing content are somewhat repetitive.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter gives concrete tasks, including writing two articles a week, but offers no examples related to data engineering.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The greeting and closing are polite and appropriate, though the overall presentation is fairly generic.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

@@ -12,6 +12,7 @@ from app.schemas.interview import (
     Slot,
 )
 from app.schemas.job import JobProfile, Requirement
+from app.schemas.letter import LetterDraft, LetterParagraph
 from app.schemas.profile import CandidateProfile, ContactInfo, Fact, FactType
 from app.schemas.state import CVState
 
@@ -151,6 +152,13 @@ def make_draft(
         entries=entries or [],
         skills=skills or [],
         section_order=["summary", "experience", "skills", "education"],
+    )
+
+
+def make_letter(*sentences: Claim, requirements: tuple[str, ...] = ()) -> LetterDraft:
+    """Build a letter with one paragraph."""
+    return LetterDraft(
+        paragraphs=[LetterParagraph(requirement_ids=list(requirements), sentences=list(sentences))]
     )
 
 

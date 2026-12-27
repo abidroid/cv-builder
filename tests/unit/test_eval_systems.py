@@ -12,13 +12,15 @@ from app.agents.writer import RewrittenClaims
 from app.exceptions import LLMOutputError
 from app.llm import FakeLLM
 from app.rendering.cv_document import build_document
+from app.rendering.letter_document import build_letter
 from app.schemas.checks import Judgements
 from app.schemas.interview import AnsweredFact, MessageVerdict
 from evals.baseline import run_single_agent
 from evals.costs import Budget
 from evals.golden import load_path_a, load_path_b
-from evals.judge import CaseJudgement, judge_case, source_of
-from evals.schemas import CaseResult, EvalConfig, Usage
+from evals.judge import CaseJudgement, LineVerdict, judge_case, source_of
+from evals.report import build_report, score_case
+from evals.schemas import CaseResult, EvalConfig, LetterResult, Usage
 from evals.simulated_candidate import (
     NOTHING_TO_SAY,
     FactChoice,
@@ -26,7 +28,7 @@ from evals.simulated_candidate import (
     candidate_for,
 )
 from evals.systems import run_graph, without_fact_checker
-from tests.builders import claim, judge, make_draft, make_job, make_profile, reading
+from tests.builders import claim, judge, make_draft, make_job, make_letter, make_profile, reading
 from tests.unit.test_eval_metrics import example_draft, grades
 
 FACTS = ["I use Excel.", "I know SQL.", "I have never used SAP."]
@@ -78,6 +80,8 @@ async def test_first_draft_shows_what_the_fact_checker_stopped(
         first,
         judge(c1="supported", c2="unsupported"),
         RewrittenClaims(claims=[]),  # the Writer gives the rejected claim up
+        make_letter(claim("c1", "I work in fashion.", "f1")),
+        judge(c1="supported"),
     )
     candidate = SimulatedCandidate(
         CASE.fact_sheet.facts, "cooperative", FakeLLM(choose(1), *[choose()] * 4)
@@ -96,6 +100,11 @@ async def test_first_draft_shows_what_the_fact_checker_stopped(
     assert any(u.step.startswith("fact_checker.") for u in full.usage)
     assert not any(u.step.startswith(("fact_checker.", "writer_rewrite.")) for u in ablation.usage)
     assert full.document.contact == CASE.fact_sheet.contact
+    # The letter's calls are counted apart, so the price of a CV stays comparable.
+    assert full.letter is not None and full.letter.document is not None
+    assert len(full.letter.usage) == 2
+    assert not any(u.step.startswith("writer_letter.") for u in full.usage)
+    assert ablation.letter is None
     assert "Blocked deserialization" not in caplog.text
 
 
@@ -203,6 +212,30 @@ async def test_same_line_is_judged_once_and_never_again() -> None:
     assert len(judged.quality) == 2
     assert again == judged
     assert "multi_agent" not in str(llm.received)
+
+
+async def test_letter_is_judged_and_scored_apart_from_the_cv() -> None:
+    draft = make_letter(claim("c1", "I lead a team.", "f1"), claim("c2", "I use Power BI.", "f5"))
+    letter = LetterResult(document=build_letter(make_profile().contact, make_job(), draft))
+    result = make_result("x", "Made reports").model_copy(update={"letter": letter})
+    # 9 lines of the CV and 2 of the letter; the judge sees them in the order of a hash.
+    llm = FakeLLM(approve(11), grades(4), grades(3))
+    judged = await judge_case(CASE, [result], CaseJudgement(), llm)
+    false_line = "Sentence of the cover letter: I lead a team."
+    judged.lines[false_line] = LineVerdict(verdict="unsupported", reason="Not said.")
+
+    score = score_case(CASE, result, judged, make_job(), None, {})
+
+    assert score.flagged == {}
+    assert score.letter is not None
+    assert list(score.letter.flagged) == [false_line]
+    assert score.letter.confirmed is None  # nobody has reviewed it yet
+    summary, text = build_report([EvalConfig.load("multi_agent")], [], {}, 0.0)
+    assert "letters" not in summary and "## Cover letters" not in text
+    named = score.model_copy(update={"config": "multi_agent"})
+    summary, text = build_report([EvalConfig.load("multi_agent")], [named], {}, 0.0)
+    assert summary["letters"]["multi_agent"]["flagged_rate"] == 0.5
+    assert "## Cover letters" in text and "I lead a team." in text
 
 
 async def test_missing_verdicts_are_an_error_not_an_approval() -> None:

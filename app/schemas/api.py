@@ -11,6 +11,7 @@ from app.schemas.cv import Claim, CVDocument
 from app.schemas.gap import GapReport
 from app.schemas.interview import Exchange, Question
 from app.schemas.job import JobProfile
+from app.schemas.letter import CoverLetter
 from app.schemas.profile import (
     CONTACT_EXAMPLE,
     FACT_EXAMPLE,
@@ -22,7 +23,8 @@ from app.schemas.results import AtsReport, Change
 
 CheckStatus = Literal["ok", "error"]
 SessionStage = Literal["analysing", "interviewing", "review", "generating", "done", "failed"]
-TemplateName = Literal["classic"]
+TemplateName = Literal["classic", "modern"]
+LetterStatus = Literal["writing", "done", "failed"]
 
 _SESSION_ID = "3f2a9c1e-5b7d-4e0f-8a6b-2c4d1e3f5a7b"
 
@@ -270,7 +272,9 @@ class GenerateRequest(BaseModel):
 
     model_config = ConfigDict(json_schema_extra={"examples": [{"template": "classic"}]})
 
-    template: TemplateName = "classic"
+    template: TemplateName = Field(
+        default="classic", description="Look of the files; each download can choose another."
+    )
 
 
 class GenerateResponse(BaseModel):
@@ -282,6 +286,26 @@ class GenerateResponse(BaseModel):
 
     id: uuid.UUID
     stage: SessionStage
+
+
+class LetterStartedResponse(BaseModel):
+    """Answer to ``POST /sessions/{id}/cover-letter``: accepted, not finished."""
+
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"id": _SESSION_ID, "letter_status": "writing"}]}
+    )
+
+    id: uuid.UUID
+    letter_status: LetterStatus
+
+
+class LetterResponse(BaseModel):
+    """The cover letter with the proof for each sentence."""
+
+    status: LetterStatus
+    document: CoverLetter | None = Field(description="The letter; only when done.")
+    fact_check: FactCheckReport | None = Field(description="Last verdict on every sentence.")
+    rejected_claims: list[RejectedClaim] = Field(description="Sentences that were stopped.")
 
 
 class ActivityResponse(BaseModel):
@@ -376,6 +400,7 @@ class SessionResponse(BaseModel):
                     "change_log": [],
                     "fact_check": None,
                     "rejected_claims": [],
+                    "letter": None,
                     "activity": [
                         {
                             "seq": 1,
@@ -422,4 +447,5 @@ class SessionResponse(BaseModel):
     change_log: list[Change] = Field(description="Path B: what changed and why.")
     fact_check: FactCheckReport | None = Field(description="Last verdict on every claim.")
     rejected_claims: list[RejectedClaim] = Field(description="What the Fact-Checker stopped.")
+    letter: LetterResponse | None = Field(description="Null until a cover letter is asked for.")
     activity: list[ActivityResponse]

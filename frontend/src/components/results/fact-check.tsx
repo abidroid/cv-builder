@@ -17,7 +17,7 @@ export function FactCheck({ session }: { session: Session }) {
         ) : (
           <ul className="divide-y rounded-2xl border bg-card">
             {rejected.map((item, index) => (
-              <Rejected key={index} item={item} />
+              <Rejected key={index} item={item} place="CV" />
             ))}
           </ul>
         )}
@@ -48,9 +48,9 @@ export function FactCheck({ session }: { session: Session }) {
 }
 
 /** A line that failed: its wording, the reason, and what happened to it. */
-function Rejected({ item }: { item: RejectedClaim }) {
+export function Rejected({ item, place }: { item: RejectedClaim; place: "CV" | "letter" }) {
   const checker = item.verdict.layer === "rules" ? "by code" : "by the model"
-  const outcome = item.action === "dropped" ? "Left out of the CV." : "Sent back to the Writer."
+  const outcome = item.action === "dropped" ? `Left out of the ${place}.` : "Sent back to the Writer."
   return (
     <li className="space-y-2 px-5 py-4">
       <div className="flex items-start gap-4">

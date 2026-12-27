@@ -7,6 +7,9 @@ The agents do the thinking; this file only connects them.
 After the review the Writer and the Fact-Checker take turns until every claim is
 approved or the rewrite limit is reached; what still fails is dropped.
 
+A cover letter is a second, shorter round of the same loop. It starts only when the
+user asks for it: ``letter`` is then set in the state of a finished CV.
+
 The graph pauses in two places with ``interrupt()``: after every question, and
 for the profile review. To continue, call it again with the same thread_id and
 ``Command(resume=...)``. If a model call failed instead, call it with ``None``:
@@ -35,17 +38,20 @@ from app.agents.interviewer import (
     read_answer,
     write_questions,
 )
-from app.agents.writer import replace_claims, rewrite_claims, write_cv
+from app.agents.writer import replace_claims, rewrite_claims, write_cover_letter, write_cv
 from app.ats import score_cv
 from app.changelog import build_change_log
 from app.config import settings
-from app.exceptions import NotAJobDescriptionError
+from app.exceptions import LLMOutputError, NotAJobDescriptionError
 from app.guardrails import classify_message, contains_instructions, remove_instructions
 from app.llm import StructuredLLM
 from app.rendering.cv_document import build_document, document_text, draft_from_facts
+from app.rendering.letter_document import build_letter
 from app.schemas.activity import ActivityEntry, RecordActivity, summarise_verdicts
-from app.schemas.checks import RejectedClaim, Verdict
+from app.schemas.checks import FactCheckReport, RejectedClaim, Verdict
+from app.schemas.cv import CVDraft
 from app.schemas.interview import AnswerReading, MessageKind
+from app.schemas.letter import LetterDraft, LetterWork
 from app.schemas.profile import CandidateProfile, ContactInfo
 from app.schemas.state import CVState
 
@@ -340,13 +346,13 @@ class Nodes:
             state: Needs ``job`` and a ``profile`` with facts.
 
         Returns:
-            The draft, with the check results of any earlier run cleared.
+            The draft, with the results of any earlier run cleared.
         """
         assert state.job is not None and state.profile is not None
         llm = self._sonnet()
         draft = await write_cv(state.profile, state.job, state.path == "B", llm)
         await self._log(state, "Writer", "write CV", f"{len(draft.all_claims())} claims", llm)
-        return {"draft": draft, "fact_check": None, "rewrites": 0, "rejected": []}
+        return {"draft": draft, "fact_check": None, "rewrites": 0, "rejected": [], "letter": None}
 
     async def check_facts(self, state: CVState) -> Update:
         """Check every new claim with code and then with the model.
@@ -360,11 +366,7 @@ class Nodes:
         assert state.draft is not None and state.profile is not None
         llm = self._sonnet()
         report = await check_draft(state.draft, state.profile, llm, state.fact_check)
-        count = Counter(verdict.verdict for verdict in report.verdicts)
-        decision = (
-            f"draft {state.rewrites + 1}: {count['supported']} supported, "
-            f"{count['unsupported']} unsupported, {count['overstated']} overstated"
-        )
+        decision = _count_verdicts(report, state.rewrites)
         await self._log(state, "Fact-Checker", "check claims", decision, llm, report.verdicts)
         return {"fact_check": report}
 
@@ -389,7 +391,10 @@ class Nodes:
         return {
             "draft": draft,
             "rewrites": state.rewrites + 1,
-            "rejected": [*state.rejected, *_describe_rejected(state, dropped=given_up)],
+            "rejected": [
+                *state.rejected,
+                *_describe_rejected(state.draft, state.fact_check, state.rewrites, given_up),
+            ],
         }
 
     async def finish(self, state: CVState) -> Update:
@@ -407,7 +412,10 @@ class Nodes:
         assert state.draft is not None and state.fact_check is not None
         failed = state.fact_check.failed()
         failed_ids = {verdict.claim_id for verdict in failed}
-        rejected = [*state.rejected, *_describe_rejected(state, dropped=failed_ids)]
+        rejected = [
+            *state.rejected,
+            *_describe_rejected(state.draft, state.fact_check, state.rewrites, failed_ids),
+        ]
         draft = replace_claims(state.draft, failed_ids, {})
         if failed:
             decision = f"{', '.join(sorted(failed_ids))} dropped after {state.rewrites} rewrites"
@@ -432,27 +440,144 @@ class Nodes:
         await self._log(state, "System", "score and change log", decision)
         return update
 
+    async def write_letter(self, state: CVState) -> Update:
+        """Write the first draft of the cover letter from the same facts as the CV.
 
-def _describe_rejected(state: CVState, dropped: set[str]) -> list[RejectedClaim]:
-    """Record the failed claims of the current draft before they disappear.
+        Args:
+            state: Needs ``job`` and ``profile``.
+
+        Returns:
+            New work on a letter, without results of an earlier one.
+        """
+        assert state.job is not None and state.profile is not None
+        llm = self._sonnet()
+        draft = await write_cover_letter(state.profile, state.job, llm)
+        count = len(draft.as_cv_draft().summary)
+        await self._log(state, "Writer", "write cover letter", f"{count} sentences", llm)
+        return {"letter": LetterWork(draft=draft)}
+
+    async def check_letter(self, state: CVState) -> Update:
+        """Check the letter with the same two layers as the CV.
+
+        Args:
+            state: Needs ``profile`` and a letter draft.
+
+        Returns:
+            One verdict per sentence.
+        """
+        work, draft = _letter_in_work(state)
+        assert state.profile is not None
+        llm = self._sonnet()
+        report = await check_draft(draft.as_cv_draft(), state.profile, llm, work.fact_check)
+        decision = _count_verdicts(report, work.rewrites)
+        await self._log(state, "Fact-Checker", "check letter", decision, llm, report.verdicts)
+        return {"letter": work.model_copy(update={"fact_check": report})}
+
+    async def rewrite_letter(self, state: CVState) -> Update:
+        """Send the rejected sentences back to the Writer, with the reasons.
+
+        Args:
+            state: Needs ``profile`` and a checked letter with failures.
+
+        Returns:
+            The repaired letter and the rejected wording.
+        """
+        work, draft = _letter_in_work(state)
+        assert state.profile is not None and work.fact_check is not None
+        llm = self._sonnet()
+        failed = work.fact_check.failed()
+        before = draft.as_cv_draft()
+        after = await rewrite_claims(before, failed, state.profile, llm, "writer_letter_rewrite")
+        remaining = {claim.id for claim in after.all_claims()}
+        given_up = {verdict.claim_id for verdict in failed} - remaining
+        decision = f"{len(failed) - len(given_up)} sentences rewritten, {len(given_up)} given up"
+        await self._log(state, "Writer", "rewrite letter", decision, llm)
+        rejected = _describe_rejected(before, work.fact_check, work.rewrites, given_up)
+        return {
+            "letter": work.model_copy(
+                update={
+                    "draft": draft.keep_only(after),
+                    "rewrites": work.rewrites + 1,
+                    "rejected": [*work.rejected, *rejected],
+                }
+            )
+        }
+
+    async def finish_letter(self, state: CVState) -> Update:
+        """Drop what still fails and put the rest into the letter's fixed frame.
+
+        Args:
+            state: Needs ``job``, ``profile`` and a checked letter.
+
+        Returns:
+            The finished letter.
+
+        Raises:
+            LLMOutputError: If no sentence survived; an empty letter helps nobody (503).
+        """
+        work, draft = _letter_in_work(state)
+        assert state.job is not None and state.profile is not None
+        assert work.fact_check is not None
+        failed = work.fact_check.failed()
+        failed_ids = {verdict.claim_id for verdict in failed}
+        before = draft.as_cv_draft()
+        final = draft.keep_only(replace_claims(before, failed_ids, {}))
+        rejected = _describe_rejected(before, work.fact_check, work.rewrites, failed_ids)
+        if failed:
+            decision = f"{', '.join(sorted(failed_ids))} dropped after {work.rewrites} rewrites"
+            await self._log(state, "Fact-Checker", "drop sentences", decision, verdicts=failed)
+        if not final.paragraphs:
+            raise LLMOutputError("No sentence of the letter could be verified. Please try again.")
+        letter = build_letter(state.profile.contact, state.job, final)
+        return {
+            "letter": work.model_copy(
+                update={
+                    "draft": final,
+                    "rejected": [*work.rejected, *rejected],
+                    "document": letter,
+                }
+            )
+        }
+
+
+def _letter_in_work(state: CVState) -> tuple[LetterWork, LetterDraft]:
+    """Return the letter and its draft, which exist once `write_letter` has run."""
+    assert state.letter is not None and state.letter.draft is not None
+    return state.letter, state.letter.draft
+
+
+def _count_verdicts(report: FactCheckReport, rewrites: int) -> str:
+    """Sum up a check for the activity log."""
+    count = Counter(verdict.verdict for verdict in report.verdicts)
+    return (
+        f"draft {rewrites + 1}: {count['supported']} supported, "
+        f"{count['unsupported']} unsupported, {count['overstated']} overstated"
+    )
+
+
+def _describe_rejected(
+    draft: CVDraft, report: FactCheckReport, rewrites: int, dropped: set[str]
+) -> list[RejectedClaim]:
+    """Record the failed claims of a draft before they disappear.
 
     Args:
-        state: The session with the checked draft.
+        draft: The checked draft.
+        report: The verdicts on it.
+        rewrites: How often it was rewritten before.
         dropped: Ids of claims that will not come back.
 
     Returns:
         One entry per failed claim.
     """
-    assert state.draft is not None and state.fact_check is not None
-    claims = {claim.id: claim for claim in state.draft.all_claims()}
+    claims = {claim.id: claim for claim in draft.all_claims()}
     return [
         RejectedClaim(
-            draft=state.rewrites + 1,
+            draft=rewrites + 1,
             claim=claims[verdict.claim_id],
             verdict=verdict,
             action="dropped" if verdict.claim_id in dropped else "rewritten",
         )
-        for verdict in state.fact_check.failed()
+        for verdict in report.failed()
     ]
 
 
@@ -496,6 +621,20 @@ def route_after_check(state: CVState) -> Literal["rewrite_claims", "finish"]:
     return "finish"
 
 
+def route_after_finish(state: CVState) -> Literal["write_letter", "__end__"]:
+    """A finished CV is the end, unless the user has asked for a cover letter."""
+    return "write_letter" if state.letter else END
+
+
+def route_after_letter_check(state: CVState) -> Literal["rewrite_letter", "finish_letter"]:
+    """The rule of `route_after_check`, applied to the letter."""
+    work, _ = _letter_in_work(state)
+    assert work.fact_check is not None
+    if work.fact_check.failed() and work.rewrites < settings.max_rewrites:
+        return "rewrite_letter"
+    return "finish_letter"
+
+
 def build_graph(
     checkpointer: BaseCheckpointSaver,
     haiku: LLMFactory,
@@ -527,6 +666,10 @@ def build_graph(
     graph.add_node("check_facts", nodes.check_facts)
     graph.add_node("rewrite_claims", nodes.rewrite_claims)
     graph.add_node("finish", nodes.finish)
+    graph.add_node("write_letter", nodes.write_letter)
+    graph.add_node("check_letter", nodes.check_letter)
+    graph.add_node("rewrite_letter", nodes.rewrite_letter)
+    graph.add_node("finish_letter", nodes.finish_letter)
 
     graph.add_edge(START, "scan_documents")
     graph.add_conditional_edges("scan_documents", route_by_path, ["analyse_job", "parse_cv"])
@@ -542,5 +685,9 @@ def build_graph(
     graph.add_edge("write_cv", "check_facts")
     graph.add_conditional_edges("check_facts", route_after_check)
     graph.add_edge("rewrite_claims", "check_facts")
-    graph.add_edge("finish", END)
+    graph.add_conditional_edges("finish", route_after_finish)
+    graph.add_edge("write_letter", "check_letter")
+    graph.add_conditional_edges("check_letter", route_after_letter_check)
+    graph.add_edge("rewrite_letter", "check_letter")
+    graph.add_edge("finish_letter", END)
     return graph.compile(checkpointer=checkpointer)

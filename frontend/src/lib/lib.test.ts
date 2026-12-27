@@ -2,11 +2,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ApiError, getMe, login, shouldRetry, toApiError, tokenStore } from "@/lib/api"
-import { cvFileName, fileProblem } from "@/lib/format"
+import { diffRows, diffWords } from "@/lib/diff"
+import { fileName, fileProblem } from "@/lib/format"
 import { emptiedRows, groupRows, hasChanges, newEntry, newRow, toRows, toUpdate } from "@/lib/profile"
-import { provenLines, summaryLines } from "@/lib/proof"
+import { letterLines, provenLines, summaryLines } from "@/lib/proof"
 import { pollInterval, safeNext } from "@/lib/session"
-import type { CandidateProfile, Claim, Fact, Session } from "@/lib/types"
+import type { CandidateProfile, Change, Claim, CVDocument, Fact, Session } from "@/lib/types"
 
 const fact = (id: string, type: Fact["type"], value: string, entry_id: string | null = null): Fact => ({
   id,
@@ -87,10 +88,17 @@ describe("api", () => {
 
 describe("session", () => {
   it("polls only while the server is working", () => {
-    expect(pollInterval("generating")).toBe(2_000)
-    for (const stage of ["interviewing", "review", "done", "failed", undefined] as const) {
-      expect(pollInterval(stage)).toBe(false)
+    expect(pollInterval({ stage: "generating", letter: null })).toBe(2_000)
+    for (const stage of ["interviewing", "review", "done", "failed"] as const) {
+      expect(pollInterval({ stage, letter: null })).toBe(false)
     }
+    expect(pollInterval(undefined)).toBe(false)
+  })
+
+  it("polls while a cover letter is being written", () => {
+    const letter = { document: null, fact_check: null, rejected_claims: [] }
+    expect(pollInterval({ stage: "done", letter: { ...letter, status: "writing" } })).toBe(2_000)
+    expect(pollInterval({ stage: "done", letter: { ...letter, status: "done" } })).toBe(false)
   })
 
   it("returns only to pages of this site after the login", () => {
@@ -157,11 +165,59 @@ describe("proof", () => {
     expect(lines[2].verdict?.verdict).toBe("supported")
   })
 
+  it("links the sentences of the letter to the letter's own verdicts", () => {
+    const verdicts = [{ claim_id: "c1", verdict: "supported", reason: "", layer: "llm" }]
+    const letter = { document: { body: [[claim("c1", "I use Tableau.", "f3")]] }, fact_check: { verdicts } }
+    const [line] = letterLines({ ...session, letter } as unknown as Session)
+    expect([line.facts[0].value, line.verdict?.layer]).toEqual(["Tableau", "llm"])
+    expect(letterLines({ ...session, letter: null })).toEqual([])
+  })
+
   it("finds the summary's sentences", () => {
     const lines = provenLines(session)
     expect(summaryLines(lines, "One. Two.").map((line) => line.claim.id)).toEqual(["c1", "c2"])
     expect(summaryLines(lines, "")).toEqual([])
     expect(summaryLines(lines, "Something else")).toEqual([])
+  })
+})
+
+describe("diff", () => {
+  const changed = (pieces: { text: string; isChanged: boolean }[]) =>
+    pieces.filter((piece) => piece.isChanged).map((piece) => piece.text)
+
+  it("marks only the words that differ", () => {
+    const { before, after } = diffWords("Made weekly reports in Excel", "Built weekly sales reports in Excel.")
+    expect(changed(before)).toEqual(["Made"])
+    expect(changed(after)).toEqual(["Built", "sales"])
+    expect(after.map((piece) => piece.text).join(" ")).toBe("Built weekly sales reports in Excel.")
+  })
+
+  it("keeps C, C++ and C# apart, and copes with an empty side", () => {
+    expect(changed(diffWords("C", "C++").after)).toEqual(["C++"])
+    expect(diffWords("", "New line")).toEqual({ before: [], after: [{ text: "New line", isChanged: true }] })
+  })
+
+  it("shows every line: changed, unchanged and left out", () => {
+    const change = (kind: Change["kind"], section: Change["section"], before: string, after: string) =>
+      ({ kind, section, before, after, reason: "Because" }) satisfies Change
+    const cv = {
+      summary: "Analyst.",
+      experience: [{ employer: "", title: "", dates: "", bullets: ["Kept", "New words"] }],
+      projects: [],
+      education: [],
+      skills: ["SQL"],
+    } as unknown as CVDocument
+    const changes = [
+      change("reworded", "experience", "Old words", "New words"),
+      change("removed", "experience", "Gone", ""),
+    ]
+    expect(diffRows(changes, cv, ["Analyst."]).map((row) => [row.kind, row.before, row.after])).toEqual([
+      ["same", "Analyst.", "Analyst."],
+      ["same", "Kept", "Kept"],
+      ["reworded", "Old words", "New words"],
+      ["removed", "Gone", ""],
+      ["same", "SQL", "SQL"],
+    ])
   })
 })
 
@@ -174,7 +230,7 @@ describe("files", () => {
   })
 
   it("makes a safe file name", () => {
-    expect(cvFileName("Ada O'Test", "pdf")).toBe("Ada-O-Test-CV.pdf")
-    expect(cvFileName(null, "docx")).toBe("CV.docx")
+    expect(fileName("Ada O'Test", "CV", "pdf")).toBe("Ada-O-Test-CV.pdf")
+    expect(fileName(null, "Cover-Letter", "docx")).toBe("Cover-Letter.docx")
   })
 })

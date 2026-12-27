@@ -69,6 +69,9 @@ class CVSession(Base):
         ats_after: Score of the finished CV.
         fit: strong, partial or weak.
         template: Chosen CV layout.
+        letter_json: The finished cover letter, if the user asked for one.
+        letter_status: writing, done, failed, or None. Not a stage: the CV stays
+            available while its letter is written.
         created_at: Set by the database.
         updated_at: Changed on every update.
         expires_at: After this moment the session is deleted.
@@ -90,6 +93,8 @@ class CVSession(Base):
     ats_after: Mapped[float | None] = mapped_column(Float)
     fit: Mapped[str | None] = mapped_column(String(10))
     template: Mapped[str | None] = mapped_column(String(20))
+    letter_json: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    letter_status: Mapped[Literal["writing", "done", "failed"] | None] = mapped_column(String(10))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()

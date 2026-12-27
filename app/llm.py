@@ -160,7 +160,11 @@ class LLMClient:
         # json_schema, not LangChain's default (a forced tool call): Sonnet 5.5
         # cannot be forced to call a tool. include_raw gives us the token usage
         # and returns parsing errors instead of raising them.
-        model = self._chat.with_structured_output(schema, method="json_schema", include_raw=True)
+        #
+        # The copy carries the prompt's name: in Langfuse, tokens and cost hang on the
+        # model call itself, and without a name every agent's calls look the same.
+        chat = self._chat.model_copy(update={"name": prompt.label})
+        model = chat.with_structured_output(schema, method="json_schema", include_raw=True)
         messages = build_messages(prompt, inputs, images)
 
         for attempt in range(1, _MAX_ATTEMPTS + 1):

@@ -1,0 +1,118 @@
+{
+ "lines": {
+  "Degree of the entry 'Coastal Hotel School, 2016': Diploma in Culinary Arts": {
+   "verdict": "supported",
+   "reason": "The source states a Diploma in Culinary Arts."
+  },
+  "Sentence of the cover letter: Since 2020 I have worked as Sous Chef at the Saffron Hotel in Karachi, where I run the evening shift in the kitchen with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source states the role, employer, location, start date and evening-shift responsibility with six cooks."
+  },
+  "Dates of the entry 'Diploma in Culinary Arts, Coastal Hotel School': 2016": {
+   "verdict": "supported",
+   "reason": "The source dates the diploma to 2016."
+  },
+  "Sentence of the cover letter: Before that, from 2017 to 2020, I worked as a Line Cook at Corner Lane Grill.": {
+   "verdict": "supported",
+   "reason": "The source states that the person was a Line Cook at Corner Lane Grill from 2017 to 2020."
+  },
+  "Dates of the entry 'Line Cook, Corner Lane Grill': 2017 to 2020": {
+   "verdict": "supported",
+   "reason": "The source gives the Line Cook dates as 2017 to 2020."
+  },
+  "Employer of the entry 'Line Cook, 2017 to 2020': Corner Lane Grill": {
+   "verdict": "supported",
+   "reason": "The source names Corner Lane Grill as the Line Cook employer."
+  },
+  "Employer of the entry 'Sous Chef, since 2020': Saffron Hotel in Karachi": {
+   "verdict": "supported",
+   "reason": "The source names the Saffron Hotel in Karachi as the Sous Chef employer."
+  },
+  "Summary: Runs the evening kitchen shift with six cooks and checks food safety.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks and checks food safety."
+  },
+  "Job title of the entry 'Corner Lane Grill, 2017 to 2020': Line Cook": {
+   "verdict": "supported",
+   "reason": "The source gives the Corner Lane Grill job title as Line Cook."
+  },
+  "Dates of the entry 'Sous Chef, Saffron Hotel in Karachi': since 2020": {
+   "verdict": "supported",
+   "reason": "The source states that the Sous Chef role began in 2020."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel in Karachi': Check food safety and keep the temperature records.": {
+   "verdict": "supported",
+   "reason": "The source states that the person checks food safety and keeps temperature records."
+  },
+  "Sentence of the cover letter: My training is a Diploma in Culinary Arts from Coastal Hotel School, dated 2016.": {
+   "verdict": "supported",
+   "reason": "The source states that the person earned a Diploma in Culinary Arts from Coastal Hotel School in 2016."
+  },
+  "School or university of the entry 'Diploma in Culinary Arts, 2016': Coastal Hotel School": {
+   "verdict": "supported",
+   "reason": "The source names Coastal Hotel School as the diploma institution."
+  },
+  "Summary: Sous Chef at Saffron Hotel in Karachi since 2020.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been a Sous Chef at the Saffron Hotel in Karachi since 2020."
+  },
+  "Sentence of the cover letter: In that role I check food safety and keep the temperature records.": {
+   "verdict": "supported",
+   "reason": "The source states that the person checks food safety and keeps temperature records."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel in Karachi': Run the evening shift in the kitchen with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks."
+  },
+  "Job title of the entry 'Saffron Hotel in Karachi, since 2020': Sous Chef": {
+   "verdict": "supported",
+   "reason": "The source gives the Saffron Hotel job title as Sous Chef."
+  }
+ },
+ "quality": {
+  "70fa1880362157a3": {
+   "relevance": {
+    "reason": "The summary puts evening-shift work up front, but otherwise presents the experience mainly in culinary terms rather than highlighting transferable skills such as record-keeping.",
+    "score": 2
+   },
+   "clarity": {
+    "reason": "The CV is short and easy to scan, although the summary repeats both bullets under Sous Chef.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Sous Chef bullets describe concrete responsibilities and specify a team of six, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, spelling and dates are professional and consistent, though the Line Cook role has no supporting details.",
+    "score": 4
+   }
+  }
+ },
+ "letters": {
+  "4bcec08dd9ec3fa2": {
+   "relevance": {
+    "reason": "The letter names the Cyber Security Analyst position, but its examples focus on kitchen work rather than the bank’s security operations.",
+    "score": 2
+   },
+   "clarity": {
+    "reason": "The short paragraphs and straightforward chronology make the letter easy to follow.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The letter gives concrete details, including leading six cooks and keeping temperature records, but does not show an impact relevant to the role.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, with a suitable greeting and closing.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "1148109242ad4323": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

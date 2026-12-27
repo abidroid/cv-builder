@@ -84,4 +84,8 @@ def _numbers(score: CaseScore) -> dict[str, float]:
         "cost_usd": score.cost,
         "seconds": score.seconds,
     }
+    if score.letter and not score.letter.failed:
+        numbers["letter_flagged_rate"] = len(score.letter.flagged) / score.letter.lines
+        numbers["letter_quality"] = sum(score.letter.grades.values()) / len(score.letter.grades)
+        numbers["letter_cost_usd"] = score.letter.cost
     return {name: value for name, value in numbers.items() if value is not None}
