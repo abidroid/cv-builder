@@ -60,7 +60,7 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | Orchestration | LangGraph `StateGraph`; code router (not an LLM supervisor); sequential pipeline + parallel branch in Path B (Analyst job step ∥ CV step); two bounded loops |
 | Agents (4) | One per pipeline stage: **Analyst** (3 internal steps: job analysis, CV parsing, gap analysis), **Interviewer**, **Writer** (CV; bonus task: cover letter), **Fact-Checker**. Eval-only tools, not counted as product agents: Simulated Candidate, Judge. Do not add agents without asking |
 | Not agents (plain code) | Router, guardrails, Fact-Checker layer-1 rules, ATS scorer, change-log diff, rendering |
-| LLMs | `claude-sonnet-5-5`: Interviewer, Writer (CV + cover letter), Fact-Checker. `claude-haiku-5-5`: Analyst (all three steps, incl. vision for scanned pages), Simulated Candidate, injection/off-topic classifier. Judge: an OpenAI GPT model (`JUDGE_MODEL` in .env). No temperature (Sonnet 5.5 and Haiku 5.5 reject any non-default value); effort instead: `EFFORT_SONNET=medium`, `EFFORT_HAIKU=low`, tuned in Phase 7 |
+| LLMs | `claude-sonnet-5-5`: Interviewer, Writer (CV + cover letter), Fact-Checker. `claude-haiku-5-5`: Analyst (all three steps, incl. vision for scanned pages), Simulated Candidate, injection/off-topic classifier. Judge: OpenAI `gpt-6.1-terra` (`JUDGE_MODEL`). No temperature (Sonnet 5.5 and Haiku 5.5 reject any non-default value); effort instead: `EFFORT_SONNET=medium`, `EFFORT_HAIKU=low`; Sonnet level checked in Phase 7 (EVAL.md) |
 | LLM access | `langchain-anthropic` `ChatAnthropic(...).with_structured_output(<PydanticModel>, method="json_schema")`, always through `app/llm.py`; `langchain-openai` for the judge only. 60 s timeout, 2 retries; after that raise `UpstreamUnavailableError` -> 503 |
 | Structured outputs | Pydantic v2 models for every agent input/output (`app/schemas/`). Invalid output -> retry once with the validation error -> fail |
 | State | One typed `CVState` passed through all nodes; checkpointed to Neon after every step (thread_id = session id) |
@@ -114,8 +114,14 @@ evals/
   make_sample_cvs.py      generates the synthetic CV files in cases/path_b/files/
   simulated_candidate.py  answers only from the hidden fact sheet
   metrics.py              fabrication rate, fact preservation, keyword coverage, interview efficiency (pure, unit tested)
-  judge.py                LLM-as-judge rubric + agreement vs my labels (labels/*.json)
-  configs/                multi_agent.yaml, single_agent.yaml, no_fact_checker.yaml
+  judge.py                LLM judge: every CV line against the source, CV quality, interview
+  labels.py, labels/      blind grading sheet of 12 CVs, my grades, agreement with the judge
+  systems.py              runs a case through the real graph; no_fact_checker = its first draft
+  schemas.py costs.py     EvalConfig, CaseResult; token prices and the budget guard
+  make_job_profiles.py    froze cases/job_profiles.json, the keyword ruler for scoring
+  report.py langfuse_sync.py  Markdown report and review.json; upload to Langfuse
+  prompts/                versioned prompts of the candidate, judge and baseline
+  configs/                multi_agent.yaml, single_agent.yaml, no_fact_checker.yaml, effort_low.yaml (4 cases, not in `all`)
   baseline.py             single-agent baseline (one Sonnet agent, same tools and prompts)
   run.py                  one command: runs configs over all cases, saves results
   results/                dated JSON + Markdown reports (committed)
