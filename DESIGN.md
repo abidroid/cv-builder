@@ -318,11 +318,12 @@ Both parts run on Render from one `render.yaml` Blueprint, and every session is 
 **Monitoring with Langfuse Cloud:**
 
 - one trace per session: its id is derived from the session id, so the start, every answer and the generation (separate HTTP requests) join one trace;
-- each graph node is a span; inside it the model call has its tokens and cost, under a span named after agent step and prompt version (`writer_cv.v1`); tagged with the path;
+- each graph node is a span; inside it the model call has its tokens and cost and is named after agent step and prompt version (`writer_cv.v2`), so Langfuse can split tokens and cost by agent; tagged with the path. Calls from before 27 December 2026, 12:10 UTC are all named `ChatAnthropic` and cannot be split;
 - every input, output and error message is masked before sending, and image upload is switched off, because Langfuse would upload scanned pages before masking. If masking fails, nothing is sent;
 - known limits: scanned pages are read before the graph starts, so those calls are in the activity log but not in the trace; LangChain adds helper spans, so one session makes about 150–280 spans;
-- a dashboard showing p50 and p95 latency, tokens and cost per CV, and error rate, each split by agent and by path;
-- Fact-Checker rejections counted per run, so a rise in fabrication attempts is visible.
+- a dashboard, built by `monitoring/dashboard.py`: p50 and p95 latency, tokens and cost per agent step and per path, finished CVs, failed steps;
+- `monitoring/report.py` writes `docs/evidence/monitoring-report.md` with the same numbers and the two that need a division, which our widgets do not do: cost per CV (all model calls of a path ÷ finished CVs) and error rate (failed ÷ all graph steps);
+- rewrites asked for by the Fact-Checker are counted, so a rise in fabrication attempts is visible.
 
 Screenshots of the dashboard go into `docs/evidence/`.
 
