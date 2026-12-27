@@ -141,6 +141,33 @@ def contains_verbatim(text: str, value: str) -> bool:
     return re.search(pattern, normalise(text)) is not None
 
 
+def without_part(text: str, part: str) -> str:
+    """Cut a known part off the start or the end of a text, with its separator.
+
+    "Teacher, Greenfield School" without "Greenfield School" is "Teacher". Without a
+    separator nothing is cut: "Google Ads Specialist" at Google is one title.
+
+    Args:
+        text: E.g. a job title that was read together with its employer.
+        part: What does not belong to it.
+
+    Returns:
+        The rest in its original spelling, or the text unchanged.
+    """
+    # Each dash is replaced by one other character, so positions stay the same.
+    plain = text.translate(_SAME_CHARACTER)
+    words = r"\s+".join(re.escape(word) for word in part.translate(_SAME_CHARACTER).split())
+    # A dash separates only between spaces: "Google-Ads" is one word.
+    separator = r"\s*[,;|:•·()\[\]]\s*|\s+-\s+"
+    at_end = rf"(?:{separator}|\s+at\s+)+{words}[)\]\s]*$"
+    if words and (match := re.search(at_end, plain, re.IGNORECASE)):
+        return text[: match.start()].strip()
+    at_start = rf"^[(\[\s]*{words}(?:{separator})+"
+    if words and (match := re.search(at_start, plain, re.IGNORECASE)):
+        return text[match.end() :].strip()
+    return text
+
+
 def check_claims(draft: CVDraft, profile: CandidateProfile) -> list[Verdict]:
     """Run every layer 1 rule on every claim of a draft.
 

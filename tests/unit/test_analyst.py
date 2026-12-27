@@ -15,6 +15,7 @@ from app.schemas.gap import FitAssessment, GapItem, GapReport
 from app.schemas.job import JobProfile, Requirement
 from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, ExtractedFact, Fact
 from app.truth import contains_verbatim
+from tests.builders import NO_CONTACT
 
 TODAY = date(2026, 12, 25)
 JD = "Data Analyst wanted. You need 3+ years of SQL. Power BI is a plus."
@@ -147,6 +148,56 @@ async def test_empty_value_means_the_whole_quote_without_its_bullet() -> None:
     assert fact.value == fact.quote
     assert fact.value.startswith("Built weekly sales")
     assert fact.value.endswith("to the regional managers.")
+
+
+@pytest.mark.parametrize(
+    ("line", "header", "expected"),
+    [
+        (
+            "Mathematics Teacher, Greenfield High School, Aug 2017 – Present",
+            {"title": "", "employer": "Greenfield High School", "date": "Aug 2017 - Present"},
+            "Mathematics Teacher",
+        ),
+        (
+            "Greenfield High School | Mathematics Teacher (2017 - 2020)",
+            {"title": "", "employer": "Greenfield High School", "date": "2017 - 2020"},
+            "Mathematics Teacher",
+        ),
+        (
+            "BSc Mathematics, Example University, 2011 - 2015",
+            {"degree": "", "institution": "Example University", "date": "2011 - 2015"},
+            "BSc Mathematics",
+        ),
+        (
+            "Google Ads Specialist at Google",
+            {"title": "", "employer": "Google"},
+            "Google Ads Specialist",
+        ),
+        (
+            "Google-Ads Specialist, Google",
+            {"title": "Google-Ads Specialist", "employer": "Google"},
+            "Google-Ads Specialist",
+        ),
+        (
+            "Head of Sales, Europe, Northwind",
+            {"title": "Head of Sales, Europe", "employer": "Northwind"},
+            "Head of Sales, Europe",
+        ),
+        ("Freelance", {"title": "Freelance", "employer": "Freelance"}, "Freelance"),
+    ],
+    ids=["b07", "employer-first", "degree", "at", "hyphen", "comma-in-title", "same-word"],
+)
+async def test_header_line_is_taken_apart(line: str, header: dict[str, str], expected: str) -> None:
+    answer = ExtractedCV(
+        contact=NO_CONTACT,
+        facts=[extracted(type_, value, 1) for type_, value in header.items()],
+    )
+
+    facts = (await parse_cv(line, FakeLLM(answer))).facts
+
+    assert facts[0].value == expected
+    assert all(fact.quote == line for fact in facts)
+    assert [fact.value for fact in facts[1:]] == list(header.values())[1:]
 
 
 async def test_corrected_answer_is_used_after_the_retry() -> None:
