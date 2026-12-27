@@ -33,6 +33,10 @@
       "I am interested in computers but I have no training or work experience in IT.",
       "I have never used any security tool and I do not write code."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      7,
+      8
+    ]
   }
 }

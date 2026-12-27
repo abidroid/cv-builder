@@ -28,6 +28,9 @@
       "I never measured how much the campaigns increased sales.",
       "I speak English and Urdu."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      10
+    ]
   }
 }

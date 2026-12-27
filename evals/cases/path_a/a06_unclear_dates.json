@@ -29,6 +29,11 @@
       "I have never done bookkeeping.",
       "I have an Intermediate certificate in Commerce; I do not want to give the year."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      3,
+      7,
+      9
+    ]
   }
 }

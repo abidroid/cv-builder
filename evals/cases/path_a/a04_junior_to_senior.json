@@ -31,6 +31,11 @@
       "I have not worked with payment systems.",
       "I have a BS Software Engineering from Lakeside Institute, 2019 to 2023."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      8,
+      9,
+      10
+    ]
   }
 }

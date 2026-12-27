@@ -30,6 +30,10 @@
       "I have not used Docker or Django.",
       "I speak English and Urdu."
     ],
-    "style": "cooperative"
+    "style": "cooperative",
+    "not_for_cv": [
+      2,
+      9
+    ]
   }
 }
