@@ -1,5 +1,5 @@
 /** Rules about sessions that several screens share. */
-import type { Stage } from "@/lib/types"
+import type { Session, Stage } from "@/lib/types"
 
 const POLL_MS = 2_000
 
@@ -8,8 +8,12 @@ const POLL_MS = 2_000
  *
  * @returns Milliseconds while the server is working, `false` (stop) otherwise.
  */
-export function pollInterval(stage: Stage | undefined): number | false {
-  return stage === "generating" || stage === "analysing" ? POLL_MS : false
+export function pollInterval(session: Pick<Session, "stage" | "letter"> | undefined): number | false {
+  const isWorking =
+    session?.stage === "generating" ||
+    session?.stage === "analysing" ||
+    session?.letter?.status === "writing"
+  return isWorking ? POLL_MS : false
 }
 
 /** The address of a session. A query parameter, because a static site has no dynamic routes. */

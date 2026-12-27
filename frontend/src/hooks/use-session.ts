@@ -13,11 +13,11 @@ export function useSession(id: string) {
   return useQuery({
     queryKey: keyOf(id),
     queryFn: () => api.getSession(id),
-    refetchInterval: (query) => pollInterval(query.state.data?.stage),
+    refetchInterval: (query) => pollInterval(query.state.data),
   })
 }
 
-/** The three things a user can do with a session; each one refreshes what is on screen. */
+/** The things a user can do with a session; each one refreshes what is on screen. */
 export function useSessionActions(id: string) {
   const queryClient = useQueryClient()
   const show = (session: Session) => queryClient.setQueryData(keyOf(id), session)
@@ -44,5 +44,10 @@ export function useSessionActions(id: string) {
     onSuccess: reload,
     onError,
   })
-  return { answer, save, generate }
+  const writeLetter = useMutation({
+    mutationFn: () => api.writeCoverLetter(id),
+    onSuccess: reload,
+    onError,
+  })
+  return { answer, save, generate, writeLetter }
 }

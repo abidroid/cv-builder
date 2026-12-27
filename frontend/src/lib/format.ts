@@ -20,9 +20,13 @@ export function count(n: number, noun: string): string {
 }
 
 /** `Ada-Test-CV.pdf`: a safe file name from the person's name. */
-export function cvFileName(fullName: string | null | undefined, format: string): string {
+export function fileName(
+  fullName: string | null | undefined,
+  title: "CV" | "Cover-Letter",
+  format: string,
+): string {
   const name = (fullName ?? "").trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")
-  return `${name ? `${name}-` : ""}CV.${format}`
+  return `${name ? `${name}-` : ""}${title}.${format}`
 }
 
 const MAX_FILE_MB = 5

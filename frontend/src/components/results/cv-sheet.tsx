@@ -2,7 +2,21 @@ import { Fragment, type ReactNode } from "react"
 
 import { ProofLine } from "@/components/results/proof-line"
 import { provenLines, summaryLines } from "@/lib/proof"
-import type { CVDocument, SectionName, Session } from "@/lib/types"
+import type { CVDocument, SectionName, Session, TemplateName } from "@/lib/types"
+import { cn } from "@/lib/utils"
+
+/** The colours of `app/rendering/templates.py`. */
+export const ACCENTS: Record<TemplateName, string> = { classic: "#1F3A5F", modern: "#0F766E" }
+
+/** The white sheet that the CV and the letter lie on. */
+export const PAPER =
+  "rounded-sm bg-white px-6 py-8 font-[Calibri,Carlito,sans-serif] text-[0.98rem] leading-snug break-words text-neutral-900 shadow-xl ring-1 shadow-black/10 ring-black/10 sm:px-14 sm:py-12"
+
+interface CVSheetProps {
+  session: Session
+  cv: CVDocument
+  template: TemplateName
+}
 
 /**
  * The finished CV on a white sheet, in the same order as the PDF.
@@ -10,7 +24,9 @@ import type { CVDocument, SectionName, Session } from "@/lib/types"
  * It stays white in dark mode: it stands for paper. Lines worded by the Writer
  * can be clicked; names, titles and dates are copied from the facts by code.
  */
-export function CVSheet({ session, cv }: { session: Session; cv: CVDocument }) {
+export function CVSheet({ session, cv, template }: CVSheetProps) {
+  const isModern = template === "modern"
+  const accent = { color: ACCENTS[template] }
   const lines = provenLines(session)
   const byText = new Map(lines.map((line) => [line.claim.text, line]))
   const proof = (text: string) => <ProofLine text={text} line={byText.get(text)} />
@@ -74,14 +90,24 @@ export function CVSheet({ session, cv }: { session: Session; cv: CVDocument }) {
   const { contact } = cv
   const details = [contact.location, contact.phone, contact.email, ...contact.links].filter(Boolean)
   return (
-    <article className="rounded-sm bg-white px-6 py-8 font-[Calibri,Carlito,sans-serif] text-[0.98rem] leading-snug break-words text-neutral-900 shadow-xl ring-1 shadow-black/10 ring-black/10 sm:px-14 sm:py-12">
-      {contact.full_name && <p className="text-3xl font-bold text-[#1F3A5F]">{contact.full_name}</p>}
+    <article className={PAPER}>
+      {contact.full_name && (
+        <p className={cn("font-bold", isModern ? "text-4xl" : "text-3xl")} style={accent}>
+          {contact.full_name}
+        </p>
+      )}
       {details.length > 0 && <p className="mt-1 text-sm">{details.join(" | ")}</p>}
       {cv.section_order.map(
         (name) =>
           sections[name] && (
-            <section key={name} className="mt-5">
-              <h3 className="mb-1.5 border-b border-[#1F3A5F]/30 pb-0.5 font-[inherit] text-lg font-bold tracking-normal text-[#1F3A5F] capitalize">
+            <section key={name} className={isModern ? "mt-6" : "mt-5"}>
+              <h3
+                style={accent}
+                className={cn(
+                  "mb-1.5 pb-0.5 font-[inherit] text-lg font-bold tracking-normal capitalize",
+                  isModern && "border-b border-current",
+                )}
+              >
                 {name}
               </h3>
               {sections[name]}

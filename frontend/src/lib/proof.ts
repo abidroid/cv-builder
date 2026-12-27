@@ -10,9 +10,19 @@ export interface ProvenLine {
 
 /** Join every line of the finished CV with its facts and its last verdict. */
 export function provenLines(session: Session): ProvenLine[] {
+  return prove(session, session.claims, session.fact_check?.verdicts)
+}
+
+/** The same for every sentence of the cover letter. */
+export function letterLines(session: Session): ProvenLine[] {
+  const { letter } = session
+  return prove(session, letter?.document?.body.flat() ?? [], letter?.fact_check?.verdicts)
+}
+
+function prove(session: Session, claims: Claim[], report: Verdict[] = []): ProvenLine[] {
   const facts = new Map(session.profile?.facts.map((fact) => [fact.id, fact]))
-  const verdicts = new Map(session.fact_check?.verdicts.map((v) => [v.claim_id, v]))
-  return session.claims.map((claim) => ({
+  const verdicts = new Map(report.map((verdict) => [verdict.claim_id, verdict]))
+  return claims.map((claim) => ({
     claim,
     facts: claim.fact_ids.flatMap((id) => facts.get(id) ?? []),
     verdict: verdicts.get(claim.id),
