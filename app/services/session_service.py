@@ -57,6 +57,7 @@ from app.schemas.cv import CVDocument
 from app.schemas.letter import CoverLetter, LetterWork
 from app.schemas.profile import CandidateProfile, Fact
 from app.schemas.state import CVState
+from app.truth import find_conflicts
 
 logger = logging.getLogger(__name__)
 
@@ -425,7 +426,8 @@ async def claim_generation(
 
     Raises:
         SessionNotFoundError: Not this user's session (404).
-        InvalidStageError: Interview not finished, no facts, or already running (409).
+        InvalidStageError: Interview not finished, no facts, two values for the same
+            thing, or already running (409).
     """
     row = await _get_owned(db, owner_id, session_id)
     if _stage(row) == "generating":
@@ -434,6 +436,12 @@ async def claim_generation(
         raise InvalidStageError(_NOT_FINISHED)
     if not row.profile["facts"]:
         raise InvalidStageError("The profile has no facts. Please add some first.")
+    if conflicts := find_conflicts(CandidateProfile.model_validate(row.profile)):
+        kind = conflicts[0][0].type
+        raise InvalidStageError(
+            f"One job or course has more than one {kind}. "
+            "Please choose at the review which is right."
+        )
     await _claim(db, session_id, stage="generating", template=template)
 
 

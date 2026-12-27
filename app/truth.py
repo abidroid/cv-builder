@@ -14,7 +14,7 @@ import re
 from app.guardrails import find_unsafe_output
 from app.schemas.checks import Verdict
 from app.schemas.cv import Claim, CVDraft
-from app.schemas.profile import CandidateProfile, Fact
+from app.schemas.profile import HEADER_TYPES, CandidateProfile, Fact
 
 # PDFs and models write the same dash or quote mark in different ways.
 _SAME_CHARACTER = str.maketrans(
@@ -166,6 +166,25 @@ def without_part(text: str, part: str) -> str:
     if words and (match := re.search(at_start, plain, re.IGNORECASE)):
         return text[match.end() :].strip()
     return text
+
+
+def find_conflicts(profile: CandidateProfile) -> list[list[Fact]]:
+    """Find jobs and courses with two different titles, employers, dates and so on.
+
+    E.g. the CV says 2019 and the interview says 2020. Code must not pick one: only the
+    person knows which is right. Tasks and skills are not compared, there may be many.
+
+    Args:
+        profile: The facts to check.
+
+    Returns:
+        One list per open question, holding the facts that disagree.
+    """
+    groups: dict[tuple[str, str], list[Fact]] = {}
+    for fact in profile.facts:
+        if fact.entry_id and fact.type in HEADER_TYPES:
+            groups.setdefault((fact.entry_id, fact.type), []).append(fact)
+    return [group for group in groups.values() if len({normalise(f.value) for f in group}) > 1]
 
 
 def check_claims(draft: CVDraft, profile: CandidateProfile) -> list[Verdict]:

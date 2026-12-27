@@ -4,7 +4,18 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { ApiError, getMe, login, shouldRetry, toApiError, tokenStore } from "@/lib/api"
 import { diffRows, diffWords } from "@/lib/diff"
 import { fileName, fileProblem } from "@/lib/format"
-import { emptiedRows, groupRows, hasChanges, newEntry, newRow, toRows, toUpdate } from "@/lib/profile"
+import {
+  emptiedRows,
+  findConflicts,
+  groupRows,
+  hasChanges,
+  joinAll,
+  keepOnly,
+  newEntry,
+  newRow,
+  toRows,
+  toUpdate,
+} from "@/lib/profile"
 import { letterLines, provenLines, summaryLines } from "@/lib/proof"
 import { pollInterval, safeNext } from "@/lib/session"
 import type { CandidateProfile, Change, Claim, CVDocument, Fact, Session } from "@/lib/types"
@@ -144,6 +155,39 @@ describe("profile", () => {
     expect(hasChanges(PROFILE, PROFILE.contact, rows)).toBe(false)
     expect(hasChanges(PROFILE, PROFILE.contact, [...rows, newRow("skill", null)])).toBe(false)
     expect(hasChanges(PROFILE, PROFILE.contact, rows.slice(1))).toBe(true)
+  })
+
+  it("finds two dates for one job, but not many tasks or another spelling", () => {
+    const facts = [
+      fact("f1", "date", "2019 – 2021", "exp1"),
+      fact("f2", "date", "2020", "exp1"),
+      fact("f3", "date", "2015", "exp2"),
+      fact("f4", "title", "Data  Analyst", "exp1"),
+      fact("f5", "title", "data analyst", "exp1"),
+      fact("f6", "achievement", "Made reports", "exp1"),
+      fact("f7", "achievement", "Trained staff", "exp1"),
+      fact("f8", "tool", "SQL"),
+      fact("f9", "tool", "Excel"),
+    ]
+    const conflicts = findConflicts(toRows({ ...PROFILE, facts }))
+    expect(conflicts.map((rows) => rows.map((row) => row.key))).toEqual([["f1", "f2"]])
+    const sameDate = [facts[0], fact("f2", "date", "2019 - 2021", "exp1")]
+    expect(findConflicts(toRows({ ...PROFILE, facts: sameDate }))).toEqual([])
+  })
+
+  it("settles a conflict with one value or with both", () => {
+    const facts = [
+      fact("f1", "title", "Junior Tester", "exp1"),
+      fact("f2", "title", "Tester", "exp1"),
+      fact("f3", "title", "Clerk", "exp2"),
+    ]
+    const rows = toRows({ ...PROFILE, facts })
+    const [conflict] = findConflicts(rows)
+    const chosen = keepOnly(rows, conflict[1])
+    expect(chosen.map((row) => row.value)).toEqual(["Tester", "Clerk"])
+    const joined = joinAll(rows, conflict)
+    expect(joined.map((row) => row.value)).toEqual(["Junior Tester, Tester", "Clerk"])
+    expect([findConflicts(chosen), findConflicts(joined)]).toEqual([[], []])
   })
 
   it("reports a saved fact that was emptied", () => {
