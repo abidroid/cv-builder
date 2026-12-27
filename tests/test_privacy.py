@@ -9,15 +9,18 @@ import httpx
 import pytest
 from langchain_core.language_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage
+from langchain_core.runnables import Runnable, RunnableLambda, RunnableParallel
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from pydantic import SecretStr
 
 from app import observability
+from app.agents.prompt_loader import load_prompt
 from app.config import settings
 from app.db import engine
 from app.graph import Pipeline
-from app.llm import FakeLLM
+from app.llm import FakeLLM, LLMClient
 from app.observability import PrivateFormatter, setup_tracing, shutdown_tracing, trace_config
+from app.schemas.job import JobProfile
 from app.schemas.profile import ExtractedCV
 from tests.builders import JD, NO_CONTACT, make_gaps, make_job, make_plan
 from tests.test_graph_routing import HaikuBySchema
@@ -103,18 +106,36 @@ async def test_a_session_leaves_no_personal_data(
     assert "path-B" in sent
 
 
-async def test_model_calls_keep_tokens_but_no_text(spans: InMemorySpanExporter) -> None:
-    usage = {"input_tokens": 11, "output_tokens": 7, "total_tokens": 18}
-    reply = AIMessage(content=f"Buyer at {SECRET}", usage_metadata=usage)
-    model = GenericFakeChatModel(messages=iter([reply]))
-    await model.ainvoke(f"Read: {CV_TEXT}", config=trace_config(uuid.uuid4(), "A"))
+class StructuredFake(GenericFakeChatModel):
+    """A fake model that answers in the shape `LLMClient` expects."""
+
+    def with_structured_output(self, schema: type, **_: object) -> Runnable:
+        """Run the model inside a chain, as LangChain does."""
+        return RunnableParallel(raw=self) | RunnableLambda(
+            lambda answer: {**answer, "parsed": make_job(), "parsing_error": None}
+        )
+
+
+async def test_model_calls_keep_name_and_tokens_but_no_text(spans: InMemorySpanExporter) -> None:
+    reply = AIMessage(
+        content=f"Buyer at {SECRET}",
+        usage_metadata={"input_tokens": 11, "output_tokens": 7, "total_tokens": 18},
+        response_metadata={"stop_reason": "end_turn"},
+    )
+    client = LLMClient(StructuredFake(messages=iter([reply])), "fake")
+
+    async def step(_: str) -> None:
+        await client.structured(JobProfile, load_prompt("analyst_job"), {"jd": CV_TEXT})
+
+    await RunnableLambda(step).ainvoke("", config=trace_config(uuid.uuid4(), "A"))
     observability._langfuse.flush()
 
-    attributes = [dict(span.attributes) for span in spans.get_finished_spans()]
-    assert attributes
-    assert SECRET not in str(attributes)
-    details = [a.get("langfuse.observation.usage_details") for a in attributes]
-    assert any(detail and "11" in str(detail) for detail in details)
+    finished = spans.get_finished_spans()
+    assert SECRET not in str([dict(span.attributes) for span in finished])
+    usage_key = "langfuse.observation.usage_details"
+    calls = [span for span in finished if "11" in str(span.attributes.get(usage_key))]
+    # The dashboard splits tokens and cost by this name.
+    assert [span.name for span in calls] == ["analyst_job.v1"]
 
 
 def test_database_errors_do_not_quote_values() -> None:

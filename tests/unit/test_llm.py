@@ -39,6 +39,10 @@ class StubChat:
         self.replies = list(replies)
         self.sent: list[list] = []
 
+    def model_copy(self, update: dict) -> "StubChat":
+        """Pretend to copy; the client only changes the name."""
+        return self
+
     def with_structured_output(self, schema: type, **kwargs: object) -> SimpleNamespace:
         """Return an object with the ``ainvoke`` method the client uses."""
 
