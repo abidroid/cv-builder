@@ -90,6 +90,11 @@ _SAYS_FINISHED = re.compile(
 _FINISHED = re.compile(
     r"\b(?:finished|completed|graduated?|earned|obtained|received|passed|got)\b", re.IGNORECASE
 )
+# The opposite mistake: "pursuing a BS" about somebody who finished it (case a02).
+_SAYS_ONGOING = re.compile(
+    r"\b(?:pursuing|(?:currently|now) studying|student (?:at|of|with))\b", re.IGNORECASE
+)
+_ONGOING = re.compile(r"\b(?:studying|pursuing|currently|student)\b", re.IGNORECASE)
 _HAS = re.compile(r"\b(?:have|hold|did)\b", re.IGNORECASE)
 _STUDIED = re.compile(r"\b(?:stud(?:y|ied|ying)|started|dropped|left)\b", re.IGNORECASE)
 _NEGATION = re.compile(r"\b(?:not|never|without)\b|n['\u2019]t\b", re.IGNORECASE)
@@ -199,6 +204,9 @@ def _find_claim_problems(
             "'graduate' or 'completed'."
         )
 
+    if _SAYS_ONGOING.search(claim.text) and any(_may_be_over(fact) for fact in cited):
+        problems.append("The person did not say that they are still studying for the degree.")
+
     invented = {
         "Numbers": sorted(_numbers_in(claim.text) - _numbers_in(source)),
         "Names": [name for name in _names_in(claim.text) if not _is_named(source, name)],
@@ -232,6 +240,11 @@ def _may_be_unfinished(fact: Fact) -> bool:
         return True
     has_it = _HAS.search(fact.quote) and not _STUDIED.search(fact.quote)
     return not (_FINISHED.search(fact.quote) or has_it)
+
+
+def _may_be_over(fact: Fact) -> bool:
+    """Tell whether a degree from the interview was never called still running."""
+    return fact.type == "degree" and fact.source == "interview" and not _ONGOING.search(fact.quote)
 
 
 def _numbers_in(text: str) -> set[str]:

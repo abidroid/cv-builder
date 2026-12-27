@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from app.schemas.profile import CandidateProfile
+from app.schemas.profile import CandidateProfile, Fact
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 
@@ -69,17 +69,34 @@ def load_prompt(name: str, version: int | None = None, directory: Path = PROMPTS
     return Prompt(name=name, version=version, text=path.read_text(encoding="utf-8").strip())
 
 
+def fact_for_prompt(fact: Fact) -> dict[str, str | None]:
+    """Choose what a model sees of one fact.
+
+    Args:
+        fact: The fact.
+
+    Returns:
+        Its type, value and entry_id. A degree from the interview also carries the
+        person's words as ``said``: only they show whether it was finished, and
+        without them the Writer has to guess.
+    """
+    shown = fact.model_dump(include={"type", "value", "entry_id"})
+    if fact.type == "degree" and fact.source == "interview":
+        shown["said"] = fact.quote
+    return shown
+
+
 def facts_for_prompt(profile: CandidateProfile) -> str:
-    """List the facts without contact details, quotes or sources.
+    """List the facts without contact details or sources.
 
     Args:
         profile: The candidate.
 
     Returns:
-        One JSON object per line with id, type, value and entry_id.
+        One JSON object per line: the id and what `fact_for_prompt` shows.
     """
     return "\n".join(
-        json.dumps(fact.model_dump(include={"id", "type", "value", "entry_id"}), ensure_ascii=False)
+        json.dumps({"id": fact.id, **fact_for_prompt(fact)}, ensure_ascii=False)
         for fact in profile.facts
     )
 

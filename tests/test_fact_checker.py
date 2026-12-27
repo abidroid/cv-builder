@@ -88,6 +88,24 @@ def test_finished_degree_may_be_called_finished(said: str) -> None:
     assert degree_verdict("Holds a BA in English.", said) == "supported"
 
 
+def test_finished_degree_is_not_called_ongoing() -> None:
+    """Case a02, second evaluation: "I finished my BS" became "Pursuing a BS"."""
+    assert degree_verdict("Pursuing a BA in English.", "I finished my BA in English") != "supported"
+    assert degree_verdict("Pursuing a BA in English.", "I am studying for a BA") == "supported"
+
+
+async def test_model_sees_what_was_said_about_a_degree() -> None:
+    degree = make_fact(1, "degree", "BA in English").model_copy(
+        update={"quote": "I finished my BA in English", "source": "interview"}
+    )
+    profile = make_profile().model_copy(update={"facts": [degree]})
+    llm = FakeLLM(judge(c1="supported"))
+
+    await check_draft(summary("BA in English.", "f1"), profile, llm)
+
+    assert "I finished my BA in English" in llm.received[0]["claims"]
+
+
 def test_degree_on_the_uploaded_cv_is_not_doubted() -> None:
     assert degree_verdict("BA in English graduate.", "BA in English", "cv_section") == "supported"
 
