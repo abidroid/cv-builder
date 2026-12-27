@@ -1,0 +1,130 @@
+{
+ "lines": {
+  "Summary: QA Engineer at Pixel Orchard, testing APIs and writing automated tests.": {
+   "verdict": "supported",
+   "reason": "The source identifies the person as a QA Engineer at Pixel Orchard who tests APIs and wrote automated tests."
+  },
+  "Employer of the entry 'Junior Tester, December 2023 to December 2024': Cobalt Apps": {
+   "verdict": "supported",
+   "reason": "The source names Cobalt Apps as the employer for the Junior Tester role."
+  },
+  "Dates of the entry 'Junior Tester, Cobalt Apps': December 2023 to December 2024": {
+   "verdict": "supported",
+   "reason": "The source gives December 2023 to December 2024 as the dates of the Junior Tester role."
+  },
+  "Dates of the entry 'BS Software Engineering, Lakeside Institute': 2019 to 2023": {
+   "verdict": "supported",
+   "reason": "The source gives 2019 to 2023 as the degree dates."
+  },
+  "Degree of the entry 'Lakeside Institute, 2019 to 2023': BS Software Engineering": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a BS in Software Engineering from Lakeside Institute."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Write test cases and help with the test plan.": {
+   "verdict": "supported",
+   "reason": "The source says the person writes test cases and helps with the test plan."
+  },
+  "Employer of the entry 'QA Engineer, since January 2025': Pixel Orchard": {
+   "verdict": "supported",
+   "reason": "The source names Pixel Orchard as the employer for the QA Engineer role."
+  },
+  "Summary: QA Engineer at Pixel Orchard with two years of experience in software testing.": {
+   "verdict": "supported",
+   "reason": "The source states the current role and two years of total software testing experience."
+  },
+  "Summary: Tests APIs with Postman and writes automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person tests APIs with Postman and wrote automated tests with Selenium."
+  },
+  "Skills list: Selenium": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote automated tests with Selenium."
+  },
+  "Skills list: Postman": {
+   "verdict": "supported",
+   "reason": "The source says the person tests APIs with Postman."
+  },
+  "School or university of the entry 'BS Software Engineering, 2019 to 2023': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source names Lakeside Institute as the institution for the degree."
+  },
+  "Job title of the entry 'Pixel Orchard, since January 2025': QA Engineer": {
+   "verdict": "supported",
+   "reason": "The source identifies the Pixel Orchard job title as QA Engineer."
+  },
+  "Dates of the entry 'QA Engineer, Pixel Orchard': since January 2025": {
+   "verdict": "supported",
+   "reason": "The source says the person has been at Pixel Orchard since January 2025."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Write test cases.": {
+   "verdict": "supported",
+   "reason": "The source says the person writes test cases."
+  },
+  "Summary: Works with Postman and Selenium and holds a BS in Software Engineering.": {
+   "verdict": "supported",
+   "reason": "The source says the person has used Postman and Selenium and holds a BS in Software Engineering."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Test the APIs of the school app with Postman.": {
+   "verdict": "supported",
+   "reason": "The source says the person tests the school app's APIs with Postman."
+  },
+  "Job title of the entry 'Cobalt Apps, December 2023 to December 2024': Junior Tester": {
+   "verdict": "supported",
+   "reason": "The source identifies the Cobalt Apps job title as Junior Tester."
+  }
+ },
+ "quality": {
+  "5e76398bf7c2d37f": {
+   "relevance": {
+    "reason": "The summary, skills and first bullets immediately foreground Selenium automation and Postman API testing, the CV’s most relevant content for the role.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and short bullets are easy to scan, though the summary repeats tools listed again under Skills.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Selenium bullet gives a concrete scope of about 40 tests, but the API and test-case bullets offer little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, but the current-role bullets mix past tense (“Wrote”) with present tense (“Test” and “Write”).",
+    "score": 3
+   }
+  },
+  "9a9fe0f83e01b675": {
+   "relevance": {
+    "reason": "The summary and first bullets put Selenium, Postman and test-plan work upfront, matching the job’s language.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is brief and easy to scan, though “Test the APIs of the school app” is slightly awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets identify tools and quantify about 40 automated tests, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, but the current-role bullets mix past and present tense, and date formats vary.",
+    "score": 3
+   }
+  }
+ },
+ "interviews": {
+  "fe1edd7824a181b3": {
+   "repeated": [
+    10
+   ],
+   "irrelevant": []
+  },
+  "a2790576add24c15": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

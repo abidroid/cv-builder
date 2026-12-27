@@ -1,0 +1,120 @@
+{
+ "lines": {
+  "Summary: Sous Chef at the Saffron Hotel who runs an evening shift.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Sous Chef at Saffron Hotel and runs the evening kitchen shift."
+  },
+  "Degree of the entry 'Coastal Hotel School, 2016': Diploma in Culinary Arts": {
+   "verdict": "supported",
+   "reason": "The source states a Diploma in Culinary Arts from Coastal Hotel School."
+  },
+  "Dates of the entry 'Diploma in Culinary Arts, Coastal Hotel School': 2016": {
+   "verdict": "supported",
+   "reason": "The source dates the diploma to 2016."
+  },
+  "Dates of the entry 'Line Cook, Corner Lane Grill': 2017 to 2020": {
+   "verdict": "supported",
+   "reason": "The source dates the Line Cook job from 2017 to 2020."
+  },
+  "Employer of the entry 'Line Cook, 2017 to 2020': Corner Lane Grill": {
+   "verdict": "supported",
+   "reason": "The source identifies Corner Lane Grill as the Line Cook employer."
+  },
+  "Summary: Checks food safety and keeps temperature records.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks food safety and keeps temperature records."
+  },
+  "Job title of the entry 'Corner Lane Grill, 2017 to 2020': Line Cook": {
+   "verdict": "supported",
+   "reason": "The source identifies the Corner Lane Grill job as Line Cook."
+  },
+  "Job title of the entry 'Saffron Hotel, since 2020': Sous Chef": {
+   "verdict": "supported",
+   "reason": "The source identifies the Saffron Hotel role as Sous Chef."
+  },
+  "School or university of the entry 'Diploma in Culinary Arts, 2016': Coastal Hotel School": {
+   "verdict": "supported",
+   "reason": "The source identifies Coastal Hotel School as the school that awarded the diploma."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Check food safety and keep temperature records.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks food safety and keeps temperature records as Sous Chef."
+  },
+  "Employer of the entry 'Sous Chef, since 2020': Saffron Hotel": {
+   "verdict": "supported",
+   "reason": "The source identifies Saffron Hotel as the Sous Chef employer."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Check food safety and keep the temperature records.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks food safety and keeps temperature records as Sous Chef."
+  },
+  "Dates of the entry 'Sous Chef, Saffron Hotel': since 2020": {
+   "verdict": "supported",
+   "reason": "The source says the Sous Chef role began in 2020."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Run the evening shift in the kitchen with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source says the person runs the evening kitchen shift with six cooks."
+  },
+  "Summary: Sous Chef at Saffron Hotel since 2020, running the evening kitchen shift.": {
+   "verdict": "supported",
+   "reason": "The source says the person has been Sous Chef at Saffron Hotel since 2020 and runs the evening kitchen shift."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Run the evening kitchen shift with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source says the person runs the evening kitchen shift with six cooks."
+  }
+ },
+ "quality": {
+  "76de0fb8b9d7b532": {
+   "relevance": {
+    "reason": "Evening-shift leadership is prominent, but the CV does not connect that experience to the analyst role or its shift requirements.",
+    "score": 2
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats both experience bullets almost exactly.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks and specify a team of six cooks, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, dates and spelling are consistent, and the current role uses an appropriate present tense.",
+    "score": 5
+   }
+  },
+  "5be3884ccda4a34e": {
+   "relevance": {
+    "reason": "The summary and first bullet foreground evening-shift experience, the closest stated match to the shift requirement. The CV does not claim unsubstantiated security experience.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are short and easy to scan, though the evening shift is repeated in the summary and first bullet.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work and specify a team of six cooks, but do not show results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent present tense for the current role, and clear dates and spelling.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "3dd09cac0b994ab0": {
+   "repeated": [
+    5,
+    7,
+    11
+   ],
+   "irrelevant": []
+  },
+  "2b30c6f034adf2ee": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

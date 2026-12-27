@@ -1,0 +1,114 @@
+{
+ "lines": {
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Check website traffic in Google Analytics every week.": {
+   "verdict": "supported",
+   "reason": "The source says the person checks website traffic in Google Analytics every week."
+  },
+  "Skills list: Mailchimp": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Mailchimp to send newsletters."
+  },
+  "Skills list: Google Analytics": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Google Analytics to check website traffic."
+  },
+  "Job title of the entry 'Riverbank Media, June 2021 to April 2022': Marketing Intern": {
+   "verdict": "supported",
+   "reason": "The source identifies the Riverbank Media role as Marketing Intern."
+  },
+  "Dates of the entry 'BBA in Marketing, Hillview College': 2017 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives the BBA dates as 2017 to 2021."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Urdu."
+  },
+  "Degree of the entry 'Hillview College, 2017 to 2021': BBA in Marketing": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a BBA in Marketing from Hillview College."
+  },
+  "Employer of the entry 'Marketing Intern, June 2021 to April 2022': Riverbank Media": {
+   "verdict": "supported",
+   "reason": "The source identifies Riverbank Media as the employer for the internship."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source states the newsletter frequency, approximate audience size and use of Mailchimp."
+  },
+  "Summary: Holds a BBA in Marketing from Hillview College and previously worked as a Marketing Intern at Riverbank Media.": {
+   "verdict": "supported",
+   "reason": "The source states both the degree and the prior internship at Riverbank Media."
+  },
+  "Bullet under 'Marketing Intern, Riverbank Media': Wrote social media posts for four clients.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote social media posts for four clients as an intern."
+  },
+  "Employer of the entry 'Digital Marketing Officer, since May 2022': Lemon Tree Clothing": {
+   "verdict": "supported",
+   "reason": "The source identifies Lemon Tree Clothing as the employer for the Digital Marketing Officer role."
+  },
+  "Skills list: Canva": {
+   "verdict": "supported",
+   "reason": "The source says the person makes simple banners in Canva."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks English."
+  },
+  "Dates of the entry 'Digital Marketing Officer, Lemon Tree Clothing': since May 2022": {
+   "verdict": "supported",
+   "reason": "The source says the person has worked in the role since May 2022."
+  },
+  "Job title of the entry 'Lemon Tree Clothing, since May 2022': Digital Marketing Officer": {
+   "verdict": "supported",
+   "reason": "The source identifies the Lemon Tree Clothing role as Digital Marketing Officer."
+  },
+  "Skills list: Google Ads": {
+   "verdict": "supported",
+   "reason": "The source says the person plans and runs Google Ads campaigns."
+  },
+  "Dates of the entry 'Marketing Intern, Riverbank Media': June 2021 to April 2022": {
+   "verdict": "supported",
+   "reason": "The source gives the internship dates as June 2021 to April 2022."
+  },
+  "Summary: Digital Marketing Officer at Lemon Tree Clothing, working with Google Ads, Mailchimp and Google Analytics.": {
+   "verdict": "supported",
+   "reason": "The source identifies the current role and describes work using all three tools."
+  },
+  "School or university of the entry 'BBA in Marketing, 2017 to 2021': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the institution that awarded the BBA."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source states that the person plans and runs Google Ads campaigns with a monthly budget of 150,000 rupees."
+  }
+ },
+ "quality": {
+  "d5dd890d3d58caa4": {
+   "relevance": {
+    "reason": "The summary and first bullets immediately foreground Google Ads, Mailchimp and Google Analytics; Canva also appears in skills.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The headings and bullets are easy to scan, though the summary repeats the education and internship details listed below.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets specify a 150,000-rupee ad budget, an 8,000-subscriber newsletter and the tools used, but do not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, clear dates and appropriate present and past tenses for its roles.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "843ee5d888a2f255": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

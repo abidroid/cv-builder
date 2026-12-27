@@ -1,0 +1,148 @@
+{
+ "lines": {
+  "Job title of the entry 'Cedar Logistics, since 2021': Warehouse Shift Lead": {
+   "verdict": "supported",
+   "reason": "The source gives the title as Warehouse Shift Lead."
+  },
+  "Summary: Holds a forklift licence.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Employer of the entry 'Warehouse Shift Lead, since 2021': Cedar Logistics": {
+   "verdict": "supported",
+   "reason": "The source names Cedar Logistics as the employer."
+  },
+  "Summary: Warehouse Shift Lead at Cedar Logistics.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Warehouse Shift Lead at Cedar Logistics."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Work as Warehouse Shift Lead on a shift of seven people.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Warehouse Shift Lead and that seven people work on the shift."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Warehouse Shift Lead on a shift of seven people.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Warehouse Shift Lead and that seven people work on the shift."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source says stock numbers are recorded in Excel."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Carried out the inventory count every month.": {
+   "verdict": "supported",
+   "reason": "The source says the person does the inventory count every month."
+  },
+  "Summary: Warehouse Shift Lead on a seven-person shift, carrying out the monthly inventory count.": {
+   "verdict": "supported",
+   "reason": "The source describes the seven-person shift and the monthly inventory count."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Record stock numbers in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says stock numbers are written in Excel."
+  },
+  "Dates of the entry 'Warehouse Worker, Meadow Foods': 2018 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives the Meadow Foods dates as 2018 to 2021."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Perform the inventory count every month.": {
+   "verdict": "supported",
+   "reason": "The source says the person does the inventory count every month."
+  },
+  "Employer of the entry 'Warehouse Worker, 2018 to 2021': Meadow Foods": {
+   "verdict": "supported",
+   "reason": "The source names Meadow Foods as the Warehouse Worker employer."
+  },
+  "Summary: Leads a shift of seven people and carries out the monthly inventory count.": {
+   "verdict": "supported",
+   "reason": "The source describes the person as shift lead on a shift of seven people and says they do the monthly inventory count."
+  },
+  "Certificate: forklift licence": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Job title of the entry 'Meadow Foods, 2018 to 2021': Warehouse Worker": {
+   "verdict": "supported",
+   "reason": "The source gives the Meadow Foods title as Warehouse Worker."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Supervised a shift of seven people.": {
+   "verdict": "supported",
+   "reason": "Supervising the shift follows from the stated shift lead role and seven-person shift."
+  },
+  "Dates of the entry 'Warehouse Shift Lead, Cedar Logistics': since 2021": {
+   "verdict": "supported",
+   "reason": "The source says the Cedar Logistics role began in 2021."
+  },
+  "Summary: Warehouse Shift Lead at Cedar Logistics since 2021, with earlier work as a Warehouse Worker at Meadow Foods.": {
+   "verdict": "supported",
+   "reason": "The source gives the Cedar Logistics role since 2021 and the earlier Warehouse Worker role at Meadow Foods."
+  }
+ },
+ "quality": {
+  "bac2c34f2822d104": {
+   "relevance": {
+    "reason": "The summary puts warehouse leadership, monthly inventory counts and the forklift licence up front. Repetition in the first bullets takes space that could be used to distinguish the experience more clearly.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary and first two bullets repeat the seven-person shift and monthly inventory count.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets give a team size and count frequency, but say little about actions beyond carrying out counts or what resulted.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and layout are professional, though the current role mixes present-tense wording with the past-tense “Carried out.”",
+    "score": 3
+   }
+  },
+  "348544a3b801d48d": {
+   "relevance": {
+    "reason": "The summary immediately highlights warehouse leadership, team size, inventory counts and a forklift licence; the first bullets reinforce the supervisory and stock-control experience.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the first two bullets repeat the summary almost exactly.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets give concrete scope and frequency—a team of seven and monthly counts—but do not describe outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, but the current role uses past tense in its bullets and present tense in the summary; date and capitalisation styles also vary.",
+    "score": 3
+   }
+  },
+  "663cac87beeb94d1": {
+   "relevance": {
+    "reason": "The summary and first bullets put the shift-lead role, forklift licence, seven-person shift and inventory work near the top. The first bullet could make the leadership responsibilities clearer.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is short and easy to scan, but the shift-lead title and forklift licence are repeated, and the first bullet is awkwardly phrased.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets give useful details, including a seven-person shift, monthly counts and Excel, but they describe tasks without showing outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and present tense are consistent, though the lowercase certification entry is a small formatting inconsistency.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "fbac1329fd024a9b": {
+   "repeated": [
+    8
+   ],
+   "irrelevant": []
+  },
+  "d65c7b9e754b8166": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

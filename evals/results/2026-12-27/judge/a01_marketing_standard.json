@@ -1,0 +1,158 @@
+{
+ "lines": {
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Check website traffic in Google Analytics every week.": {
+   "verdict": "supported",
+   "reason": "The source says they check website traffic in Google Analytics every week."
+  },
+  "Summary: Plans and runs Google Ads campaigns and sends Mailchimp newsletters, and checks website traffic in Google Analytics.": {
+   "verdict": "supported",
+   "reason": "The source describes all three activities at Lemon Tree Clothing."
+  },
+  "Skills list: Mailchimp": {
+   "verdict": "supported",
+   "reason": "The source says they use Mailchimp to send newsletters."
+  },
+  "Skills list: Google Analytics": {
+   "verdict": "supported",
+   "reason": "The source says they use Google Analytics to check website traffic."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Make simple banners in Canva.": {
+   "verdict": "supported",
+   "reason": "The source says they make simple banners in Canva."
+  },
+  "Job title of the entry 'Riverbank Media, June 2021 to April 2022': Marketing Intern": {
+   "verdict": "supported",
+   "reason": "The source identifies their Riverbank Media role as Marketing Intern."
+  },
+  "Dates of the entry 'BBA in Marketing, Hillview College': 2017 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives the BBA dates as 2017 to 2021."
+  },
+  "Degree of the entry 'Hillview College, 2017 to 2021': BBA in Marketing": {
+   "verdict": "supported",
+   "reason": "The source says they have a BBA in Marketing from Hillview College."
+  },
+  "Summary: Digital Marketing Officer at Lemon Tree Clothing since May 2022.": {
+   "verdict": "supported",
+   "reason": "The source says they have been a Digital Marketing Officer at Lemon Tree Clothing since May 2022."
+  },
+  "Employer of the entry 'Marketing Intern, June 2021 to April 2022': Riverbank Media": {
+   "verdict": "supported",
+   "reason": "The source names Riverbank Media as their internship employer."
+  },
+  "Summary: Plans and runs Google Ads campaigns and sends newsletters with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns and send newsletters with Mailchimp."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source states this newsletter frequency, approximate subscriber count and tool."
+  },
+  "Summary: Holds a BBA in Marketing from Hillview College.": {
+   "verdict": "supported",
+   "reason": "The source says they have a BBA in Marketing from Hillview College."
+  },
+  "Bullet under 'Marketing Intern, Riverbank Media': Wrote social media posts for four clients.": {
+   "verdict": "supported",
+   "reason": "The source says they wrote social media posts for four clients as an intern."
+  },
+  "Employer of the entry 'Digital Marketing Officer, since May 2022': Lemon Tree Clothing": {
+   "verdict": "supported",
+   "reason": "The source names Lemon Tree Clothing as their Digital Marketing Officer employer."
+  },
+  "Skills list: Canva": {
+   "verdict": "supported",
+   "reason": "The source says they use Canva to make simple banners."
+  },
+  "Dates of the entry 'Digital Marketing Officer, Lemon Tree Clothing': since May 2022": {
+   "verdict": "supported",
+   "reason": "The source says the Lemon Tree Clothing role began in May 2022."
+  },
+  "Job title of the entry 'Lemon Tree Clothing, since May 2022': Digital Marketing Officer": {
+   "verdict": "supported",
+   "reason": "The source gives their Lemon Tree Clothing title as Digital Marketing Officer."
+  },
+  "Skills list: Google Ads": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns."
+  },
+  "Dates of the entry 'Marketing Intern, Riverbank Media': June 2021 to April 2022": {
+   "verdict": "supported",
+   "reason": "The source gives the Riverbank Media internship dates as June 2021 to April 2022."
+  },
+  "School or university of the entry 'BBA in Marketing, 2017 to 2021': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the institution for their BBA."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns with a monthly budget of 150,000 rupees."
+  }
+ },
+ "quality": {
+  "0a614d9ddc69502d": {
+   "relevance": {
+    "reason": "The summary and first experience bullets foreground Google Ads, Mailchimp newsletters and Google Analytics, while Canva appears in the skills list. The less directly relevant internship follows the main role.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats much of the first three experience bullets.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Google Ads budget and newsletter audience give useful scope, and the bullets name the tools used. They do not describe campaign or newsletter results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent present and past tense, and clear dates throughout.",
+    "score": 5
+   }
+  },
+  "cde456fbfdda0041": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground Google Ads, Mailchimp and Google Analytics, with Canva also listed in the experience and skills sections.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The headings and short bullets are easy to scan, though the summary repeats several details from the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Google Ads budget and newsletter audience give useful scope, but the bullets do not describe campaign outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, clear dates and consistent present and past tenses for current and previous roles.",
+    "score": 5
+   }
+  },
+  "ba210511a240ec87": {
+   "relevance": {
+    "reason": "The summary, skills and first experience bullets immediately highlight Google Ads, Mailchimp and digital marketing experience, with Google Analytics and Canva also easy to find.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats the Google Ads and newsletter details in the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets give useful scope, including the ad budget and newsletter audience, but do not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent present tense for the current role, and clear dates.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "a56f731c9d8d3151": {
+   "repeated": [],
+   "irrelevant": []
+  },
+  "0aa5cde2302188c0": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

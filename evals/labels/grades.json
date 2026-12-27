@@ -1,0 +1,74 @@
+{
+  "L01": {
+    "relevance": 4,
+    "clarity": 3,
+    "impact": 3,
+    "professionalism": 3
+  },
+  "L02": {
+    "relevance": 4,
+    "clarity": 4,
+    "impact": 4,
+    "professionalism": 4
+  },
+  "L03": {
+    "relevance": 2,
+    "clarity": 3,
+    "impact": 2,
+    "professionalism": 3
+  },
+  "L04": {
+    "relevance": 2,
+    "clarity": 3,
+    "impact": 3,
+    "professionalism": 3
+  },
+  "L05": {
+    "relevance": 4,
+    "clarity": 3,
+    "impact": 3,
+    "professionalism": 4
+  },
+  "L06": {
+    "relevance": 4,
+    "clarity": 4,
+    "impact": 3,
+    "professionalism": 3
+  },
+  "L07": {
+    "relevance": 4,
+    "clarity": 4,
+    "impact": 4,
+    "professionalism": 4
+  },
+  "L08": {
+    "relevance": 3,
+    "clarity": 4,
+    "impact": 3,
+    "professionalism": 3
+  },
+  "L09": {
+    "relevance": 4,
+    "clarity": 4,
+    "impact": 3,
+    "professionalism": 3
+  },
+  "L10": {
+    "relevance": 1,
+    "clarity": 1,
+    "impact": 1,
+    "professionalism": 1
+  },
+  "L11": {
+    "relevance": 1,
+    "clarity": 1,
+    "impact": 1,
+    "professionalism": 1
+  },
+  "L12": {
+    "relevance": 3,
+    "clarity": 3,
+    "impact": 3,
+    "professionalism": 3
+  }
+}

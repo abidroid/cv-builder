@@ -1,0 +1,157 @@
+{
+ "lines": {
+  "Employer of the entry 'Content Marketing Specialist, April 2022 - Present': Juniper Media": {
+   "verdict": "supported",
+   "reason": "The source names Juniper Media as the employer for this role."
+  },
+  "Degree of the entry 'Garden City University, 2016 - 2020': Bachelor of Arts, English Literature": {
+   "verdict": "supported",
+   "reason": "The source lists this degree at Garden City University."
+  },
+  "Summary: Content Marketing Specialist who plans and writes content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source gives this title and says she plans and writes content for software companies."
+  },
+  "Summary: Skilled in Content Strategy, SEO and Copywriting.": {
+   "verdict": "supported",
+   "reason": "The source lists Content Strategy, SEO and Copywriting as top skills."
+  },
+  "Skills list: Content Strategy": {
+   "verdict": "supported",
+   "reason": "The source lists Content Strategy as a top skill."
+  },
+  "School or university of the entry 'Bachelor of Arts, English Literature': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University for this degree."
+  },
+  "Degree of the entry 'Garden City University': Bachelor of Arts, English Literature": {
+   "verdict": "supported",
+   "reason": "The source lists a Bachelor of Arts in English Literature at Garden City University."
+  },
+  "Summary: Content marketing specialist who plans and writes content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source gives this title and says she plans and writes content for software companies."
+  },
+  "Dates of the entry 'Bachelor of Arts, English Literature, Garden City University': 2016 - 2020": {
+   "verdict": "supported",
+   "reason": "The source gives 2016–2020 as the dates for this degree."
+  },
+  "Summary: Experienced in content strategy, SEO and copywriting.": {
+   "verdict": "supported",
+   "reason": "The source lists content strategy, SEO and copywriting as top skills."
+  },
+  "Language: English (Professional Working)": {
+   "verdict": "supported",
+   "reason": "The source lists English at Professional Working proficiency."
+  },
+  "Dates of the entry 'Content Marketing Specialist, Juniper Media': April 2022 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives April 2022 to Present as the dates for this role."
+  },
+  "Skills list: Copywriting": {
+   "verdict": "supported",
+   "reason": "The source lists Copywriting as a top skill."
+  },
+  "Job title of the entry 'Juniper Media, April 2022 - Present': Content Marketing Specialist": {
+   "verdict": "supported",
+   "reason": "The source gives Content Marketing Specialist as the Juniper Media job title."
+  },
+  "Dates of the entry 'Copywriter, Pine Street Agency': June 2020 - March 2022": {
+   "verdict": "supported",
+   "reason": "The source gives June 2020 to March 2022 as the dates for this role."
+  },
+  "Job title of the entry 'Pine Street Agency, June 2020 - March 2022': Copywriter": {
+   "verdict": "supported",
+   "reason": "The source gives Copywriter as the Pine Street Agency job title."
+  },
+  "School or university of the entry 'Bachelor of Arts, English Literature, 2016 - 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University for this degree and period."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Plan the blog calendar and write two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source states these responsibilities under the Juniper Media role."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Work with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source states this responsibility under the Juniper Media role."
+  },
+  "Skills list: SEO": {
+   "verdict": "supported",
+   "reason": "The source lists SEO as a top skill."
+  },
+  "Certificate: Digital Marketing Basics": {
+   "verdict": "supported",
+   "reason": "The source lists Digital Marketing Basics as a certification."
+  },
+  "Employer of the entry 'Copywriter, June 2020 - March 2022': Pine Street Agency": {
+   "verdict": "supported",
+   "reason": "The source names Pine Street Agency as the employer for this role."
+  },
+  "Language: Urdu (Native or Bilingual)": {
+   "verdict": "supported",
+   "reason": "The source lists Urdu at Native or Bilingual proficiency."
+  },
+  "Bullet under 'Copywriter, Pine Street Agency': Wrote website copy for small business clients.": {
+   "verdict": "supported",
+   "reason": "The source states this responsibility under the Pine Street Agency role."
+  }
+ },
+ "quality": {
+  "98ddf964b42a8d7d": {
+   "relevance": {
+    "reason": "The summary leads with content marketing for software companies, but the experience and skills presented focus on marketing rather than the data engineering role.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The experience bullets are short and easy to scan, though the summary repeats the skills list.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including two articles a week, but give few details about its outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and appropriate tenses for current and past roles.",
+    "score": 5
+   }
+  },
+  "b62588aab1f54728": {
+   "relevance": {
+    "reason": "The summary, skills and experience focus on content marketing, with no content connecting the CV to data engineering.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The bullets are short and easy to scan, though the summary repeats skills listed later.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The CV describes concrete work, including two articles a week, but gives few details about results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent dates and appropriate tenses throughout.",
+    "score": 5
+   }
+  },
+  "21e01e4f9609a1ab": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground content marketing; no job-related material is evident to prioritize, so the score does not penalize missing qualifications.",
+    "score": 3
+   },
+   "clarity": {
+    "reason": "The summary and bullets are short, direct and easy to scan.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including two articles a week, but give little detail about results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and appropriate tenses for current and past roles.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

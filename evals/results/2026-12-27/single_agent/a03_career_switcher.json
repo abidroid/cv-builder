@@ -1,0 +1,361 @@
+{
+ "case_id": "a03_career_switcher",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Zoya Khalid",
+   "email": "zoya.khalid@example.com",
+   "phone": "+92 300 0000103",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Cashier",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Cashier"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Harbour Bank, Clifton branch",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Harbour Bank, Clifton branch"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since March 2021",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since March 2021"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Serve around 70 customers a day at the counter",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I serve around 70 customers a day at the counter."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Show older customers how to use the mobile banking app",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I show older customers how to use the mobile banking app."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Handle complaints at the counter and pass difficult ones to the branch manager",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I handle complaints at the counter and pass difficult ones to the branch manager."
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Trained two new cashiers in 2024",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I trained two new cashiers in 2024."
+   },
+   {
+    "id": "f8",
+    "type": "degree",
+    "value": "BA in English",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "BA in English"
+   },
+   {
+    "id": "f9",
+    "type": "institution",
+    "value": "Garden City University",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Garden City University"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "2016 to 2020",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from 2016 to 2020"
+   },
+   {
+    "id": "f11",
+    "type": "language",
+    "value": "English",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I speak English"
+   },
+   {
+    "id": "f12",
+    "type": "language",
+    "value": "Urdu",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Urdu"
+   },
+   {
+    "id": "f13",
+    "type": "language",
+    "value": "Sindhi",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "Sindhi"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Cashier at Harbour Bank, Clifton branch, serving customers at the counter since March 2021.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Holds a BA in English and speaks English, Urdu and Sindhi.",
+    "fact_ids": [
+     "f8",
+     "f11",
+     "f12",
+     "f13"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Served around 70 customers a day at the counter.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Showed older customers how to use the mobile banking app.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Handled complaints at the counter and passed difficult ones to the branch manager.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Trained two new cashiers in 2024.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Zoya Khalid",
+   "email": "zoya.khalid@example.com",
+   "phone": "+92 300 0000103",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Cashier at Harbour Bank, Clifton branch, serving customers at the counter since March 2021. Holds a BA in English and speaks English, Urdu and Sindhi.",
+  "experience": [
+   {
+    "employer": "Harbour Bank, Clifton branch",
+    "title": "Cashier",
+    "dates": "since March 2021",
+    "bullets": [
+     "Served around 70 customers a day at the counter.",
+     "Showed older customers how to use the mobile banking app.",
+     "Handled complaints at the counter and passed difficult ones to the branch manager.",
+     "Trained two new cashiers in 2024."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BA in English",
+    "institution": "Garden City University",
+    "dates": "2016 to 2020",
+    "details": []
+   }
+  ],
+  "skills": [],
+  "certifications": [],
+  "languages": [
+   "English",
+   "Urdu",
+   "Sindhi"
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "projects",
+   "skills",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Please tell me about your current job: employer, job title, and dates. What do you do with customers there?",
+   "answer": "I have been a Cashier at Harbour Bank, Clifton branch, since March 2021. I serve around 70 customers a day at the counter. I show older customers how to use the mobile banking app. I handle complaints at the counter and pass difficult ones to the branch manager.",
+   "told": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "question": "How do you use English at work or in your studies, spoken and written? Please give one example.",
+   "answer": "I trained two new cashiers in 2024. I studied for a BA in English at Garden City University from 2016 to 2020. I speak English, Urdu and Sindhi.",
+   "told": [
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "question": "Have you used a CRM such as HubSpot or Salesforce, or worked with payroll or software products? What did you do?",
+   "answer": "I have never worked with a CRM or in a software company. I have never worked with payroll.",
+   "told": [
+    6,
+    7
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12498,
+   "tokens_out": 489,
+   "latency_ms": 3340.1226000860333,
+   "cache_read": 0,
+   "cache_write": 12494
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13197,
+   "tokens_out": 570,
+   "latency_ms": 3517.3353001009673,
+   "cache_read": 12494,
+   "cache_write": 701
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13954,
+   "tokens_out": 596,
+   "latency_ms": 3475.7025002036244,
+   "cache_read": 13195,
+   "cache_write": 757
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14667,
+   "tokens_out": 433,
+   "latency_ms": 2692.471700021997,
+   "cache_read": 13952,
+   "cache_write": 713
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15181,
+   "tokens_out": 496,
+   "latency_ms": 3030.2552999928594,
+   "cache_read": 14665,
+   "cache_write": 514
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 964,
+   "tokens_out": 21,
+   "latency_ms": 835.5689998716116,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 969,
+   "tokens_out": 21,
+   "latency_ms": 770.1600999571383,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 991,
+   "tokens_out": 18,
+   "latency_ms": 818.6170000117272,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 16.056029599858448
+}

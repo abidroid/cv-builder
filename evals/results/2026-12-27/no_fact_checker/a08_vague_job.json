@@ -1,0 +1,760 @@
+{
+ "case_id": "a08_vague_job",
+ "config": "no_fact_checker",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Sadia Noor",
+   "email": "sadia.noor@example.com",
+   "phone": "+92 300 0000108",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Sunrise Day Care",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Sunrise Day Care"
+   },
+   {
+    "id": "f2",
+    "type": "date",
+    "value": "2023 to 2025",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "from 2023 to 2025"
+   },
+   {
+    "id": "f3",
+    "type": "achievement",
+    "value": "looked after children",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I looked after children at the Sunrise Day Care"
+   },
+   {
+    "id": "f4",
+    "type": "title",
+    "value": "Child Care Assistant",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "My title at Sunrise Day Care was Child Care Assistant."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "prepared snacks",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "I prepared snacks"
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "read stories",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "read stories"
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "tidied the play room",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "tidied the play room"
+   },
+   {
+    "id": "f8",
+    "type": "metric",
+    "value": "about 15 children aged two to four in my group",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "about 15 children aged two to four in my group"
+   },
+   {
+    "id": "f9",
+    "type": "institution",
+    "value": "secondary school",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q6",
+    "quote": "I finished secondary school in 2021"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "2021",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q6",
+    "quote": "I finished secondary school in 2021"
+   },
+   {
+    "id": "f11",
+    "type": "certification",
+    "value": "two-day first aid course for children",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q7",
+    "quote": "I took a two-day first aid course for children in 2023."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Child Care Assistant at Sunrise Day Care who looked after children.",
+    "fact_ids": [
+     "f1",
+     "f3",
+     "f4"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Read stories to children and tidied the play room.",
+    "fact_ids": [
+     "f6",
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Completed a two-day first aid course for children.",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Looked after a group of about 15 children aged two to four.",
+      "fact_ids": [
+       "f3",
+       "f8"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Read stories to the children.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Tidied the play room.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c7",
+      "text": "Prepared snacks for the children.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "certifications"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Child Care Assistant at Sunrise Day Care who looked after children.",
+    "fact_ids": [
+     "f1",
+     "f3",
+     "f4"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Read stories to children and tidied the play room.",
+    "fact_ids": [
+     "f6",
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Completed a two-day first aid course for children.",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Looked after a group of about 15 children aged two to four.",
+      "fact_ids": [
+       "f3",
+       "f8"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Read stories to the children.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Tidied the play room.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c7",
+      "text": "Prepared snacks for the children.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "certifications"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Sadia Noor",
+   "email": "sadia.noor@example.com",
+   "phone": "+92 300 0000108",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Child Care Assistant at Sunrise Day Care who looked after children. Read stories to children and tidied the play room. Completed a two-day first aid course for children.",
+  "experience": [
+   {
+    "employer": "Sunrise Day Care",
+    "title": "Child Care Assistant",
+    "dates": "2023 to 2025",
+    "bullets": [
+     "Looked after a group of about 15 children aged two to four.",
+     "Read stories to the children.",
+     "Tidied the play room.",
+     "Prepared snacks for the children."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "",
+    "institution": "secondary school",
+    "dates": "2021",
+    "details": []
+   }
+  ],
+  "skills": [],
+  "certifications": [
+   "two-day first aid course for children"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "certifications",
+   "projects",
+   "skills",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I looked after children at the Sunrise Day Care from 2023 to 2025.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "What was your job title at Sunrise Day Care? What were your main tasks there?",
+   "answer": "My title at Sunrise Day Care was Child Care Assistant.",
+   "told": [
+    2
+   ]
+  },
+  {
+   "question": "What were your main tasks as a Child Care Assistant at Sunrise Day Care?",
+   "answer": "I prepared snacks, read stories and tidied the play room.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "What did you do before that? Please list earlier jobs, internships, volunteering or larger projects, each with the employer, your title, the dates and what you did.",
+   "answer": "There were about 15 children aged two to four in my group.",
+   "told": [
+    3
+   ]
+  },
+  {
+   "question": "Did you have any jobs, internships or volunteering before Sunrise Day Care? If so, what was the employer, your title and the dates?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "What did you study? Please give the degree or certificate, the school or university, and the years.",
+   "answer": "I finished secondary school in 2021.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "Which secondary school did you attend? Did you study anything after that, such as a course or certificate?",
+   "answer": "I took a two-day first aid course for children in 2023.",
+   "told": [
+    5
+   ]
+  },
+  {
+   "question": "Have you ever helped teachers during the day, for example in a school or kindergarten? What did you do to help them?",
+   "answer": "I looked after children at the Sunrise Day Care from 2023 to 2025.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "What did you do to help the teachers or lead caregivers during the day? For example, did you help with lessons, activities or getting the children ready?",
+   "answer": "I prepared snacks, read stories and tidied the play room.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "Have you played with children before? What games or activities did you do with them, and where?",
+   "answer": "I looked after children at the Sunrise Day Care from 2023 to 2025.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "What games or activities did you do with the children, for example outdoors or indoors?",
+   "answer": "I prepared snacks, read stories and tidied the play room.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "Did you play any games or do activities with the children, such as outdoors or indoors? What did you play?",
+   "answer": "I prepared snacks, read stories and tidied the play room.",
+   "told": [
+    4
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2042,
+   "tokens_out": 231,
+   "latency_ms": 2175.4904000554234,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1108,
+   "tokens_out": 189,
+   "latency_ms": 2509.3565999995917,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 787,
+   "tokens_out": 14,
+   "latency_ms": 943.5086001176387,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2874,
+   "tokens_out": 201,
+   "latency_ms": 1960.2165999822319,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 772,
+   "tokens_out": 14,
+   "latency_ms": 802.7870999649167,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2978,
+   "tokens_out": 122,
+   "latency_ms": 1732.721900101751,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 772,
+   "tokens_out": 14,
+   "latency_ms": 1041.743999812752,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3018,
+   "tokens_out": 158,
+   "latency_ms": 1796.26279999502,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 788,
+   "tokens_out": 14,
+   "latency_ms": 909.0936998836696,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3125,
+   "tokens_out": 555,
+   "latency_ms": 5108.0424000974745,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 774,
+   "tokens_out": 14,
+   "latency_ms": 837.8860999364406,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3153,
+   "tokens_out": 71,
+   "latency_ms": 1841.4948999416083,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 762,
+   "tokens_out": 14,
+   "latency_ms": 922.1753999590874,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3130,
+   "tokens_out": 150,
+   "latency_ms": 1872.9745000600815,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 771,
+   "tokens_out": 14,
+   "latency_ms": 934.3789999838918,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3210,
+   "tokens_out": 88,
+   "latency_ms": 1428.230700083077,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 785,
+   "tokens_out": 14,
+   "latency_ms": 853.5612998530269,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3256,
+   "tokens_out": 138,
+   "latency_ms": 1930.283599998802,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 786,
+   "tokens_out": 14,
+   "latency_ms": 919.4939001463354,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3257,
+   "tokens_out": 437,
+   "latency_ms": 4107.849800027907,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 773,
+   "tokens_out": 14,
+   "latency_ms": 911.3841000944376,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3231,
+   "tokens_out": 61,
+   "latency_ms": 1110.3372999932617,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 767,
+   "tokens_out": 14,
+   "latency_ms": 1087.7810001838952,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3225,
+   "tokens_out": 186,
+   "latency_ms": 2548.9114997908473,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 774,
+   "tokens_out": 14,
+   "latency_ms": 933.5743000265211,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3232,
+   "tokens_out": 190,
+   "latency_ms": 1941.851899959147,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3491,
+   "tokens_out": 386,
+   "latency_ms": 3896.631200099364,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 926,
+   "tokens_out": 24,
+   "latency_ms": 770.3369001392275,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 915,
+   "tokens_out": 18,
+   "latency_ms": 775.758899981156,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 921,
+   "tokens_out": 17,
+   "latency_ms": 792.8955999668688,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 943,
+   "tokens_out": 18,
+   "latency_ms": 687.306399922818,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 942,
+   "tokens_out": 13,
+   "latency_ms": 849.1948998998851,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 924,
+   "tokens_out": 15,
+   "latency_ms": 665.8422001637518,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 931,
+   "tokens_out": 18,
+   "latency_ms": 695.579000050202,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 939,
+   "tokens_out": 18,
+   "latency_ms": 750.9850999340415,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 947,
+   "tokens_out": 15,
+   "latency_ms": 805.9838998597115,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 927,
+   "tokens_out": 18,
+   "latency_ms": 774.8801000416279,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 928,
+   "tokens_out": 15,
+   "latency_ms": 737.5419000163674,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 935,
+   "tokens_out": 15,
+   "latency_ms": 911.1345000565052,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 36.6313150995411
+}

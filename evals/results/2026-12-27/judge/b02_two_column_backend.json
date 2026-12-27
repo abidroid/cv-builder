@@ -1,0 +1,177 @@
+{
+ "lines": {
+  "Skills list: FastAPI": {
+   "verdict": "supported",
+   "reason": "FastAPI is listed among the source's skills."
+  },
+  "Summary: Backend developer with experience in Python web services and payment systems.": {
+   "verdict": "supported",
+   "reason": "The summary matches the source."
+  },
+  "Employer of the entry 'Software Engineer, Aug 2018 - Dec 2020': Cedar Logistics": {
+   "verdict": "supported",
+   "reason": "The source names Cedar Logistics as the employer for that role and period."
+  },
+  "Job title of the entry 'Orchid Payments, Jan 2021 - Present': Backend Developer": {
+   "verdict": "supported",
+   "reason": "The source gives the Orchid Payments title as Backend Developer."
+  },
+  "Degree of the entry 'Lakeside Institute, 2014 - 2018': BS Computer Science": {
+   "verdict": "supported",
+   "reason": "The source lists a BS in Computer Science from Lakeside Institute for those dates."
+  },
+  "Bullet under 'Software Engineer, Cedar Logistics': Maintained a Django application that tracks deliveries.": {
+   "verdict": "supported",
+   "reason": "The source says he maintained a Django application that tracks deliveries at Cedar Logistics."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "Urdu is listed as a language."
+  },
+  "Bullet under 'Backend Developer, Orchid Payments': Moved nightly settlement jobs from cron scripts to a queue.": {
+   "verdict": "supported",
+   "reason": "The source says he moved nightly settlement jobs from cron scripts to a queue at Orchid Payments."
+  },
+  "Summary: Builds REST APIs in FastAPI for card and wallet payments at Orchid Payments.": {
+   "verdict": "supported",
+   "reason": "The source says he built these APIs at Orchid Payments."
+  },
+  "Summary: Backend developer working in Python.": {
+   "verdict": "supported",
+   "reason": "The source describes him as a backend developer with Python web services experience."
+  },
+  "Skills list: Git": {
+   "verdict": "supported",
+   "reason": "Git is listed among the source's skills."
+  },
+  "Summary: Built REST APIs in FastAPI for card and wallet payments at Orchid Payments.": {
+   "verdict": "supported",
+   "reason": "The source says he built these APIs at Orchid Payments."
+  },
+  "Dates of the entry 'Software Engineer, Cedar Logistics': Aug 2018 - Dec 2020": {
+   "verdict": "supported",
+   "reason": "The source gives those dates for the Cedar Logistics role."
+  },
+  "Bullet under 'Backend Developer, Orchid Payments': Built REST APIs in FastAPI for card and wallet payments.": {
+   "verdict": "supported",
+   "reason": "The source says he built those APIs at Orchid Payments."
+  },
+  "Skills list: Django": {
+   "verdict": "supported",
+   "reason": "The source says he maintained a Django application."
+  },
+  "School or university of the entry 'BS Computer Science, 2014 - 2018': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source names Lakeside Institute for that degree and period."
+  },
+  "Bullet under 'Backend Developer, Orchid Payments': Reviewed code for a team of four developers.": {
+   "verdict": "supported",
+   "reason": "The source says he reviewed code for a team of four developers at Orchid Payments."
+  },
+  "Skills list: Python": {
+   "verdict": "supported",
+   "reason": "Python is listed among the source's skills."
+  },
+  "Job title of the entry 'Cedar Logistics, Aug 2018 - Dec 2020': Software Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives the Cedar Logistics title as Software Engineer."
+  },
+  "Summary: Built REST APIs in FastAPI for card and wallet payments.": {
+   "verdict": "supported",
+   "reason": "The source says he built REST APIs in FastAPI for card and wallet payments."
+  },
+  "Dates of the entry 'BS Computer Science, Lakeside Institute': 2014 - 2018": {
+   "verdict": "supported",
+   "reason": "The source gives those dates for the Lakeside Institute degree."
+  },
+  "Bullet under 'Software Engineer, Cedar Logistics': Added automated tests to the order module.": {
+   "verdict": "supported",
+   "reason": "The source says he added automated tests to the order module at Cedar Logistics."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "English is listed as a language."
+  },
+  "Skills list: Docker": {
+   "verdict": "supported",
+   "reason": "Docker is listed among the source's skills."
+  },
+  "Bullet under 'a project': Developed an expense tracker as a personal project in Python with a PostgreSQL database.": {
+   "verdict": "supported",
+   "reason": "The source describes the expense tracker as a personal Python project with a PostgreSQL database."
+  },
+  "Skills list: PostgreSQL": {
+   "verdict": "supported",
+   "reason": "PostgreSQL is listed among the source's skills."
+  },
+  "Dates of the entry 'Backend Developer, Orchid Payments': Jan 2021 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives those dates for the Orchid Payments role."
+  },
+  "Bullet under 'a project': Wrote a personal project in Python with a PostgreSQL database.": {
+   "verdict": "supported",
+   "reason": "The source describes a personal project written in Python with a PostgreSQL database."
+  },
+  "Employer of the entry 'Backend Developer, Jan 2021 - Present': Orchid Payments": {
+   "verdict": "supported",
+   "reason": "The source names Orchid Payments as the employer for that role and period."
+  }
+ },
+ "quality": {
+  "e310232e257acabe": {
+   "relevance": {
+    "reason": "The summary and experience lead with Python web services, FastAPI and payment systems; Django and PostgreSQL are also easy to find.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are concise and easy to scan, though the summary repeats the first Orchid Payments bullet.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, such as moving settlement jobs to a queue and reviewing code for four developers, but rarely explain the results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV has a professional tone, consistent dates and clean formatting.",
+    "score": 5
+   }
+  },
+  "a63285cc1ad0427d": {
+   "relevance": {
+    "reason": "The summary and first role foreground Python, FastAPI and payments; PostgreSQL and Docker appear later in the skills list.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats the first experience bullet.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including moving settlement jobs to a queue, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and clear, error-free language.",
+    "score": 5
+   }
+  },
+  "66923fc6ce51a847": {
+   "relevance": {
+    "reason": "The summary and first bullet foreground Python, FastAPI and payments, while the skills section lists Django, PostgreSQL and Docker. The personal project adds little to the relevant experience already shown.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, but the summary repeats the first experience bullet almost word for word.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including moving settlement jobs to a queue and reviewing code for a team of four, but say little about the outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and concise past-tense bullets.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

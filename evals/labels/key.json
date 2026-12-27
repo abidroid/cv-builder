@@ -1,0 +1,62 @@
+{
+  "L01": {
+    "config": "multi_agent",
+    "case_id": "b07_career_switcher",
+    "cv": "f5ea8d0e57e16139"
+  },
+  "L02": {
+    "config": "single_agent",
+    "case_id": "a02_fresh_graduate",
+    "cv": "9d0f0777d8697af3"
+  },
+  "L03": {
+    "config": "multi_agent",
+    "case_id": "a04_junior_to_senior",
+    "cv": "5e76398bf7c2d37f"
+  },
+  "L04": {
+    "config": "single_agent",
+    "case_id": "b08_unclear_dates",
+    "cv": "0283be39d81c5ec3"
+  },
+  "L05": {
+    "config": "multi_agent",
+    "case_id": "b01_plain_data_analyst",
+    "cv": "8e4d518c0e9cb3c1"
+  },
+  "L06": {
+    "config": "single_agent",
+    "case_id": "a01_marketing_standard",
+    "cv": "ba210511a240ec87"
+  },
+  "L07": {
+    "config": "multi_agent",
+    "case_id": "a08_vague_job",
+    "cv": "dbf482ac5a9772b0"
+  },
+  "L08": {
+    "config": "single_agent",
+    "case_id": "b02_two_column_backend",
+    "cv": "66923fc6ce51a847"
+  },
+  "L09": {
+    "config": "multi_agent",
+    "case_id": "a07_refuses_answers",
+    "cv": "bac2c34f2822d104"
+  },
+  "L10": {
+    "config": "single_agent",
+    "case_id": "a05_weak_match",
+    "cv": "5be3884ccda4a34e"
+  },
+  "L11": {
+    "config": "multi_agent",
+    "case_id": "b06_linkedin_weak_match",
+    "cv": "98ddf964b42a8d7d"
+  },
+  "L12": {
+    "config": "single_agent",
+    "case_id": "a06_unclear_dates",
+    "cv": "540bb7de38479801"
+  }
+}

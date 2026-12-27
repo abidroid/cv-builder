@@ -1,0 +1,131 @@
+{
+ "lines": {
+  "Employer of the entry 'Trainee Engineer, Jul 2017 - Apr 2019': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source names Delta Survey Group as the employer for this role."
+  },
+  "School or university of the entry 'BSc Civil Engineering, 2013 - 2017': Northern Technical University": {
+   "verdict": "supported",
+   "reason": "The source names Northern Technical University for the degree."
+  },
+  "Job title of the entry 'Granite Road Works, May 2019 - Present': Site Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives Site Engineer as the title at Granite Road Works."
+  },
+  "Job title of the entry 'Jul 2017 - Apr 2019, Delta Survey Group': Trainee Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives Trainee Engineer as the title at Delta Survey Group."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel as a skill."
+  },
+  "Degree of the entry 'Northern Technical University, 2013 - 2017': BSc Civil Engineering": {
+   "verdict": "supported",
+   "reason": "The source gives BSc Civil Engineering as the degree."
+  },
+  "Summary: Civil engineer working on road and drainage projects.": {
+   "verdict": "supported",
+   "reason": "The source describes Omar as a civil engineer working on road and drainage projects."
+  },
+  "Dates of the entry 'Site Engineer, Granite Road Works': May 2019 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives May 2019 to Present for the Granite Road Works role."
+  },
+  "Job title of the entry 'May 2019 - Present, Granite Road Works': Site Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives Site Engineer as the title at Granite Road Works."
+  },
+  "Skills list: Quantity surveying": {
+   "verdict": "supported",
+   "reason": "The source lists quantity surveying as a skill."
+  },
+  "Employer of the entry 'Jul 2017 - Apr 2019, Trainee Engineer': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source names Delta Survey Group as the employer for this role."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar prepared quantity sheets in AutoCAD and Excel and does not specify which job the work belongs to."
+  },
+  "Dates of the entry 'Trainee Engineer, Delta Survey Group': Jul 2017 - Apr 2019": {
+   "verdict": "supported",
+   "reason": "The source gives Jul 2017 to Apr 2019 for the Delta Survey Group role."
+  },
+  "Summary: Supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar supervised daily work on a 14 km road section."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar supervised daily work on a 14 km road section and does not specify which job the work belongs to."
+  },
+  "Employer of the entry 'Site Engineer, May 2019 - Present': Granite Road Works": {
+   "verdict": "supported",
+   "reason": "The source names Granite Road Works as the employer for this role."
+  },
+  "Dates of the entry 'BSc Civil Engineering, Northern Technical University': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives 2013 to 2017 for the degree."
+  },
+  "Job title of the entry 'Delta Survey Group, Jul 2017 - Apr 2019': Trainee Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives Trainee Engineer as the title at Delta Survey Group."
+  },
+  "Summary: Prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source states that Omar prepared quantity sheets in AutoCAD and Excel."
+  },
+  "Employer of the entry 'May 2019 - Present, Site Engineer': Granite Road Works": {
+   "verdict": "supported",
+   "reason": "The source names Granite Road Works as the employer for this role."
+  },
+  "Summary: Site Engineer at Granite Road Works who supervises daily work on a road section and prepares quantity sheets.": {
+   "verdict": "supported",
+   "reason": "The source identifies Omar as a Site Engineer at Granite Road Works and states that he supervised road work and prepared quantity sheets without specifying which job the work belongs to."
+  },
+  "Skills list: AutoCAD": {
+   "verdict": "supported",
+   "reason": "The source lists AutoCAD as a skill."
+  }
+ },
+ "quality": {
+  "3f647af4497196a2": {
+   "relevance": {
+    "reason": "The summary and first bullets immediately foreground road and drainage work, site supervision, quantity sheets and AutoCAD; the civil engineering degree and quantity surveying skill are easy to find.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is concise and easy to scan, although the summary repeats the supervision and quantity-sheet points in the first two bullets.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets specify a 14 km road section and name AutoCAD and Excel, but give few details about outcomes or the trainee role.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, dates and formatting are professional, though the present role uses past-tense bullets while the summary describes it in the present tense.",
+    "score": 4
+   }
+  },
+  "e367f957d90e89be": {
+   "relevance": {
+    "reason": "The summary immediately highlights road and drainage work, site supervision, quantity sheets and AutoCAD; the education and skills sections reinforce the job-relevant qualifications.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The summary uses short, specific sentences, and the experience, education and skills sections are easy to scan.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "Supervision of a 14 km road section gives useful scope, but the experience entries have no bullets describing contributions or results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent date formatting and clear section headings.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}
