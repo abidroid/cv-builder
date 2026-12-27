@@ -2,3 +2,4 @@ name: multi_agent
 description: Our system, four agents with an independent Fact-Checker
 system: graph
 effort_sonnet: medium
+letter: true

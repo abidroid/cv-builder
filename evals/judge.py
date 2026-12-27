@@ -1,8 +1,8 @@
 """The LLM judge: an OpenAI model that gives opinions where code cannot.
 
-Three tasks: is every line of a CV true (against the original source, not against the
-facts our agents stored), how good is a CV, and were interview questions repeated or
-irrelevant. The judge never learns which configuration it is looking at.
+Three tasks: is every line of a CV or cover letter true (against the original source, not
+against the facts our agents stored), how good is a CV or letter, and were interview
+questions repeated or irrelevant. The judge never learns which configuration it is looking at.
 
 All its answers for a case are kept in one `CaseJudgement`. A line or CV that two
 configurations share is judged once, which is cheaper and gives both the same grade.
@@ -18,10 +18,12 @@ from app.agents.prompt_loader import Prompt, load_prompt
 from app.exceptions import LLMOutputError
 from app.llm import StructuredLLM
 from app.parsing.extract import extract_text
+from app.rendering.letter_document import letter_blocks
 from app.schemas.checks import Judgements
+from app.schemas.letter import CoverLetter
 from evals.golden import CV_DIR, PathACase, PathBCase
 from evals.make_sample_cvs import SCANNED
-from evals.metrics import CVLine, cv_as_text, cv_lines
+from evals.metrics import CVLine, cv_as_text, cv_lines, letter_lines
 from evals.schemas import PROMPT_DIR, CaseResult
 
 CRITERIA = ("relevance", "clarity", "impact", "professionalism")
@@ -67,11 +69,13 @@ class CaseJudgement(BaseModel):
     Attributes:
         lines: Verdict per `CVLine.key`.
         quality: Grades per CV, found by the hash of its text.
+        letters: The same for cover letters, graded with a prompt of their own.
         interviews: Review per interview, found by the hash of its text.
     """
 
     lines: dict[str, LineVerdict] = Field(default={})
     quality: dict[str, QualityGrades] = Field(default={})
+    letters: dict[str, QualityGrades] = Field(default={})
     interviews: dict[str, InterviewReview] = Field(default={})
 
 
@@ -86,6 +90,12 @@ def interview_text(result: CaseResult) -> str:
         f"{number}. {turn.question}\n   Answer: {turn.answer}"
         for number, turn in enumerate(result.turns, start=1)
     )
+
+
+def letter_text(letter: CoverLetter) -> str:
+    """Write a letter as plain text without name and contact details."""
+    blocks = letter_blocks(letter)
+    return "\n\n".join(block.text for block in blocks if block.kind == "paragraph")
 
 
 async def source_of(case: PathACase | PathBCase) -> str:
@@ -145,11 +155,22 @@ async def judge_case(
         if result.profile and result.draft
         for line in cv_lines(result.profile, result.draft)
     }
+    letters = [r.letter.document for r in results if r.letter and r.letter.document]
+    lines |= {line.key: line for letter in letters for line in letter_lines(letter)}
     new = [line for key, line in lines.items() if key not in judged.lines]
     if new:
         # Sorted by hash: the order must not show which lines came from the same system.
         new.sort(key=lambda line: fingerprint(line.key))
         judged.lines |= await _judge_lines(new, await source_of(case), llm)
+
+    for letter in letters:
+        text = letter_text(letter)
+        if fingerprint(text) not in judged.letters:
+            judged.letters[fingerprint(text)] = await llm.structured(
+                QualityGrades,
+                _prompt("judge_letter"),
+                {"job_description": case.jd, "letter": text},
+            )
 
     for result in results:
         if result.document is None:

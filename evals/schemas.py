@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict
 
 from app.config import Effort
 from app.schemas.cv import CVDocument, CVDraft
+from app.schemas.letter import CoverLetter
 from app.schemas.profile import CandidateProfile
 
 CONFIG_DIR = Path(__file__).parent / "configs"
@@ -28,6 +29,7 @@ class EvalConfig(BaseModel):
         effort_sonnet: How much Sonnet thinks.
         first_draft_of: Take the first draft of this configuration's run instead of
             running anything: the same system without its Fact-Checker.
+        letter: Also write a cover letter after each CV.
         cases: Only these case ids; empty means all.
         in_all: Whether ``--config all`` includes it.
     """
@@ -39,6 +41,7 @@ class EvalConfig(BaseModel):
     system: Literal["graph", "single_agent"]
     effort_sonnet: Effort
     first_draft_of: str | None = None
+    letter: bool = False
     cases: list[str] = []
     in_all: bool = True
 
@@ -85,6 +88,23 @@ class Turn(BaseModel):
     told: list[int]
 
 
+class LetterResult(BaseModel):
+    """The cover letter of one case, with its own cost and time.
+
+    They are kept apart so that "cost per CV" means the same as in earlier runs.
+
+    Attributes:
+        error: Type of the error if there is no letter; the CV does not suffer from it.
+        rejected: How many sentences the Fact-Checker stopped.
+    """
+
+    document: CoverLetter | None = None
+    error: str | None = None
+    rejected: int = 0
+    usage: list[Usage] = []
+    seconds: float = 0.0
+
+
 class CaseResult(BaseModel):
     """Everything one configuration produced for one golden case.
 
@@ -97,6 +117,7 @@ class CaseResult(BaseModel):
         usage: The system's own calls, not those of the simulated candidate.
         candidate_usage: The simulated candidate's calls; test equipment, not product cost.
         seconds: Time a user would have waited, without the candidate's thinking.
+        letter: The cover letter, if the configuration writes one.
     """
 
     case_id: str
@@ -113,3 +134,4 @@ class CaseResult(BaseModel):
     usage: list[Usage] = []
     candidate_usage: list[Usage] = []
     seconds: float = 0.0
+    letter: LetterResult | None = None

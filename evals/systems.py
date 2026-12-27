@@ -15,16 +15,17 @@ from langgraph.types import Command
 
 from app.config import settings
 from app.db import checkpoint_serializer
-from app.exceptions import InvalidStageError
+from app.exceptions import DomainError, InvalidStageError
 from app.graph import LLMFactory, build_graph
 from app.llm import create_llm, haiku
 from app.observability import trace_config
 from app.parsing.extract import extract_text
 from app.rendering.cv_document import build_document
 from app.schemas.activity import ActivityEntry
+from app.schemas.letter import LetterWork
 from app.schemas.state import CVState
 from evals.golden import CV_DIR, PathACase, PathBCase
-from evals.schemas import CaseResult, EvalConfig, Usage
+from evals.schemas import CaseResult, EvalConfig, LetterResult, Usage
 from evals.simulated_candidate import SimulatedCandidate, to_usage
 
 # The steps that disappear when the Fact-Checker is taken out.
@@ -139,6 +140,9 @@ async def run_graph(
     if state.document is None:
         raise InvalidStageError("The interview gave no facts, so there is no CV.")
 
+    cv_usage, usage[:] = list(usage), []  # from here on, `record` collects the letter's calls
+    letter = await _write_letter(graph, thread, usage) if config.letter else None
+
     return CaseResult(
         case_id=case.id,
         config=config.name,
@@ -150,8 +154,39 @@ async def run_graph(
         fit=state.gap_report.assessment.fit if state.gap_report else None,
         rejected=len(state.rejected),
         turns=candidate.turns,
-        usage=usage,
+        usage=cv_usage,
         candidate_usage=candidate.usage,
+        seconds=watch.seconds,
+        letter=letter,
+    )
+
+
+async def _write_letter(graph: Any, thread: Any, usage: list[Usage]) -> LetterResult:
+    """Ask for a cover letter in the finished session, as the session service does.
+
+    Args:
+        graph: The compiled graph.
+        thread: The session.
+        usage: Receives the model calls while the graph runs.
+
+    Returns:
+        The letter, or the error that stopped it.
+    """
+    watch = Stopwatch()
+    error = None
+    await graph.aupdate_state(thread, {"letter": LetterWork()}, as_node="finish")
+    try:
+        with watch:
+            await graph.ainvoke(None, thread)
+    except DomainError as exc:
+        error = type(exc).__name__
+    work = CVState.model_validate((await graph.aget_state(thread)).values).letter
+    assert work is not None
+    return LetterResult(
+        document=work.document,
+        error=error,
+        rejected=len(work.rejected),
+        usage=list(usage),
         seconds=watch.seconds,
     )
 
@@ -186,6 +221,7 @@ def without_fact_checker(result: CaseResult, config: EvalConfig) -> CaseResult:
             "draft": result.first_draft,
             "document": build_document(result.profile, result.first_draft),
             "rejected": 0,
+            "letter": None,  # letters are only measured with their check
             "usage": [u for u in result.usage if u not in checking],
             # Checking steps run one after the other, so their times can be subtracted.
             "seconds": result.seconds - sum(u.latency_ms for u in checking) / 1000,

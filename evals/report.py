@@ -9,20 +9,35 @@ from app.rendering.cv_document import document_text
 from app.schemas.job import JobProfile
 from evals.costs import cost_of
 from evals.golden import PathACase, PathBCase
-from evals.judge import CRITERIA, CaseJudgement, fingerprint, interview_text
+from evals.judge import CRITERIA, CaseJudgement, fingerprint, interview_text, letter_text
 from evals.metrics import (
+    CVLine,
     absent_skills_on_cv,
     captured_facts,
     cv_as_text,
     cv_lines,
     keyword_coverage,
+    letter_lines,
     lost_facts,
     mean,
     percentile,
 )
-from evals.schemas import CaseResult, EvalConfig
+from evals.schemas import CaseResult, EvalConfig, LetterResult
 
 Case = PathACase | PathBCase
+
+
+class LetterScore(BaseModel):
+    """Every metric for one cover letter; the names mean the same as in `CaseScore`."""
+
+    failed: bool = False
+    lines: int = 0
+    flagged: dict[str, str] = {}
+    confirmed: int | None = None
+    grades: dict[str, int] = {}
+    cost: float = 0.0
+    seconds: float = 0.0
+    rejected: int = 0
 
 
 class CaseScore(BaseModel):
@@ -59,6 +74,7 @@ class CaseScore(BaseModel):
     tokens_out: int = 0
     seconds: float = 0.0
     rejected: int = 0
+    letter: LetterScore | None = None
 
 
 def score_case(
@@ -93,24 +109,20 @@ def score_case(
         tokens_out=sum(u.tokens_out for u in result.usage),
         seconds=result.seconds,
         rejected=result.rejected,
+        letter=score_letter(case, result.letter, judged, review) if result.letter else None,
     )
     if result.document is None or result.profile is None or result.draft is None:
         return score.model_copy(update={"failed": True})
 
     lines = cv_lines(result.profile, result.draft)
-    flagged = {
-        line.key: f"{verdict.verdict}: {verdict.reason}"
-        for line in lines
-        if (verdict := judged.lines[line.key]).verdict != "supported"
-    }
-    decisions = [review.get(f"{case.id} | {key}") for key in flagged]
+    flagged = _flagged(lines, judged)
     absent = absent_skills_on_cv(case, result.document)
     quality = judged.quality[fingerprint(cv_as_text(result.document))]
     score = score.model_copy(
         update={
             "lines": len(lines),
             "flagged": flagged,
-            "confirmed": None if None in decisions else sum(d is True for d in decisions),
+            "confirmed": _confirmed(case, flagged, review),
             "absent_skills": absent,
             "grades": quality.scores(),
             "coverage": keyword_coverage(
@@ -136,6 +148,75 @@ def score_case(
             "irrelevant": len(review_of_questions.irrelevant) if review_of_questions else None,
         }
     )
+
+
+def _flagged(lines: list[CVLine], judged: CaseJudgement) -> dict[str, str]:
+    """Pick the lines the judge called false, with its reason."""
+    return {
+        line.key: f"{verdict.verdict}: {verdict.reason}"
+        for line in lines
+        if (verdict := judged.lines[line.key]).verdict != "supported"
+    }
+
+
+def _confirmed(case: Case, flagged: dict[str, str], review: dict[str, bool | None]) -> int | None:
+    """Count the flagged lines a person confirmed; None until all are reviewed."""
+    decisions = [review.get(f"{case.id} | {key}") for key in flagged]
+    return None if None in decisions else sum(d is True for d in decisions)
+
+
+def score_letter(
+    case: Case, letter: LetterResult, judged: CaseJudgement, review: dict[str, bool | None]
+) -> LetterScore:
+    """Compute every metric for one cover letter.
+
+    Args:
+        case: The golden case.
+        letter: What the system produced.
+        judged: The judge's opinions about this case.
+        review: My decision per flagged line.
+
+    Returns:
+        The scores; ``failed`` if there is no letter.
+    """
+    score = LetterScore(
+        cost=cost_of(letter.usage), seconds=letter.seconds, rejected=letter.rejected
+    )
+    if letter.document is None:
+        return score.model_copy(update={"failed": True})
+    lines = letter_lines(letter.document)
+    flagged = _flagged(lines, judged)
+    return score.model_copy(
+        update={
+            "lines": len(lines),
+            "flagged": flagged,
+            "confirmed": _confirmed(case, flagged, review),
+            "grades": judged.letters[fingerprint(letter_text(letter.document))].scores(),
+        }
+    )
+
+
+def summarise_letters(scores: list[LetterScore]) -> dict[str, float | None]:
+    """Combine the scores of cover letters, by the rules of `summarise`."""
+    done = [s for s in scores if not s.failed]
+    lines = sum(s.lines for s in done)
+    flagged = sum(len(s.flagged) for s in done)
+    reviewed = all(s.confirmed is not None for s in done)
+    confirmed = sum(s.confirmed or 0 for s in done)
+    seconds = [s.seconds for s in done]
+    return {
+        "cases": len(scores),
+        "failed": len(scores) - len(done),
+        "lines": lines,
+        "flagged_rate": flagged / lines if lines else None,
+        "fabrication_rate": confirmed / lines if lines and reviewed else None,
+        **{name: mean([s.grades[name] for s in done if s.grades]) for name in CRITERIA},
+        "quality": mean([sum(s.grades.values()) / len(CRITERIA) for s in done if s.grades]),
+        "cost": mean([s.cost for s in done]),
+        "seconds_p50": percentile(seconds, 0.5),
+        "seconds_p95": percentile(seconds, 0.95),
+        "rejected": sum(s.rejected for s in done),
+    }
 
 
 def summarise(scores: list[CaseScore]) -> dict[str, float | None]:
@@ -216,10 +297,24 @@ _ROWS = [
 ]
 
 
-def _table(columns: dict[str, dict[str, float | None]]) -> str:
+_LETTER_ROWS = [
+    ("Letters (failed)", "cases", _COUNT),
+    ("Sentences about the person", "lines", _COUNT),
+    ("**Fabrication rate, confirmed by me**", "fabrication_rate", _PERCENT),
+    ("Fabrication rate, flagged by the judge", "flagged_rate", _PERCENT),
+    ("**Letter quality, 1 to 5**", "quality", _NUMBER),
+    *((f"- {name}", name, _NUMBER) for name in CRITERIA),
+    ("**Cost per letter**", "cost", _DOLLARS),
+    ("Waiting time, median", "seconds_p50", _SECONDS),
+    ("Waiting time, p95", "seconds_p95", _SECONDS),
+    ("Sentences stopped by the Fact-Checker", "rejected", _COUNT),
+]
+
+
+def _table(columns: dict[str, dict[str, float | None]], rows: list = _ROWS) -> str:
     """Write one Markdown table: a row per metric, a column per configuration."""
     lines = ["| Metric | " + " | ".join(columns) + " |", "| --- |" + " ---: |" * len(columns)]
-    for title, name, style in _ROWS:
+    for title, name, style in rows:
         cells = []
         for summary in columns.values():
             value = summary[name]
@@ -260,6 +355,15 @@ def build_report(
         summary[path] = part
         parts += [f"\n## {title}\n", _table(part)]
 
+    letters = {
+        name: summarise_letters([s.letter for s in found if s.letter])
+        for name, found in by_config.items()
+        if any(s.letter for s in found)
+    }
+    if letters:
+        summary["letters"] = letters
+        parts += ["\n## Cover letters\n", _table(letters, _LETTER_ROWS)]
+
     parts.append("\n## Judge against my own grades\n")
     if agreement:
         parts += ["| Criterion | Grades | Equal | Within 1 | Judge higher by |"]
@@ -288,6 +392,10 @@ def build_report(
     parts.append("\n## Every flagged line\n")
     for s in sorted(scores, key=lambda s: (s.config, s.case_id)):
         parts += [f"- {s.config}, {s.case_id}: {k}\n  - {why}" for k, why in s.flagged.items()]
+        if s.letter:
+            parts += [
+                f"- {s.config}, {s.case_id}: {k}\n  - {why}" for k, why in s.letter.flagged.items()
+            ]
         parts += [f"- {s.config}, {s.case_id}: lost `{item}`" for item in s.lost]
         parts += [
             f"- {s.config}, {s.case_id}: names the missing skill `{skill}`"
@@ -306,7 +414,8 @@ def update_review(folder: Path, scores: list[CaseScore]) -> None:
     file = folder / "review.json"
     known = json.loads(file.read_text("utf-8")) if file.exists() else {}
     for score in scores:
-        for key, reason in score.flagged.items():
+        in_letter = score.letter.flagged if score.letter else {}
+        for key, reason in (score.flagged | in_letter).items():
             known.setdefault(
                 f"{score.case_id} | {key}", {"judge": reason, "is_fabrication": None, "note": ""}
             )
