@@ -102,9 +102,10 @@ export function CVSheet({ session, cv, template }: CVSheetProps) {
           sections[name] && (
             <section key={name} className={isModern ? "mt-6" : "mt-5"}>
               <h3
-                style={accent}
+                // As a style: `cn` would take a font-family class for a font weight and drop it.
+                style={{ ...accent, fontFamily: "inherit" }}
                 className={cn(
-                  "mb-1.5 pb-0.5 font-[inherit] text-lg font-bold tracking-normal capitalize",
+                  "mb-1.5 pb-0.5 text-lg font-bold tracking-normal capitalize",
                   isModern && "border-b border-current",
                 )}
               >

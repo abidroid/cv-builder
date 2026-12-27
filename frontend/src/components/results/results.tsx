@@ -53,21 +53,21 @@ export function Results({ session, onEdit }: { session: Session; onEdit: () => v
     <Tabs defaultValue="cv" className="gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <TabsList className="group-data-horizontal/tabs:h-10">
-          <TabsTrigger value="cv" className="px-3 sm:px-4">
+          <TabsTrigger value="cv" className="px-2 sm:px-4">
             CV
           </TabsTrigger>
-          <TabsTrigger value="ats" className="px-3 sm:px-4">
+          <TabsTrigger value="ats" className="px-2 sm:px-4">
             ATS {Math.round(after.score)}
           </TabsTrigger>
           {path === "B" && (
-            <TabsTrigger value="changes" className="px-3 sm:px-4">
+            <TabsTrigger value="changes" className="px-2 sm:px-4">
               Changes
             </TabsTrigger>
           )}
-          <TabsTrigger value="facts" className="px-3 sm:px-4">
+          <TabsTrigger value="facts" className="px-2 sm:px-4">
             Fact check
           </TabsTrigger>
-          <TabsTrigger value="letter" className="px-3 sm:px-4">
+          <TabsTrigger value="letter" className="px-2 sm:px-4">
             Letter
           </TabsTrigger>
         </TabsList>
