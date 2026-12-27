@@ -64,7 +64,9 @@ async def test_refusing_candidate_skips_and_empty_sheet_needs_no_model() -> None
 # --- Our system and the same run without its Fact-Checker -------------------------
 
 
-async def test_first_draft_shows_what_the_fact_checker_stopped() -> None:
+async def test_first_draft_shows_what_the_fact_checker_stopped(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     fact = AnsweredFact(
         type="employer", value="Lemon Tree Clothing", entry_id="exp1", quote="Lemon Tree Clothing"
     )
@@ -94,6 +96,7 @@ async def test_first_draft_shows_what_the_fact_checker_stopped() -> None:
     assert any(u.step.startswith("fact_checker.") for u in full.usage)
     assert not any(u.step.startswith(("fact_checker.", "writer_rewrite.")) for u in ablation.usage)
     assert full.document.contact == CASE.fact_sheet.contact
+    assert "Blocked deserialization" not in caplog.text
 
 
 # --- Single agent -----------------------------------------------------------------

@@ -113,8 +113,10 @@ async def run_graph(
     thread = trace_config(session_id, path)
 
     async def advance(step: CVState | Command) -> CVState:
+        # A plain dict, because the checkpoint may only rebuild the types it lists.
+        start = step.model_dump() if isinstance(step, CVState) else step
         with watch:
-            await graph.ainvoke(step, thread)
+            await graph.ainvoke(start, thread)
         return CVState.model_validate((await graph.aget_state(thread)).values)
 
     cv_text = None
