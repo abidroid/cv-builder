@@ -128,7 +128,7 @@ evals/
 monitoring/
   metrics.py              asks Langfuse for numbers; which prompt and graph node belongs to which agent
   report.py               writes docs/evidence/monitoring-report.md (`uv run python -m monitoring.report`)
-  dashboard.py            creates the Langfuse dashboard once (`uv run python -m monitoring.dashboard`)
+  dashboard.py            creates or updates the Langfuse dashboard (`uv run python -m monitoring.dashboard`)
 notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker 05_rendering_ats 06_full_graph; resume_demo.py (interview survives a restart)
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
                           test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py,

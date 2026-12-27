@@ -3,6 +3,7 @@
 import inspect
 
 from app.graph import build_graph
+from monitoring.dashboard import WIDGETS
 from monitoring.metrics import AGENTS, NODES, agent_of, path_of
 from monitoring.report import cost_per_cv, error_rates, show_errors
 
@@ -41,3 +42,17 @@ def test_names_match_the_graph() -> None:
     assert set(NODES.values()) <= set(AGENTS)
     assert agent_of("writer_letter.v1") == "Writer"
     assert agent_of("ChatAnthropic") == "Other"
+
+
+def test_widgets_do_not_overlap_and_ask_for_real_steps() -> None:
+    cells = [
+        (column, row)
+        for x, y, width, height in (widget.place for widget in WIDGETS)
+        for column in range(x, x + width)
+        for row in range(y, y + height)
+    ]
+    assert len(cells) == len(set(cells))
+    assert max(column for column, _ in cells) < 12
+
+    wanted = {n for w in WIDGETS for f in w.filters if f["column"] == "name" for n in f["value"]}
+    assert wanted <= {*NODES, "finish", "ChatAnthropic"}
