@@ -172,6 +172,39 @@ def test_repeated_fact_is_stored_once() -> None:
     assert len(next_step(next_step(state, answer), answer).profile.facts) == 1
 
 
+def task(value: str, entry: str | None) -> AnsweredFact:
+    return AnsweredFact(type="achievement", value=value, entry_id=entry, quote=value)
+
+
+def test_task_repeated_for_another_job_stays_with_the_first_job() -> None:
+    """Case a04: the current job's tasks were given again for the earlier job."""
+    state = make_state(answer="I test the APIs with Postman.")
+    first = next_step(state, reading("answered", task("I test the APIs with Postman.", "exp1")))
+    second = next_step(
+        first,
+        reading(
+            "answered",
+            task("I test the APIs with Postman", "exp2"),
+            task("I wrote bug reports", "exp2"),
+        ),
+    )
+
+    stored = [(fact.value, fact.entry_id) for fact in second.profile.facts]
+    assert stored == [("I test the APIs with Postman.", "exp1"), ("I wrote bug reports", "exp2")]
+
+
+def test_one_answer_may_give_a_task_to_two_jobs() -> None:
+    both = reading("answered", task("I trained staff", "exp1"), task("I trained staff", "exp2"))
+    result = next_step(make_state(answer="At both jobs I trained staff"), both)
+    assert [fact.entry_id for fact in result.profile.facts] == ["exp1", "exp2"]
+
+
+def test_task_without_a_job_can_get_its_job_later() -> None:
+    first = next_step(make_state(answer="x"), reading("answered", task("I trained staff", None)))
+    second = next_step(first, reading("answered", task("I trained staff", "exp1")))
+    assert [fact.entry_id for fact in second.profile.facts] == [None, "exp1"]
+
+
 def test_vague_answer_gets_at_most_two_follow_ups() -> None:
     state = make_state(answer="Yes a lot")
     vague = reading("vague", follow_up="For how long?")
