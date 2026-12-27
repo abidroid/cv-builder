@@ -1,0 +1,132 @@
+{
+ "lines": {
+  "Degree of the entry 'Coastal Hotel School, 2016': Diploma in Culinary Arts": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a Diploma in Culinary Arts."
+  },
+  "Dates of the entry 'Diploma in Culinary Arts, Coastal Hotel School': 2016": {
+   "verdict": "supported",
+   "reason": "The source dates the diploma to 2016."
+  },
+  "Dates of the entry 'Line Cook, Corner Lane Grill': 2017 to 2020": {
+   "verdict": "supported",
+   "reason": "The source states that the person worked at Corner Lane Grill from 2017 to 2020."
+  },
+  "Employer of the entry 'Line Cook, 2017 to 2020': Corner Lane Grill": {
+   "verdict": "supported",
+   "reason": "The source names Corner Lane Grill as the employer for the Line Cook role."
+  },
+  "Employer of the entry 'Sous Chef, since 2020': Saffron Hotel in Karachi": {
+   "verdict": "supported",
+   "reason": "The source names the Saffron Hotel in Karachi as the employer for the Sous Chef role."
+  },
+  "Job title of the entry 'Corner Lane Grill, 2017 to 2020': Line Cook": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at Corner Lane Grill as Line Cook."
+  },
+  "Summary: Runs the evening kitchen shift with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks."
+  },
+  "Dates of the entry 'Sous Chef, Saffron Hotel in Karachi': since 2020": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been Sous Chef at the Saffron Hotel in Karachi since 2020."
+  },
+  "Job title of the entry 'Saffron Hotel, since 2020': Sous Chef": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at the Saffron Hotel as Sous Chef."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel in Karachi': Check food safety and keep the temperature records.": {
+   "verdict": "supported",
+   "reason": "The source states that the person checks food safety and keeps temperature records."
+  },
+  "School or university of the entry 'Diploma in Culinary Arts, 2016': Coastal Hotel School": {
+   "verdict": "supported",
+   "reason": "The source names the Coastal Hotel School as the institution for the diploma."
+  },
+  "Summary: Sous Chef at the Saffron Hotel in Karachi since 2020.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been Sous Chef at the Saffron Hotel in Karachi since 2020."
+  },
+  "Summary: Sous Chef at the Saffron Hotel since 2020.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been Sous Chef at the Saffron Hotel since 2020."
+  },
+  "Employer of the entry 'Sous Chef, since 2020': Saffron Hotel": {
+   "verdict": "supported",
+   "reason": "The source names the Saffron Hotel as the employer for the Sous Chef role."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Check food safety and keep the temperature records.": {
+   "verdict": "supported",
+   "reason": "The source states that the person checks food safety and keeps temperature records."
+  },
+  "Dates of the entry 'Sous Chef, Saffron Hotel': since 2020": {
+   "verdict": "supported",
+   "reason": "The source states that the person has been Sous Chef at the Saffron Hotel since 2020."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel': Run the evening shift in the kitchen with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks."
+  },
+  "Summary: Runs the evening kitchen shift with six cooks and keeps temperature records.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks and keeps temperature records."
+  },
+  "Bullet under 'Sous Chef, Saffron Hotel in Karachi': Run the evening shift in the kitchen with six cooks.": {
+   "verdict": "supported",
+   "reason": "The source states that the person runs the evening kitchen shift with six cooks."
+  },
+  "Job title of the entry 'Saffron Hotel in Karachi, since 2020': Sous Chef": {
+   "verdict": "supported",
+   "reason": "The source identifies the role at the Saffron Hotel in Karachi as Sous Chef."
+  }
+ },
+ "quality": {
+  "506d26a6f5727ea2": {
+   "relevance": {
+    "reason": "The summary and first bullet prominently mention evening-shift work, the closest match to the bank’s shift requirement. Evening work does not establish availability for night shifts.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats both the six-cook shift and temperature-record details from the experience section.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The Sous Chef bullets describe concrete work and give the team size, but do not show results; the Line Cook role has no supporting bullets.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and spelling are professional, though the experience entries are unevenly formatted: the Sous Chef role has bullets while the Line Cook role has none.",
+    "score": 4
+   }
+  },
+  "f781c712e1aa90c1": {
+   "relevance": {
+    "reason": "The CV puts evening-shift leadership and safety recordkeeping near the top, but presents them solely as kitchen duties rather than highlighting their transferable relevance.",
+    "score": 3
+   },
+   "clarity": {
+    "reason": "The entries are brief and easy to scan, though the summary repeats the first experience bullet.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including leading six cooks and keeping temperature records, but give few details about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the dates, tense and spelling are consistent.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "5ca57bf8cc9a2137": {
+   "repeated": [],
+   "irrelevant": []
+  },
+  "6a6767a62dc798a7": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

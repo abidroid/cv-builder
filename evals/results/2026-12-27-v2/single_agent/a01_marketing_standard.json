@@ -1,0 +1,298 @@
+{
+ "case_id": "a01_marketing_standard",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Mahnoor Tariq",
+   "email": "mahnoor.tariq@example.com",
+   "phone": "+92 300 0000101",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Digital Marketing Officer",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Digital Marketing Officer"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Lemon Tree Clothing",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Lemon Tree Clothing"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since May 2022",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since May 2022"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "plan and run Google Ads campaigns with a monthly budget of 150,000 rupees",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "send a newsletter twice a month to about 8,000 subscribers with Mailchimp",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I send a newsletter twice a month to about 8,000 subscribers with Mailchimp"
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "check website traffic in Google Analytics every week",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I check website traffic in Google Analytics every week"
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Google Ads",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Google Ads"
+   },
+   {
+    "id": "f8",
+    "type": "tool",
+    "value": "Mailchimp",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Mailchimp"
+   },
+   {
+    "id": "f9",
+    "type": "tool",
+    "value": "Google Analytics",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Google Analytics"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Digital Marketing Officer at Lemon Tree Clothing, an online clothing shop, working with Google Ads, Mailchimp and Google Analytics.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f7",
+     "f8",
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Check website traffic in Google Analytics every week.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "Google Ads",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c6",
+    "text": "Mailchimp",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c7",
+    "text": "Google Analytics",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Mahnoor Tariq",
+   "email": "mahnoor.tariq@example.com",
+   "phone": "+92 300 0000101",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Digital Marketing Officer at Lemon Tree Clothing, an online clothing shop, working with Google Ads, Mailchimp and Google Analytics.",
+  "experience": [
+   {
+    "employer": "Lemon Tree Clothing",
+    "title": "Digital Marketing Officer",
+    "dates": "since May 2022",
+    "bullets": [
+     "Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.",
+     "Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.",
+     "Check website traffic in Google Analytics every week."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [
+   "Google Ads",
+   "Mailchimp",
+   "Google Analytics"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "projects",
+   "education",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Please tell me about your current or most recent job: employer, job title, dates, and what you did there.",
+   "answer": "I work as a Digital Marketing Officer at Lemon Tree Clothing since May 2022. Lemon Tree Clothing is an online clothing shop. I plan and run Google Ads campaigns with a monthly budget of 150,000 rupees. I send a newsletter twice a month to about 8,000 subscribers with Mailchimp. I check website traffic in Google Analytics every week.",
+   "told": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "question": "Do you report campaign results to other teams? If yes, how often and to whom?",
+   "answer": "I never measured how much the campaigns increased sales.",
+   "told": [
+    10
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13058,
+   "tokens_out": 545,
+   "latency_ms": 3449.7380999382585,
+   "cache_read": 0,
+   "cache_write": 13054
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13860,
+   "tokens_out": 787,
+   "latency_ms": 4402.728199958801,
+   "cache_read": 13054,
+   "cache_write": 804
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14813,
+   "tokens_out": 512,
+   "latency_ms": 3177.297999849543,
+   "cache_read": 13858,
+   "cache_write": 953
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15406,
+   "tokens_out": 520,
+   "latency_ms": 2974.3615000043064,
+   "cache_read": 14811,
+   "cache_write": 593
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1045,
+   "tokens_out": 25,
+   "latency_ms": 859.4325999729335,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1052,
+   "tokens_out": 15,
+   "latency_ms": 1016.1780999042094,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 14.00429300009273
+}

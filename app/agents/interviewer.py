@@ -189,7 +189,9 @@ async def read_answer(state: CVState, llm: StructuredLLM) -> AnswerReading:
     answer = state.last_answer
     if is_skip(answer):
         # No model needed, and no related question: the user wants to move on.
-        return AnswerReading(outcome="declined", facts=[], covered_slot_ids=[], follow_up="")
+        return AnswerReading(
+            outcome="declined", facts=[], covered_slot_ids=[], denied_slot_ids=[], follow_up=""
+        )
 
     question, profile = _question(state), _profile(state)
     other_slots = [s for s in state.slots if s.status == "open" and s.id != question.slot_id]
@@ -318,6 +320,11 @@ def next_step(state: CVState, reading: AnswerReading) -> CVState:
             other = other.model_copy(update={"status": status, "followups": followups})
         elif other.id in covered and other.status == "open":
             other = other.model_copy(update={"status": "filled"})
+        elif (
+            other.id in reading.denied_slot_ids and other.status == "open" and other.requirement_id
+        ):
+            # Only job requirements: jobs and education are always worth asking about.
+            other = other.model_copy(update={"status": "declined"})
         slots.append(other)
 
     updated = state.model_copy(
@@ -401,12 +408,20 @@ def _follow_up_kind(state: CVState, reading: AnswerReading, had_facts: bool) -> 
     ):
         return None
     if reading.outcome == "vague":
-        return "follow_up"
+        # Someone who only repeats themselves has nothing to add; a third try would annoy them.
+        repeated = question.kind == "follow_up" and not _has_news(state, reading)
+        return None if repeated else "follow_up"
     # If the answer already named something similar, there is nothing left to ask.
     nothing_known = not had_facts and not reading.facts
     if reading.outcome == "declined" and slot.priority == "must_have" and nothing_known:
         return "related"
     return None
+
+
+def _has_news(state: CVState, reading: AnswerReading) -> bool:
+    """Tell whether an answer gave at least one fact that was not known yet."""
+    before = _profile(state)
+    return len(_add_facts(before, reading.facts, "").facts) > len(before.facts)
 
 
 def _add_facts(

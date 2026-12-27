@@ -6,7 +6,7 @@ from app.agents.fact_checker import check_draft
 from app.llm import FakeLLM
 from app.schemas.cv import Claim, CVDraft, DraftEntry
 from app.truth import check_claims
-from tests.builders import claim, judge, make_draft, make_profile
+from tests.builders import claim, judge, make_draft, make_fact, make_profile
 
 
 def verdict_on(draft: CVDraft) -> tuple[str, str]:
@@ -58,6 +58,56 @@ def test_planted_fabrication_is_rejected(draft: CVDraft, reason: str) -> None:
 )
 def test_honest_rewording_passes(draft: CVDraft) -> None:
     assert verdict_on(draft)[0] == "supported"
+
+
+def degree_verdict(text: str, said: str, source: str = "interview") -> str:
+    """Check one summary sentence against a degree and the words that proved it."""
+    degree = make_fact(1, "degree", "BA in English").model_copy(
+        update={"quote": said, "source": source}
+    )
+    profile = make_profile().model_copy(update={"facts": [degree]})
+    [verdict] = check_claims(summary(text, "f1"), profile)
+    return verdict.verdict
+
+
+@pytest.mark.parametrize(
+    "said",
+    ["I studied for a BA in English", "BA in English", "I have not finished my BA in English"],
+)
+def test_degree_is_not_called_finished_without_proof(said: str) -> None:
+    """Case a03: "studied for a BA" became "Holds a BA"."""
+    assert degree_verdict("Holds a BA in English.", said) == "unsupported"
+    assert degree_verdict("Studied for a BA in English.", said) == "supported"
+
+
+@pytest.mark.parametrize(
+    "said",
+    ["I have a BA in English", "I studied for a BA in English and graduated in 2020"],
+)
+def test_finished_degree_may_be_called_finished(said: str) -> None:
+    assert degree_verdict("Holds a BA in English.", said) == "supported"
+
+
+def test_finished_degree_is_not_called_ongoing() -> None:
+    """Case a02, second evaluation: "I finished my BS" became "Pursuing a BS"."""
+    assert degree_verdict("Pursuing a BA in English.", "I finished my BA in English") != "supported"
+    assert degree_verdict("Pursuing a BA in English.", "I am studying for a BA") == "supported"
+
+
+async def test_model_sees_what_was_said_about_a_degree() -> None:
+    degree = make_fact(1, "degree", "BA in English").model_copy(
+        update={"quote": "I finished my BA in English", "source": "interview"}
+    )
+    profile = make_profile().model_copy(update={"facts": [degree]})
+    llm = FakeLLM(judge(c1="supported"))
+
+    await check_draft(summary("BA in English.", "f1"), profile, llm)
+
+    assert "I finished my BA in English" in llm.received[0]["claims"]
+
+
+def test_degree_on_the_uploaded_cv_is_not_doubted() -> None:
+    assert degree_verdict("BA in English graduate.", "BA in English", "cv_section") == "supported"
 
 
 def test_achievement_cannot_move_to_another_job() -> None:

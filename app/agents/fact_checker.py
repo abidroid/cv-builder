@@ -8,7 +8,7 @@ other facts, not the Writer's prompt, so it cannot be talked into agreeing.
 
 import json
 
-from app.agents.prompt_loader import load_prompt
+from app.agents.prompt_loader import fact_for_prompt, load_prompt
 from app.llm import StructuredLLM
 from app.schemas.checks import FactCheckReport, Judgements, Verdict
 from app.schemas.cv import Claim, CVDraft
@@ -79,10 +79,7 @@ async def _judge_meaning(
             {
                 "id": claim.id,
                 "text": claim.text,
-                "facts": [
-                    facts[fact_id].model_dump(include={"type", "value", "entry_id"})
-                    for fact_id in claim.fact_ids
-                ],
+                "facts": [fact_for_prompt(facts[fact_id]) for fact_id in claim.fact_ids],
             },
             ensure_ascii=False,
         )

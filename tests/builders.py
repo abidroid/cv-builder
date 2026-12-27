@@ -85,6 +85,7 @@ def reading(
     *facts: AnsweredFact,
     follow_up: str = "",
     covered: tuple[str, ...] = (),
+    denied: tuple[str, ...] = (),
 ) -> AnswerReading:
     """Build the model's report about one answer."""
     return AnswerReading.model_validate(
@@ -92,6 +93,7 @@ def reading(
             "outcome": outcome,
             "facts": [fact.model_dump() for fact in facts],
             "covered_slot_ids": list(covered),
+            "denied_slot_ids": list(denied),
             "follow_up": follow_up,
         }
     )

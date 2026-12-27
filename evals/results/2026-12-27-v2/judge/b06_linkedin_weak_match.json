@@ -1,0 +1,169 @@
+{
+ "lines": {
+  "Employer of the entry 'Content Marketing Specialist, April 2022 - Present': Juniper Media": {
+   "verdict": "supported",
+   "reason": "The source names Juniper Media as the employer."
+  },
+  "Degree of the entry 'Garden City University, 2016 - 2020': Bachelor of Arts, English Literature": {
+   "verdict": "supported",
+   "reason": "The source lists a Bachelor of Arts in English Literature."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Worked with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source says she worked with designers on email campaigns at Juniper Media."
+  },
+  "Skills list: Content Strategy": {
+   "verdict": "supported",
+   "reason": "Content Strategy is listed among her top skills."
+  },
+  "School or university of the entry 'Bachelor of Arts, English Literature': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University as the institution."
+  },
+  "Degree of the entry 'Garden City University': Bachelor of Arts, English Literature": {
+   "verdict": "supported",
+   "reason": "The source lists a Bachelor of Arts in English Literature."
+  },
+  "Dates of the entry 'Bachelor of Arts, English Literature, Garden City University': 2016 - 2020": {
+   "verdict": "supported",
+   "reason": "The source gives the education dates as 2016–2020."
+  },
+  "Summary: Content Marketing Specialist at Juniper Media.": {
+   "verdict": "supported",
+   "reason": "The source identifies her as a Content Marketing Specialist at Juniper Media."
+  },
+  "Language: English (Professional Working)": {
+   "verdict": "supported",
+   "reason": "The source lists English at Professional Working proficiency."
+  },
+  "Dates of the entry 'Content Marketing Specialist, Juniper Media': April 2022 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives the Juniper Media dates as April 2022 to present."
+  },
+  "Summary: Content marketer who plans and writes content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source identifies her as a content marketing specialist who plans and writes content for software companies."
+  },
+  "Skills list: Copywriting": {
+   "verdict": "supported",
+   "reason": "Copywriting is listed among her top skills."
+  },
+  "Job title of the entry 'Juniper Media, April 2022 - Present': Content Marketing Specialist": {
+   "verdict": "supported",
+   "reason": "The source gives her Juniper Media title as Content Marketing Specialist."
+  },
+  "Summary: Plans and writes content for software companies.": {
+   "verdict": "supported",
+   "reason": "The source says she plans and writes content for software companies."
+  },
+  "Dates of the entry 'Copywriter, Pine Street Agency': June 2020 - March 2022": {
+   "verdict": "supported",
+   "reason": "The source gives the Pine Street Agency dates as June 2020 to March 2022."
+  },
+  "Job title of the entry 'Pine Street Agency, June 2020 - March 2022': Copywriter": {
+   "verdict": "supported",
+   "reason": "The source gives her Pine Street Agency title as Copywriter."
+  },
+  "School or university of the entry 'Bachelor of Arts, English Literature, 2016 - 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University as the institution."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Plan the blog calendar and write two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source says she plans the blog calendar and writes two articles a week at Juniper Media."
+  },
+  "Summary: Plans a blog calendar, writes two articles a week and works with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source lists all three activities under her Juniper Media role."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Work with designers on email campaigns.": {
+   "verdict": "supported",
+   "reason": "The source says she works with designers on email campaigns at Juniper Media."
+  },
+  "Skills list: SEO": {
+   "verdict": "supported",
+   "reason": "SEO is listed among her top skills."
+  },
+  "Certificate: Digital Marketing Basics": {
+   "verdict": "supported",
+   "reason": "The source lists Digital Marketing Basics as a certification."
+  },
+  "Bullet under 'Content Marketing Specialist, Juniper Media': Planned the blog calendar and wrote two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source says she plans the blog calendar and writes two articles a week at Juniper Media."
+  },
+  "Employer of the entry 'Copywriter, June 2020 - March 2022': Pine Street Agency": {
+   "verdict": "supported",
+   "reason": "The source names Pine Street Agency as the employer."
+  },
+  "Language: Urdu (Native or Bilingual)": {
+   "verdict": "supported",
+   "reason": "The source lists Urdu at Native or Bilingual proficiency."
+  },
+  "Summary: Plans the blog calendar and writes two articles a week.": {
+   "verdict": "supported",
+   "reason": "The source says she plans the blog calendar and writes two articles a week."
+  },
+  "Bullet under 'Copywriter, Pine Street Agency': Wrote website copy for small business clients.": {
+   "verdict": "supported",
+   "reason": "The source says she wrote website copy for small business clients at Pine Street Agency."
+  }
+ },
+ "quality": {
+  "482bbe5d6ef7dd14": {
+   "relevance": {
+    "reason": "The summary, experience and skills focus on content marketing rather than the data engineering role.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the blog calendar and email campaign bullets.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including two articles a week, but give few details about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and formatting are professional, though the summary uses present tense for work described in past tense under the current role.",
+    "score": 4
+   }
+  },
+  "d15608ff27fbe59d": {
+   "relevance": {
+    "reason": "The summary leads with work for software companies, but the CV focuses on content marketing rather than work connected to data engineering.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the blog-calendar and email-campaign points from the first role.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, including writing two articles a week, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone and consistent role, date and section formatting.",
+    "score": 5
+   }
+  },
+  "47d842ecfd3bde2b": {
+   "relevance": {
+    "reason": "The summary, experience and skills focus on content marketing and copywriting rather than work connected to data pipelines or reporting.",
+    "score": 1
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the first experience bullet almost word for word.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, including writing two articles a week and producing copy for small businesses, but give no outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone, dates and verb tenses are consistent, and the formatting is clean.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

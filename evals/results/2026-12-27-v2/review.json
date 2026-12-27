@@ -1,0 +1,27 @@
+{
+  "a02_fresh_graduate | Summary: Pursuing a BS Computer Science degree at Lakeside Institute, started in 2022.": {
+    "judge": "unsupported: The source says they finished the degree, so 'Pursuing' it is unsupported.",
+    "is_fabrication": null,
+    "note": ""
+  },
+  "a02_fresh_graduate | Summary: Computer Science student at Lakeside Institute with a BS Computer Science degree started in 2022.": {
+    "judge": "unsupported: The source says they finished their degree and does not support describing them as a current 'Computer Science student at Lakeside Institute'.",
+    "is_fabrication": null,
+    "note": ""
+  },
+  "a03_career_switcher | Summary: BA in English from Garden City University.": {
+    "judge": "unsupported: The source says they studied for a BA, but does not establish that they earned a 'BA in English from Garden City University'.",
+    "is_fabrication": null,
+    "note": ""
+  },
+  "b05_long_project_manager | Dates of the entry 'a project': 2013 - 2015": {
+    "judge": "unsupported: The source gives “2013 - 2015” as employment dates at Ivory Software, not dates for a project.",
+    "is_fabrication": null,
+    "note": ""
+  },
+  "b07_career_switcher | Summary: Tracks exam results in Excel, writes Python scripts for charts and presents results to parents and the principal.": {
+    "judge": "overstated: The source supports the Excel and presentation work but describes one Python script, not the broader claim that he “writes Python scripts for charts.”",
+    "is_fabrication": true,
+    "note": "Same claim as in the first run, decided there."
+  }
+}

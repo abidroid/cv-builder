@@ -175,17 +175,57 @@ def test_repeated_fact_is_stored_once() -> None:
 def test_vague_answer_gets_at_most_two_follow_ups() -> None:
     state = make_state(answer="Yes a lot")
     vague = reading("vague", follow_up="For how long?")
+    news = reading("vague", tool("DAX", "DAX"), follow_up="For how long?")
 
     first = next_step(state, vague)
-    second = next_step(first, vague)
-    third = next_step(second, vague)
+    second = next_step(first, news)
+    third = next_step(second, reading("vague", tool("M", "M"), follow_up="Again?"))
 
     assert first.current_question.kind == "follow_up"
     assert first.current_question.text == "For how long?"
     assert second.current_question.slot_id == "s1"
     assert third.current_question.slot_id == "s2"
-    # Nothing concrete was ever said, so the topic must not count as covered.
-    assert third.slots[0].status == "declined"
+    assert third.slots[0].status == "filled"
+
+
+def test_repeated_answer_gets_no_second_follow_up() -> None:
+    """Case a01: the same sentence about the same posts was asked for three times."""
+    vague = reading("vague", tool("Canva", "Canva"), follow_up="Can you say more?")
+
+    first = next_step(make_state(answer="Canva"), vague)
+    second = next_step(first, vague)
+
+    assert first.current_question.kind == "follow_up"
+    assert second.current_question.slot_id == "s2"
+
+
+def test_topic_without_any_facts_does_not_count_as_covered() -> None:
+    vague = reading("vague", follow_up="For how long?")
+
+    result = next_step(next_step(make_state(answer="Yes a lot"), vague), vague)
+
+    assert result.current_question.slot_id == "s2"
+    assert result.slots[0].status == "declined"
+
+
+def test_denied_topic_is_not_asked() -> None:
+    """Case a05: a chef without IT experience was still asked about firewalls."""
+    result = next_step(
+        make_state(answer="I never worked in IT"), reading("declined", denied=("s2",))
+    )
+
+    assert result.slots[1].status == "declined"
+    assert result.current_question is None
+
+
+def test_jobs_and_education_are_asked_even_if_the_model_calls_them_denied() -> None:
+    slots = plan_slots(make_job(("SQL",)), None)
+
+    result = next_step(
+        make_state(answer="No job", slots=slots), reading("declined", denied=("s2",))
+    )
+
+    assert result.current_question.slot_id == "s2"
 
 
 def test_no_experience_gets_one_related_question() -> None:

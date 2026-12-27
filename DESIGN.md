@@ -53,19 +53,20 @@ Two more LLM roles exist only in evaluation and are not part of the product: a *
 
 **Why not more:** the Analyst’s three steps are the same kind of work — reading documents into schemas on the same small model, with no conversation and no decisions about flow — so splitting them into three agents would create agents in name only. Each step still has its own prompt, schema, tests and trace span, and Path B runs the job and CV steps in parallel. The cover letter is a second task for the Writer, held to the same Fact-Checker, rather than a new agent.
 
-**Single-agent baseline:** one Claude Sonnet 5.5 agent with all the same tools and prompts, measured on the same golden set. Result on 16 cases (details in `EVAL.md`):
+**Single-agent baseline:** one Claude Sonnet 5.5 agent with all the same tools and prompts, measured on the same golden set. Result on 16 cases, before and after the fixes that the first run led to (details in `EVAL.md`):
 
-| | Four agents | Single agent |
+| | Four agents, first → second run | Single agent, first → second run |
 | --- | ---: | ---: |
-| Fabrication rate, confirmed | 0.6% (2 of 340 lines) | 0.4% (1 of 256) |
-| Original facts kept (Path B) | 100% | 90.2% |
-| Fact sheet captured (Path A) | 87.4% | 78.2% |
-| Must-have keywords on the CV | 47.5% | 46.2% |
-| CV quality (judge, 1 to 5) | 3.78 | 4.00 |
-| Cost per CV | $0.097 | $0.079 ($0.189 without prompt caching) |
-| Median waiting time | 32 s | 20 s |
+| Fabrication rate | 0.6% → 0.6% (2 of 338 lines) | 0.4% → 0.4% (1 of 231) |
+| Original facts kept (Path B) | 100% → 100% | 90.2% → 83.0% |
+| Fact sheet captured (Path A) | 87.4% → 91.8% | 78.2% → 69.5% |
+| Must-have keywords on the CV | 47.5% → 47.5% | 46.2% → 44.6% |
+| Questions per interview (Path A) | 10.75 → 8.38 | 3.62 → 4.12 |
+| CV quality (judge, 1 to 5) | 3.78 → 3.80 | 4.00 → 3.89 |
+| Cost per CV | $0.097 → $0.088 | $0.079 → $0.079 ($0.198 without prompt caching) |
+| Median waiting time | 32 s → 28 s | 20 s → 18 s |
 
-**By the rule fixed before the run (fabrication, then quality, then cost) the single agent wins.** The fabrication difference is one line, which is far too small to prove anything. The product keeps the four agents for reasons the rule does not cover: the brief asks for an independent Fact-Checker; the single agent silently lost job titles, dates and degrees in 3 of 8 CVs, and here code copies them; and every step can be tested and traced alone. The price is a slower interview with more questions: the Interviewer alone is 61% of the cost.
+**By the rule fixed before the first run (fabrication, then quality, then cost) the single agent wins both times**, by one line, which is far too small to prove anything. In the second run every flagged line is counted, because I was not sure about three of them. The product keeps the four agents for reasons the rule does not cover: the brief asks for an independent Fact-Checker; the single agent silently lost job titles, dates or degrees in 3 of 8 CVs in each run, and here code copies them; and every step can be tested and traced alone. The price is a slower interview with more questions.
 
 **Hand-offs:** every agent returns a Pydantic object that the graph stores in `CVState`; the next node
 reads it from state. No agent parses another agent's free text.
@@ -118,9 +119,9 @@ The Interviewer fills a list of **slots** built from the `JobProfile`, one slot 
 1. **Plan:** turn each must-have and nice-to-have into a slot. Path A also adds basic slots (current role, past roles with dates, education) and one achievement slot; a job without must-haves adds “main skills and tools”. Contact details are not asked: the user types them at profile review, so no model sees them. Path B only adds slots for gaps the Analyst’s gap step marked as plausible.
 2. **Order:** basics first, then must-haves in the JD’s order of importance, then nice-to-haves, then achievements and numbers last. Numbers are asked for (“Did you measure the result?”), never assumed.
 3. **Ask one question per turn.** The graph calls `interrupt()` and waits; the user’s answer resumes it from the Postgres checkpoint, even after a page reload. Opening questions are all written in one call when the interview is planned, so a turn needs one model call (reading the answer; typically 1–2 s, at most about 4 s in the notebook) instead of two. The price: an opening cannot refer to an earlier answer. Follow-ups, and skipping topics an earlier answer covered, do adapt.
-4. **Record:** each answer becomes `Fact` items with source `interview`, the question ID and the user’s exact words. Code checks the proof: the quote must stand in the answer, and the value in the quote or in the question the user confirmed (“Have you used Mailchimp?” “Yes”). After “I don’t have it”, a value named in the question is never stored. An unproven fact gets one retry, then is dropped.
-5. **Follow up on vague answers:** an answer missing a tool, a time span or a scope gets one follow-up, at most two per slot (“Which tools did you use, and for how long?”).
-6. **“I don’t have it”:** the slot is marked declined and nothing is filled in. For a must-have, the Interviewer asks once about related, transferable experience, then moves on. **“Skip”** is handled by code without a model call and moves straight on: a related question after every skip would annoy the user and use up the 12 questions.
+4. **Record:** each answer becomes `Fact` items with source `interview`, the question ID and the user’s exact words. Code checks the proof: the quote must stand in the answer, and the value in the quote or in the question the user confirmed (“Have you used Mailchimp?” “Yes”). After “I don’t have it”, a value named in the question is never stored. The quote of a degree keeps its verb (“I studied for a BA”), so layer 1 can reject “holds a BA” or “pursuing a BA” without proof. The Writer and the Fact-Checker see those words too: when they did not, the Writer guessed. A task that is not tied to a job is stored without an `entry_id`; the Writer may use it in the summary, never under a job. An unproven fact gets one retry, then is dropped.
+5. **Follow up on vague answers:** an answer missing a tool, a time span or a scope gets one follow-up, at most two per slot (“Which tools did you use, and for how long?”). If a follow-up brings no new fact, there is no second one: the evaluation showed the same question asked three times.
+6. **“I don’t have it”:** the slot is marked declined and nothing is filled in. For a must-have, the Interviewer asks once about related, transferable experience, then moves on. **“Skip”** is handled by code without a model call and moves straight on: a related question after every skip would annoy the user and use up the 12 questions. The model also lists other open topics that the answer clearly rules out (“I have no experience in IT”), and code closes them. Only job requirements can be closed this way, never jobs or education. The price: a too broad reading could close a topic that had something to give, so the prompt demands a clear “no”.
 7. **Off-topic or injection attempts:** a short redirect that does not count as a question; after three in a row the interview ends and goes to profile review.
 8. **Stop:** no open slot, or 12 questions asked. The user then reviews and edits every fact before anything is written.
 
@@ -255,6 +256,8 @@ Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no
 ## 9. Prompt design
 
 - One versioned prompt file per agent (`app/agents/prompts/<agent>.vN.md`); the version is logged per call.
+  `CURRENT_VERSIONS` in `prompt_loader.py` names the release in use, for our agents and for the single-agent
+  baseline alike. The first evaluation led to v2 of four prompts (see EVAL.md).
 - Anti-fabrication rules in the Writer prompt: use only listed facts, cite `fact_ids` for every claim,
   never add employers, titles, dates, degrees, certifications, skills, tools or numbers; if a
   requirement is not covered, leave it out rather than imply it.

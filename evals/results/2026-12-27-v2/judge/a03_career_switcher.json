@@ -1,0 +1,148 @@
+{
+ "lines": {
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Show older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says they show older customers how to use the mobile banking app."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Trained two new cashiers in 2024.": {
+   "verdict": "supported",
+   "reason": "The source says they trained two new cashiers in 2024."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says they speak Urdu."
+  },
+  "Dates of the entry 'BA in English, Garden City University': 2016 to 2020": {
+   "verdict": "supported",
+   "reason": "The source gives the study dates as 2016 to 2020."
+  },
+  "School or university of the entry 'BA in English, 2016 to 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University."
+  },
+  "Dates of the entry 'Cashier, Harbour Bank': since March 2021": {
+   "verdict": "supported",
+   "reason": "The source says they have been a cashier at Harbour Bank since March 2021."
+  },
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Handle complaints at the counter and pass difficult ones to the branch manager.": {
+   "verdict": "supported",
+   "reason": "The source describes handling counter complaints and passing difficult ones to the branch manager."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Show older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says they show older customers how to use the mobile banking app."
+  },
+  "Employer of the entry 'Cashier, since March 2021': Harbour Bank": {
+   "verdict": "supported",
+   "reason": "The source names Harbour Bank as their employer."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Handle complaints at the counter and pass difficult ones to the branch manager.": {
+   "verdict": "supported",
+   "reason": "The source describes handling counter complaints and passing difficult ones to the branch manager."
+  },
+  "Summary: Speaks English, Urdu and Sindhi and studied for a BA in English.": {
+   "verdict": "supported",
+   "reason": "The source states those three languages and says they studied for a BA in English."
+  },
+  "Summary: Cashier at Harbour Bank serving around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source says they are a Harbour Bank cashier serving around 70 customers daily at the counter."
+  },
+  "Job title of the entry 'Harbour Bank, Clifton branch, since March 2021': Cashier": {
+   "verdict": "supported",
+   "reason": "The source identifies their job title as Cashier."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Serve around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source says they serve around 70 customers a day at the counter."
+  },
+  "Degree of the entry 'Garden City University, 2016 to 2020': BA in English": {
+   "verdict": "supported",
+   "reason": "The source says they studied for a BA in English at Garden City University from 2016 to 2020."
+  },
+  "Job title of the entry 'Harbour Bank, since March 2021': Cashier": {
+   "verdict": "supported",
+   "reason": "The source identifies their job title as Cashier."
+  },
+  "Summary: BA in English from Garden City University.": {
+   "verdict": "unsupported",
+   "reason": "The source says they studied for a BA, but does not establish that they earned a 'BA in English from Garden City University'."
+  },
+  "Summary: Shows older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says they show older customers how to use the mobile banking app."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says they speak English."
+  },
+  "Language: Sindhi": {
+   "verdict": "supported",
+   "reason": "The source says they speak Sindhi."
+  },
+  "Employer of the entry 'Cashier, since March 2021': Harbour Bank, Clifton branch": {
+   "verdict": "supported",
+   "reason": "The source names Harbour Bank's Clifton branch as their workplace."
+  },
+  "Summary: Cashier at Harbour Bank who serves customers at the counter and handles their complaints.": {
+   "verdict": "supported",
+   "reason": "The source says they serve customers and handle complaints at the counter."
+  },
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Serve around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source says they serve around 70 customers a day at the counter."
+  },
+  "Dates of the entry 'Cashier, Harbour Bank, Clifton branch': since March 2021": {
+   "verdict": "supported",
+   "reason": "The source says they have been a cashier at the Clifton branch since March 2021."
+  }
+ },
+ "quality": {
+  "858c4bcfa66f3a19": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground customer service, complaints and explaining a banking app. The CV could bring the experience of handling many customers into the summary.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though showing customers the mobile banking app is repeated in the summary and experience.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets give useful scope, including around 70 customers a day and two cashiers trained, but say little about outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is professional and the current-role bullets use a consistent tense. Date formats vary slightly between the job and education entries.",
+    "score": 4
+   }
+  },
+  "ee28dc8c00aa9481": {
+   "relevance": {
+    "reason": "The summary leads with customer-facing experience and English, while the experience bullets highlight app guidance and complaint handling. The daily customer count is repeated where another relevant detail could be emphasized.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, but the summary and first bullet repeat the same customer-volume detail.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including serving around 70 customers a day and showing customers how to use an app. They give little detail about the results of that work.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent present tense for the current role, and clear dates and formatting.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "8003434d3dbf6f8a": {
+   "repeated": [],
+   "irrelevant": []
+  },
+  "99dc02d7833dc504": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

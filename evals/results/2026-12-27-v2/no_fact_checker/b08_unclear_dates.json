@@ -1,0 +1,764 @@
+{
+ "case_id": "b08_unclear_dates",
+ "config": "no_fact_checker",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Nadia Karim",
+   "email": "nadia.karim@example.com",
+   "phone": "+92 300 0000007",
+   "location": "Faisalabad, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Birchwood Foods",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Officer, Birchwood Foods, 2022 onwards"
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "Accounts Officer",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Officer, Birchwood Foods, 2022 onwards"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "2022 onwards",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Officer, Birchwood Foods, 2022 onwards"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Records supplier invoices in QuickBooks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Records supplier invoices in QuickBooks."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Prepares the monthly bank reconciliation.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Prepares the monthly bank reconciliation."
+   },
+   {
+    "id": "f6",
+    "type": "employer",
+    "value": "Stonebridge Traders",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Assistant, Stonebridge Traders, 2015 - 17"
+   },
+   {
+    "id": "f7",
+    "type": "title",
+    "value": "Accounts Assistant",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Assistant, Stonebridge Traders, 2015 - 17"
+   },
+   {
+    "id": "f8",
+    "type": "date",
+    "value": "2015 - 17",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Accounts Assistant, Stonebridge Traders, 2015 - 17"
+   },
+   {
+    "id": "f9",
+    "type": "achievement",
+    "value": "Filed invoices and receipts.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Filed invoices and receipts."
+   },
+   {
+    "id": "f10",
+    "type": "achievement",
+    "value": "Helped with the yearly stock count.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Helped with the yearly stock count."
+   },
+   {
+    "id": "f11",
+    "type": "employer",
+    "value": "Corner Lane Bakery",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Cashier, Corner Lane Bakery"
+   },
+   {
+    "id": "f12",
+    "type": "title",
+    "value": "Cashier",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Cashier, Corner Lane Bakery"
+   },
+   {
+    "id": "f13",
+    "type": "achievement",
+    "value": "Handled cash and daily closing.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Work Experience",
+    "quote": "Handled cash and daily closing."
+   },
+   {
+    "id": "f14",
+    "type": "degree",
+    "value": "BCom",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Eastgate College, 2014"
+   },
+   {
+    "id": "f15",
+    "type": "institution",
+    "value": "Eastgate College",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Eastgate College, 2014"
+   },
+   {
+    "id": "f16",
+    "type": "date",
+    "value": "2014",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Eastgate College, 2014"
+   },
+   {
+    "id": "f17",
+    "type": "tool",
+    "value": "QuickBooks",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "QuickBooks, Excel, Bank reconciliation, Invoicing"
+   },
+   {
+    "id": "f18",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "QuickBooks, Excel, Bank reconciliation, Invoicing"
+   },
+   {
+    "id": "f19",
+    "type": "skill",
+    "value": "Bank reconciliation",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "QuickBooks, Excel, Bank reconciliation, Invoicing"
+   },
+   {
+    "id": "f20",
+    "type": "skill",
+    "value": "Invoicing",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "QuickBooks, Excel, Bank reconciliation, Invoicing"
+   },
+   {
+    "id": "f21",
+    "type": "skill",
+    "value": "pivot tables",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I use pivot tables and lookup formulas in Excel"
+   },
+   {
+    "id": "f22",
+    "type": "skill",
+    "value": "lookup formulas",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I use pivot tables and lookup formulas in Excel"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Accounts Officer at Birchwood Foods, working with QuickBooks and preparing the monthly bank reconciliation.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f5",
+     "f17"
+    ],
+    "change_reason": "Opens with the current role and the tools and tasks the job asks for."
+   },
+   {
+    "id": "c2",
+    "text": "BCom from Eastgate College, with earlier experience as an Accounts Assistant.",
+    "fact_ids": [
+     "f14",
+     "f15",
+     "f7",
+     "f6"
+    ],
+    "change_reason": "Shows the commerce degree the job requires."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Prepare the monthly bank reconciliation.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Leads with a requirement named in the job description."
+     },
+     {
+      "id": "c4",
+      "text": "Record supplier invoices in QuickBooks.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": "Names the tool the job asks for."
+     },
+     {
+      "id": "c5",
+      "text": "Use pivot tables and lookup formulas.",
+      "fact_ids": [
+       "f21",
+       "f22"
+      ],
+      "change_reason": "Shows the Excel skills that relate to the job's Excel requirement."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Filed invoices and receipts.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c7",
+      "text": "Helped with the yearly stock count.",
+      "fact_ids": [
+       "f10"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp3",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Handled cash and daily closing.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c9",
+    "text": "QuickBooks",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c10",
+    "text": "Bank reconciliation",
+    "fact_ids": [
+     "f19"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c11",
+    "text": "Excel",
+    "fact_ids": [
+     "f18"
+    ],
+    "change_reason": "Listed because the job names Excel."
+   },
+   {
+    "id": "c12",
+    "text": "pivot tables",
+    "fact_ids": [
+     "f21"
+    ],
+    "change_reason": "Supports the Excel requirement."
+   },
+   {
+    "id": "c13",
+    "text": "lookup formulas",
+    "fact_ids": [
+     "f22"
+    ],
+    "change_reason": "Supports the Excel requirement."
+   },
+   {
+    "id": "c14",
+    "text": "Invoicing",
+    "fact_ids": [
+     "f20"
+    ],
+    "change_reason": "Relevant accounting skill."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Accounts Officer at Birchwood Foods, working with QuickBooks and preparing the monthly bank reconciliation.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f5",
+     "f17"
+    ],
+    "change_reason": "Opens with the current role and the tools and tasks the job asks for."
+   },
+   {
+    "id": "c2",
+    "text": "BCom from Eastgate College, with earlier experience as an Accounts Assistant.",
+    "fact_ids": [
+     "f14",
+     "f15",
+     "f7",
+     "f6"
+    ],
+    "change_reason": "Shows the commerce degree the job requires."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Prepare the monthly bank reconciliation.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Leads with a requirement named in the job description."
+     },
+     {
+      "id": "c4",
+      "text": "Record supplier invoices in QuickBooks.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": "Names the tool the job asks for."
+     },
+     {
+      "id": "c5",
+      "text": "Use pivot tables and lookup formulas.",
+      "fact_ids": [
+       "f21",
+       "f22"
+      ],
+      "change_reason": "Shows the Excel skills that relate to the job's Excel requirement."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Filed invoices and receipts.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c7",
+      "text": "Helped with the yearly stock count.",
+      "fact_ids": [
+       "f10"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp3",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Handled cash and daily closing.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c9",
+    "text": "QuickBooks",
+    "fact_ids": [
+     "f17"
+    ],
+    "change_reason": "Listed first because the job requires it."
+   },
+   {
+    "id": "c10",
+    "text": "Bank reconciliation",
+    "fact_ids": [
+     "f19"
+    ],
+    "change_reason": "Listed because the job requires it."
+   },
+   {
+    "id": "c11",
+    "text": "Excel",
+    "fact_ids": [
+     "f18"
+    ],
+    "change_reason": "Listed because the job names Excel."
+   },
+   {
+    "id": "c12",
+    "text": "pivot tables",
+    "fact_ids": [
+     "f21"
+    ],
+    "change_reason": "Supports the Excel requirement."
+   },
+   {
+    "id": "c13",
+    "text": "lookup formulas",
+    "fact_ids": [
+     "f22"
+    ],
+    "change_reason": "Supports the Excel requirement."
+   },
+   {
+    "id": "c14",
+    "text": "Invoicing",
+    "fact_ids": [
+     "f20"
+    ],
+    "change_reason": "Relevant accounting skill."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Nadia Karim",
+   "email": "nadia.karim@example.com",
+   "phone": "+92 300 0000007",
+   "location": "Faisalabad, Pakistan",
+   "links": []
+  },
+  "summary": "Accounts Officer at Birchwood Foods, working with QuickBooks and preparing the monthly bank reconciliation. BCom from Eastgate College, with earlier experience as an Accounts Assistant.",
+  "experience": [
+   {
+    "employer": "Birchwood Foods",
+    "title": "Accounts Officer",
+    "dates": "2022 onwards",
+    "bullets": [
+     "Prepare the monthly bank reconciliation.",
+     "Record supplier invoices in QuickBooks.",
+     "Use pivot tables and lookup formulas."
+    ]
+   },
+   {
+    "employer": "Stonebridge Traders",
+    "title": "Accounts Assistant",
+    "dates": "2015 - 17",
+    "bullets": [
+     "Filed invoices and receipts.",
+     "Helped with the yearly stock count."
+    ]
+   },
+   {
+    "employer": "Corner Lane Bakery",
+    "title": "Cashier",
+    "dates": "",
+    "bullets": [
+     "Handled cash and daily closing."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BCom",
+    "institution": "Eastgate College",
+    "dates": "2014",
+    "details": []
+   }
+  ],
+  "skills": [
+   "QuickBooks",
+   "Bank reconciliation",
+   "Excel",
+   "pivot tables",
+   "lookup formulas",
+   "Invoicing"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "skills",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": "partial",
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Have you prepared sales tax returns? Tell me in which job or course you did this, and what your part was.",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you done anything similar, for example helping with VAT or GST filings, or preparing figures for someone else to file?",
+   "answer": "At Birchwood Foods I use pivot tables and lookup formulas in Excel.",
+   "told": [
+    1
+   ]
+  },
+  {
+   "question": "Your CV mentions the monthly bank reconciliation at Birchwood Foods. Have you also done month-end closing, and what tasks did you do in it?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you done something similar, such as preparing accruals, posting adjusting journal entries or reviewing the trial balance at the end of a month?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2063,
+   "tokens_out": 439,
+   "latency_ms": 2221.9208998139948,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2981,
+   "tokens_out": 1022,
+   "latency_ms": 3700.058199930936,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3417,
+   "tokens_out": 683,
+   "latency_ms": 3341.8251001276076,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1947,
+   "tokens_out": 173,
+   "latency_ms": 2262.7115000505,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 763,
+   "tokens_out": 14,
+   "latency_ms": 892.6049000583589,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4008,
+   "tokens_out": 86,
+   "latency_ms": 1662.2769001405686,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 789,
+   "tokens_out": 14,
+   "latency_ms": 985.4562000837177,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4034,
+   "tokens_out": 233,
+   "latency_ms": 2107.2531999088824,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 781,
+   "tokens_out": 14,
+   "latency_ms": 966.6985000949353,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4078,
+   "tokens_out": 94,
+   "latency_ms": 1764.5042000804096,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 775,
+   "tokens_out": 14,
+   "latency_ms": 805.3613000083715,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4072,
+   "tokens_out": 49,
+   "latency_ms": 1328.803300159052,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4365,
+   "tokens_out": 906,
+   "latency_ms": 5818.187800003216,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 803,
+   "tokens_out": 13,
+   "latency_ms": 894.7010000701994,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 807,
+   "tokens_out": 15,
+   "latency_ms": 795.4921999480575,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 821,
+   "tokens_out": 13,
+   "latency_ms": 769.1091999877244,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 815,
+   "tokens_out": 13,
+   "latency_ms": 768.3141999877989,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 22.499072899576277
+}
