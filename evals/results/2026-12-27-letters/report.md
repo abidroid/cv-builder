@@ -9,6 +9,7 @@ Producing these results cost $1.99, judge and candidate included.
 | --- | ---: |
 | Cases (failed) | 16 (0) |
 | Lines on all CVs | 324 |
+| **Fabrication rate, confirmed by me** | 0.3% |
 | Fabrication rate, flagged by the judge | 0.3% |
 | Skills the candidate does not have (code) | 0 |
 | Fact preservation (B) | 100.0% |
@@ -38,6 +39,7 @@ Producing these results cost $1.99, judge and candidate included.
 | --- | ---: |
 | Cases (failed) | 8 (0) |
 | Lines on all CVs | 111 |
+| **Fabrication rate, confirmed by me** | 0.9% |
 | Fabrication rate, flagged by the judge | 0.9% |
 | Skills the candidate does not have (code) | 0 |
 | Must-have keywords after | 36.5% |

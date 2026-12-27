@@ -281,6 +281,7 @@ judge's opinion.
 | Metric (multi_agent) | second run | third run |
 | --- | ---: | ---: |
 | Lines flagged by the judge | 2 of 338 | 1 of 324 |
+| **Fabrication rate** (second run: strict count; third: confirmed by me) | 0.6% | 0.3% |
 | Fact preservation (B) | 100% | 100% |
 | Fact sheet captured (A) | 91.8% | 88.7% |
 | Must-have keywords after | 47.5% | 43.9% |
@@ -295,10 +296,11 @@ prompts did not change in between, so I read this as chance between runs, but on
 
 | Case | On the CV | The source | My decision |
 | --- | --- | --- | --- |
-| a04 | Under "Junior Tester, Cobalt Apps": "Tested the APIs of the school app with Postman." | The tasks belong to the current job at Pixel Orchard | Open |
+| a04 | Under "Junior Tester, Cobalt Apps": "Tested the APIs of the school app with Postman." | The tasks belong to the current job at Pixel Orchard | Fabrication |
 
 The judge flagged one line, but the problem is bigger: **all three bullets of that job** are copies of the
-current job's tasks. Asked about the earlier job, the simulated candidate repeated them, and the Interviewer
+current job's tasks. Counting all three would give 3 of 324 (0.9%); the table counts only what the judge flagged,
+as in the earlier runs. Asked about the earlier job, the simulated candidate repeated them, and the Interviewer
 stored them for both jobs. Our Fact-Checker could not notice, because by then the facts said so. Two weaknesses
 met here: the test candidate answers with whole sentences from its sheet, also when they do not fit the question,
 and the Interviewer does not become suspicious when two jobs have the same tasks. A user would see the

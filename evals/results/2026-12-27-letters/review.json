@@ -1,7 +1,7 @@
 {
   "a04_junior_to_senior | Bullet under 'Junior Tester, Cobalt Apps': Tested the APIs of the school app with Postman.": {
     "judge": "unsupported: The source associates testing the school app's APIs with Pixel Orchard, not the Cobalt Apps role.",
-    "is_fabrication": null,
-    "note": ""
+    "is_fabrication": true,
+    "note": "The task belongs to the current job at Pixel Orchard, not to Cobalt Apps."
   }
 }

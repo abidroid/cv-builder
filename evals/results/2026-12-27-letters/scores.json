@@ -146,7 +146,7 @@
   "flagged": {
    "Bullet under 'Junior Tester, Cobalt Apps': Tested the APIs of the school app with Postman.": "unsupported: The source associates testing the school app's APIs with Pixel Orchard, not the Cobalt Apps role."
   },
-  "confirmed": null,
+  "confirmed": 1,
   "absent_skills": [],
   "kept": null,
   "lost": [],
