@@ -12,7 +12,8 @@
 These points and sections 1 to 8 describe the **first run** of 27 December 2026: 16 cases, 3 systems, no
 failed case (`evals/results/2026-12-27/`). I then fixed the problems it showed and ran everything again:
 **section 9**. Both runs are shown in full; nothing was replaced. **Section 10** adds the cover letters:
-16 letters, 76 sentences about the person, none flagged by the judge.
+16 letters, 76 sentences about the person, none flagged by the judge. **Section 11** repeats two cases after
+two repairs.
 
 ## 1. Method
 
@@ -245,7 +246,8 @@ not pay for a third full run.
   nothing was done to make it worse.
 - My 12 blind grades belong to the first run. I did not grade new CVs.
 - Still open: a02 shows "started in 2022" as the date and leaves out June 2026. In b07 one job title was read
-  from the CV together with its employer and dates. Both can be corrected at the review.
+  from the CV together with its employer and dates (repaired later, section 11). Both can be corrected at the
+  review.
 
 **Cost of the whole evaluation:** first run $3.05, side test $0.46, trials $0.66, second run $2.89, degree
 check $0.49: $7.55 in total.
@@ -311,6 +313,29 @@ stored for the second job. The evaluation was not run again, so the numbers abov
 repeated in other words still gets through.
 
 **Still open from section 9:** in b07 a job title is sometimes read together with its employer and dates. I saw it
-again when I tried the app by hand.
+again when I tried the app by hand. Repaired in section 11.
 
 **Cost of this run:** $1.99, judge and candidate included.
+
+## 11. Check of two repairs (a04 and b07)
+
+Sections 9 and 10 left two defects: copied tasks under the wrong job (a04) and a job title that contained its
+employer and dates (b07). Both are repaired by code. I ran only these two cases again with `multi_agent`
+(`evals/results/2026-12-27-phase9/`, $0.25 with judge and candidate).
+
+| | a04 | b07 |
+| --- | --- | --- |
+| Before | Three tasks of Pixel Orchard also stood under Cobalt Apps | One title held the employer and the dates too |
+| Now | Cobalt Apps has its title and dates and no copied task | "Mathematics Teacher", with employer and dates in their own fields |
+| Lines flagged by the judge | 0 of 17 | 0 of 22 |
+
+None of the 12 letter sentences was flagged; our Fact-Checker had stopped one before that.
+
+**What this does not show**
+
+- Two cases say nothing about averages, so the tables above stay as they are.
+- b07 failed only in some runs, so one good run could be luck. Therefore I also ran the repair, without a model, over
+  the saved facts of all 25 Path B results of `multi_agent`. It changed exactly the two broken b07 titles, both
+  to "Mathematics Teacher", and nothing else.
+- The evaluation talks to the graph directly. The new question about contradicting facts belongs to the API and
+  the website, so it is proven by a test and a picture (`docs/evidence/`), not by this run.

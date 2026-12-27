@@ -1,0 +1,7 @@
+{"step":"judge_claims.v1","model":"gpt-6.1-terra","tokens_in":1591,"tokens_out":675,"latency_ms":10851.461299927905,"cache_read":0,"cache_write":0}
+{"step":"judge_letter.v1","model":"gpt-6.1-terra","tokens_in":786,"tokens_out":311,"latency_ms":5492.9845000151545,"cache_read":0,"cache_write":0}
+{"step":"judge_quality.v1","model":"gpt-6.1-terra","tokens_in":778,"tokens_out":321,"latency_ms":5228.349300101399,"cache_read":0,"cache_write":0}
+{"step":"judge_interview.v1","model":"gpt-6.1-terra","tokens_in":866,"tokens_out":192,"latency_ms":6543.538299854845,"cache_read":0,"cache_write":0}
+{"step":"judge_claims.v1","model":"gpt-6.1-terra","tokens_in":1799,"tokens_out":750,"latency_ms":11713.581199990585,"cache_read":0,"cache_write":0}
+{"step":"judge_letter.v1","model":"gpt-6.1-terra","tokens_in":762,"tokens_out":277,"latency_ms":4857.985999900848,"cache_read":0,"cache_write":0}
+{"step":"judge_quality.v1","model":"gpt-6.1-terra","tokens_in":813,"tokens_out":319,"latency_ms":5609.132600016892,"cache_read":0,"cache_write":0}
