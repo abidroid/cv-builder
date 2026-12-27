@@ -127,6 +127,7 @@ class AnswerReading(BaseModel):
             such experience, or does not want to say) or ``off_topic``.
         facts: Facts the answer states.
         covered_slot_ids: Other open slots that this answer already answers.
+        denied_slot_ids: Other open slots that this answer clearly rules out.
         follow_up: The next question if the answer was vague or declined.
     """
 
@@ -144,6 +145,7 @@ class AnswerReading(BaseModel):
                         }
                     ],
                     "covered_slot_ids": [],
+                    "denied_slot_ids": [],
                     "follow_up": "What did you build with Power BI, and for how long?",
                 }
             ]
@@ -153,6 +155,7 @@ class AnswerReading(BaseModel):
     outcome: Literal["answered", "vague", "declined", "off_topic"]
     facts: list[AnsweredFact]
     covered_slot_ids: list[str] = Field(description="Other open topics this answer covers.")
+    denied_slot_ids: list[str] = Field(description="Other open topics it clearly rules out.")
     follow_up: str = Field(description="Next question if vague or declined; otherwise empty.")
 
 

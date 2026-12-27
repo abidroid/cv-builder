@@ -15,6 +15,15 @@ from app.schemas.profile import CandidateProfile
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 
+# The release in use where it is not the first. One list for the agents and for the
+# single-agent baseline, so the evaluation always compares them on the same prompts.
+CURRENT_VERSIONS = {
+    "interviewer_answer": 2,
+    "interviewer_questions": 2,
+    "writer_cv": 2,
+    "fact_checker": 2,
+}
+
 USER_ANSWER = "user_answer"
 # Any "<" that starts one of our own tags, opening or closing, in any case.
 _OUR_TAGS = re.compile(r"<(?=\s*/?\s*(?:document|user_answer)\b)", re.IGNORECASE)
@@ -41,12 +50,12 @@ class Prompt:
 
 
 @lru_cache
-def load_prompt(name: str, version: int = 1, directory: Path = PROMPTS_DIR) -> Prompt:
+def load_prompt(name: str, version: int | None = None, directory: Path = PROMPTS_DIR) -> Prompt:
     """Read a prompt file once and reuse it afterwards.
 
     Args:
         name: Agent step, e.g. ``analyst_job``.
-        version: Which release to load.
+        version: Which release to load; by default the one in `CURRENT_VERSIONS`, else 1.
         directory: Where the file is; the evaluation keeps its prompts apart.
 
     Returns:
@@ -55,6 +64,7 @@ def load_prompt(name: str, version: int = 1, directory: Path = PROMPTS_DIR) -> P
     Raises:
         FileNotFoundError: If that version does not exist.
     """
+    version = version or CURRENT_VERSIONS.get(name, 1)
     path = directory / f"{name}.v{version}.md"
     return Prompt(name=name, version=version, text=path.read_text(encoding="utf-8").strip())
 

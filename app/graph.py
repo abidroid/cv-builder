@@ -309,7 +309,9 @@ class Nodes:
             return await read_answer(state, llm)
         guard = self._haiku()
         kind: MessageKind = "manipulation"
-        blocked = AnswerReading(outcome="off_topic", facts=[], covered_slot_ids=[], follow_up="")
+        blocked = AnswerReading(
+            outcome="off_topic", facts=[], covered_slot_ids=[], denied_slot_ids=[], follow_up=""
+        )
         reading = blocked
         if not contains_instructions(answer):
             kind, reading = await asyncio.gather(

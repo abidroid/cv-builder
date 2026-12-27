@@ -82,6 +82,18 @@ _PROTECTED = re.compile(
     re.IGNORECASE,
 )
 
+# A CV sentence that says a degree was finished ...
+_SAYS_FINISHED = re.compile(
+    r"\b(?:holds?|holding|holder|graduated?|completed|finished|earned|obtained)\b", re.IGNORECASE
+)
+# ... needs an answer that says so too: "I finished", or "I have a BA" without "studied for".
+_FINISHED = re.compile(
+    r"\b(?:finished|completed|graduated?|earned|obtained|received|passed|got)\b", re.IGNORECASE
+)
+_HAS = re.compile(r"\b(?:have|hold|did)\b", re.IGNORECASE)
+_STUDIED = re.compile(r"\b(?:stud(?:y|ied|ying)|started|dropped|left)\b", re.IGNORECASE)
+_NEGATION = re.compile(r"\b(?:not|never|without)\b|n['\u2019]t\b", re.IGNORECASE)
+
 _WORD = re.compile(r"[^\W\d_][\w+#]*(?:\.[^\W_][\w+#]*)*")
 
 
@@ -181,6 +193,12 @@ def _find_claim_problems(
     if is_skill and not any(contains_verbatim(fact.value, claim.text) for fact in cited):
         problems.append("A skill must be copied word for word from a cited fact.")
 
+    if _SAYS_FINISHED.search(claim.text) and any(_may_be_unfinished(fact) for fact in cited):
+        problems.append(
+            "The person did not say that the degree was finished: name it without 'holds', "
+            "'graduate' or 'completed'."
+        )
+
     invented = {
         "Numbers": sorted(_numbers_in(claim.text) - _numbers_in(source)),
         "Names": [name for name in _names_in(claim.text) if not _is_named(source, name)],
@@ -201,6 +219,19 @@ def _find_claim_problems(
         if found
     ]
     return problems
+
+
+def _may_be_unfinished(fact: Fact) -> bool:
+    """Tell whether a degree from the interview was never called finished.
+
+    A degree on an uploaded CV, or one the user confirmed by editing it, is not doubted.
+    """
+    if fact.type != "degree" or fact.source != "interview":
+        return False
+    if _NEGATION.search(fact.quote):
+        return True
+    has_it = _HAS.search(fact.quote) and not _STUDIED.search(fact.quote)
+    return not (_FINISHED.search(fact.quote) or has_it)
 
 
 def _numbers_in(text: str) -> set[str]:

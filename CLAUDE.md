@@ -64,7 +64,7 @@ Missing information becomes a question to the user, never a guess. Concretely:
 | LLM access | `langchain-anthropic` `ChatAnthropic(...).with_structured_output(<PydanticModel>, method="json_schema")`, always through `app/llm.py`; `langchain-openai` for the judge only. 60 s timeout, 2 retries; after that raise `UpstreamUnavailableError` -> 503 |
 | Structured outputs | Pydantic v2 models for every agent input/output (`app/schemas/`). Invalid output -> retry once with the validation error -> fail |
 | State | One typed `CVState` passed through all nodes; checkpointed to Neon after every step (thread_id = session id) |
-| Loop limits | `MAX_INTERVIEW_QUESTIONS=12`, max 2 follow-ups per slot (a "related experience" question counts as one), `MAX_REWRITES=2` (3 drafts; only rejected claims are rewritten); CV length `MAX_BULLETS_PER_ENTRY=6`, `MAX_BULLETS_TOTAL=20`; 3 off-topic turns in a row end the interview |
+| Loop limits | `MAX_INTERVIEW_QUESTIONS=12`, max 2 follow-ups per slot (a "related experience" question counts as one; no second one if the first brought no new fact), `MAX_REWRITES=2` (3 drafts; only rejected claims are rewritten); CV length `MAX_BULLETS_PER_ENTRY=6`, `MAX_BULLETS_TOTAL=20`; 3 off-topic turns in a row end the interview |
 | Interview | Slot filling from the JobProfile (see DESIGN.md "Interview strategy"); one question per `interrupt()`; ends when no slot is open. "skip" = code, no LLM; "I don't have it" on a must-have = one related question. Contact details only at profile review |
 | Truthfulness | Fact store with ids + sources; Writer cites fact_ids; layer 1 = deterministic checks; layer 2 = Fact-Checker LLM verdict per claim (supported / unsupported / overstated); failing claims rewritten, then dropped and logged |
 | PDF / DOCX parsing | PyMuPDF (text blocks, sorted for two-column layouts) and python-docx (paragraphs + tables). Scanned PDF (no text layer) -> pages rendered to PNG -> Claude Haiku vision. No Tesseract, no resume-parsing APIs (banned) |
@@ -99,8 +99,8 @@ app/
   agents/                 prompt_loader.py (load prompts, wrap user text in data tags) + one module per agent: analyst.py (steps: analyse_job, parse_cv, analyse_gaps), interviewer.py,
                           writer.py (write_cv, rewrite_claims, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
-                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2)
-  truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, protected attributes)
+                          interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2 and name it in `CURRENT_VERSIONS`; in use as v2: interviewer_questions, interviewer_answer, writer_cv, fact_checker)
+  truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, finished degrees, protected attributes)
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
   changelog.py            original facts vs final draft, linked by fact id, + Writer reasons
