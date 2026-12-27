@@ -115,7 +115,7 @@ evals/
   simulated_candidate.py  answers only from the hidden fact sheet
   metrics.py              fabrication rate, fact preservation, keyword coverage, interview efficiency (pure, unit tested)
   judge.py                LLM judge: every CV line against the source, CV quality, interview
-  labels.py, labels/      blind grading sheet of 12 CVs, my grades, agreement with the judge
+  labels.py, labels/      blind grading sheet of 12 CVs (first run), my grades, agreement with the judge
   systems.py              runs a case through the real graph; no_fact_checker = its first draft
   schemas.py costs.py     EvalConfig, CaseResult; token prices and the budget guard
   make_job_profiles.py    froze cases/job_profiles.json, the keyword ruler for scoring

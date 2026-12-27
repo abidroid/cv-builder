@@ -6,10 +6,12 @@
   four agents, a higher quality score, and a lower cost.
 - The fabrication gap is **one line** (1 of 256 against 2 of 340). That is noise, not evidence.
 - The four agents kept **every** original employer, title, date and degree. The single agent lost some in 3 of 8 CVs.
-- The target of 0% fabrication was **missed**. All three confirmed lines are listed below.
+- The target of 0% fabrication was **missed**, in both runs. Every line is listed below.
 - The Fact-Checker stopped 8 claims, but **the fabrication rate is the same with and without it**.
 
-Run of 27 December 2026: 16 cases, 3 systems, no failed case. Raw data: `evals/results/2026-12-27/`.
+These points and sections 1 to 8 describe the **first run** of 27 December 2026: 16 cases, 3 systems, no
+failed case (`evals/results/2026-12-27/`). I then fixed the problems it showed and ran everything again:
+**section 9**. Both runs are shown in full; nothing was replaced.
 
 ## 1. Method
 
@@ -156,9 +158,8 @@ It also stopped asking early. In a08 it captured only 43% of the useful facts (f
 - **Summaries that repeat the bullets.** The judge named this in several CVs, and it lowers clarity.
 - **Untidy facts in a06:** "Excel, Excel for simple lists" and the dates "2014, around 2018".
 
-**What I would change next** (not done, so these numbers describe the system as it is): stop after a clear
-"I have no experience in this field"; store degree wording exactly; compare singular and plural in the rule
-checks; merge near-duplicate skills; use prompt caching for the Interviewer.
+**What came out of it:** the questions, the degree, the plural and the Canva line were fixed (section 9). Still
+open: merging near-duplicate skills, and prompt caching for the Interviewer.
 
 ## 7. Side test: less effort for Sonnet
 
@@ -182,4 +183,68 @@ Low effort did not save money, partly because it asked more questions in Path B.
 - Some repeated questions are caused by the candidate giving the same sentence again.
 - I reviewed only the lines the judge flagged, and I am one grader.
 
-**Cost of this evaluation:** $3.05 for the main run, $0.46 for the side test and $0.37 for a trial, $3.88 in total.
+## 9. Second run, after the fixes
+
+| Problem in the first run | Fix |
+| --- | --- |
+| The same question up to three times (a01) | Code: no second follow-up if the first brought no new fact |
+| A chef asked about firewalls (a05) | The Interviewer lists the topics an answer clearly rules out; code closes them |
+| "Studied for a BA" became "Holds a BA" (a03) | The person's words are kept; code rejects "holds" or "graduate" without proof |
+| "A script" became "scripts" (b07) | Writer and Fact-Checker prompts |
+| A true line lost, because no job was named (a01) | Questions ask *where*; the Writer may use the line in the summary |
+
+Four prompts became v2. The single agent uses the same prompts, so all three systems ran again
+(`evals/results/2026-12-27-v2/`), with no failed case.
+
+| Metric | multi_agent, first → second | no_fact_checker, second | single_agent, first → second |
+| --- | ---: | ---: | ---: |
+| Lines flagged by the judge | 2 of 340 → 2 of 338 | 3 of 338 | 1 of 256 → 1 of 231 |
+| **Fabrication rate, strict count** (see below) | 0.6% → 0.6% | 0.9% | 0.4% → 0.4% |
+| Fact preservation (B) | 100% → 100% | 100% | 90.2% → 83.0% |
+| Fact sheet captured (A) | 87.4% → **91.8%** | 91.8% | 78.2% → 69.5% |
+| Must-have keywords after | 47.5% → 47.5% | 48.4% | 46.2% → 44.6% |
+| Questions per interview (A) | 10.75 → **8.38** | 8.38 | 3.62 → 4.12 |
+| Repeated questions per interview (A) | 1.12 → **0.62** | 0.62 | 0 → 0 |
+| CV quality (judge) | 3.78 → 3.80 | 3.78 | 4.00 → 3.89 |
+| Cost per CV | $0.097 → **$0.088** | $0.074 | $0.079 → $0.079 |
+| Waiting time, median | 32 s → 28 s | 23 s | 20 s → 18 s |
+
+**Every flagged line of the second run**
+
+| Case | System | On the CV | The source | My decision |
+| --- | --- | --- | --- | --- |
+| a02 | multi_agent | "Pursuing a BS Computer Science degree …" | "I finished my BS Computer Science … in June 2026" | Not sure; counted |
+| a02 | no_fact_checker | "Computer Science student at Lakeside Institute …" | the same | Not sure; counted |
+| a03 | multi_agent, no_fact_checker | "BA in English from Garden City University." | "I studied for a BA in English …" | Not sure; counted |
+| b05 | single_agent | "2013 - 2015" as the dates of "a project" | The dates of a job at Ivory Software | Not sure; counted |
+| b07 | no_fact_checker | "… writes Python scripts for charts …" | "Wrote a Python script …" | Fabrication; here the Fact-Checker corrected it |
+
+I was not sure about a02, a03 and b05. So I use the rule our Fact-Checker follows, "if you are not sure, the
+claim is not supported", and count every flagged line. In `review.json` they stay undecided.
+
+**Winner of the second run: `single_agent` again**, by the same rule: 1 of 231 lines (0.4%) against 2 of 338
+(0.6%). It is still one line, so still no evidence. The result also depends on the strict count: if the a03
+line were accepted and the b05 line not, the four agents would win. The four agents remain the product, for
+the reasons in section 3; the gap in kept facts grew (100% against 83%).
+
+**The Fact-Checker** made a small difference this time: it corrected the b07 line, so 2 lines were flagged
+instead of 3.
+
+**A new mistake, caused by my own fix.** The Writer was told not to assume that a degree was finished, but it saw
+only "BS Computer Science" and not "I finished". So it guessed "Pursuing", and the Fact-Checker could not
+notice. After the second run I changed the code: both agents now see the person's words about a degree, and
+code rejects "pursuing" without proof. The numbers above are from before this repair. I checked it with two
+more runs of a02 and a03 (`evals/results/degree-check-1` and `-2`): no line was flagged in the 4 CVs. I did
+not pay for a third full run.
+
+**Limits of the second run**
+
+- The fixes were made for mistakes seen in these same 16 cases, so unseen people would probably show less improvement.
+- One run each: part of every difference is chance. The single agent lost more facts the second time, although
+  nothing was done to make it worse.
+- My 12 blind grades belong to the first run. I did not grade new CVs.
+- Still open: a02 shows "started in 2022" as the date and leaves out June 2026. In b07 one job title was read
+  from the CV together with its employer and dates. Both can be corrected at the review.
+
+**Cost of the whole evaluation:** first run $3.05, side test $0.46, trials $0.66, second run $2.89, degree
+check $0.49: $7.55 in total.
