@@ -58,6 +58,8 @@ from app.llm import FakeLLM  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.schemas.activity import ActivityEntry  # noqa: E402
 from app.schemas.interview import MessageVerdict  # noqa: E402
+from app.schemas.letter import LetterWork  # noqa: E402
+from app.schemas.profile import CandidateProfile  # noqa: E402
 from app.schemas.state import CVState  # noqa: E402
 from app.security import create_access_token, limiter  # noqa: E402
 from app.services.activity_service import create_activity_recorder  # noqa: E402
@@ -155,6 +157,8 @@ async def db_engine() -> AsyncIterator[AsyncEngine]:
     engine = create_db_engine(settings.test_database_url.get_secret_value())
     async with engine.begin() as conn:
         await conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{TEST_SCHEMA}"'))
+        # create_all skips tables that exist, so a new column would never arrive.
+        await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
     yield engine
     await engine.dispose()
@@ -274,6 +278,17 @@ class GraphHarness:
     async def answer(self, text: str) -> CVState:
         """Answer the current question."""
         return await self.send(Command(resume=text))
+
+    async def ask_for_letter(self) -> CVState:
+        """Ask for a cover letter after the CV, as the session service does."""
+        await self.graph.aupdate_state(self._config, {"letter": LetterWork()}, as_node="finish")
+        return await self.send(None)
+
+    async def write_again(self, profile: CandidateProfile) -> CVState:
+        """Generate the CV once more, as the session service does."""
+        update = {"profile": profile}
+        await self.graph.aupdate_state(self._config, update, as_node="review_profile")
+        return await self.send(None)
 
     async def state(self) -> CVState:
         """Load the state from the checkpoint."""

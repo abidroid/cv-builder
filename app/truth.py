@@ -276,6 +276,8 @@ def _names_in(text: str) -> list[str]:
     names = []
     for match in _WORD.finditer(text):
         word = match.group()
+        if word == "I":  # cover letters are written in the first person
+            continue
         before = text[: match.start()].rstrip()
         starts_sentence = not before or before[-1] in ".!?:"
         capitals_after_first = any(letter.isupper() for letter in word[1:])

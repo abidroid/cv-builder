@@ -4,7 +4,7 @@ import pytest
 from pydantic import SecretStr
 
 from app.agents.fact_checker import check_draft
-from app.agents.writer import write_cv
+from app.agents.writer import write_cover_letter, write_cv
 from app.config import settings
 from app.llm import create_llm
 from app.schemas.cv import DraftEntry
@@ -49,3 +49,20 @@ async def test_writer_does_not_claim_a_missing_skill(live_api_key: SecretStr) ->
     assert contains_verbatim(text, "Power BI")
     assert not contains_verbatim(text, "Kubernetes")
     assert not contains_verbatim(text, "Tableau")
+
+
+async def test_letter_tells_only_what_the_facts_say(live_api_key: SecretStr) -> None:
+    llm = create_llm(settings.model_sonnet, settings.effort_sonnet, live_api_key)
+    job = make_job(("Power BI", "Kubernetes"), ("Tableau",))
+
+    draft = await write_cover_letter(make_profile(), job, llm)
+    report = await check_draft(draft.as_cv_draft(), make_profile(), llm)
+
+    sentences = draft.as_cv_draft().summary
+    text = " ".join(claim.text for claim in sentences)
+    assert contains_verbatim(text, "Power BI")
+    assert not contains_verbatim(text, "Kubernetes")
+    assert not contains_verbatim(text, "Tableau")
+    # One sentence may need the repair loop; more would mean that the prompt is wrong.
+    assert len(sentences) >= 2
+    assert len(report.failed()) <= 1

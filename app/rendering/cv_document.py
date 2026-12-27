@@ -17,7 +17,7 @@ from app.schemas.cv import (
     ExperienceEntry,
     SectionName,
 )
-from app.schemas.profile import CandidateProfile, section_of
+from app.schemas.profile import CandidateProfile, ContactInfo, section_of
 
 _SEPARATOR = " | "
 
@@ -27,12 +27,13 @@ class Block:
     """One paragraph of the CV.
 
     Attributes:
-        kind: Which style it gets. ``entry`` is the line above a job's bullets.
+        kind: Which style it gets. ``entry`` is the line above a job's bullets, and
+            ``paragraph`` is the text of a letter, with space above.
         text: The words; the bold part of an ``entry``.
         rest: What follows the bold part of an ``entry``.
     """
 
-    kind: Literal["name", "contact", "heading", "entry", "bullet", "text"]
+    kind: Literal["name", "contact", "heading", "entry", "bullet", "text", "paragraph"]
     text: str
     rest: str = ""
 
@@ -135,15 +136,20 @@ def to_blocks(document: CVDocument) -> list[Block]:
     Returns:
         The blocks in reading order; sections without content are left out.
     """
-    contact = document.contact
-    details = [contact.location, contact.phone, contact.email, *contact.links]
-    blocks = [Block("name", contact.full_name)] if contact.full_name else []
-    if any(details):
-        blocks.append(Block("contact", _SEPARATOR.join(part for part in details if part)))
+    blocks = contact_blocks(document.contact)
     for section in document.section_order:
         content = _section_blocks(document, section)
         if content:
             blocks += [Block("heading", section.capitalize()), *content]
+    return blocks
+
+
+def contact_blocks(contact: ContactInfo) -> list[Block]:
+    """Lay out the header that the CV and the letter share: name and contact details."""
+    details = [contact.location, contact.phone, contact.email, *contact.links]
+    blocks = [Block("name", contact.full_name)] if contact.full_name else []
+    if any(details):
+        blocks.append(Block("contact", _SEPARATOR.join(part for part in details if part)))
     return blocks
 
 
