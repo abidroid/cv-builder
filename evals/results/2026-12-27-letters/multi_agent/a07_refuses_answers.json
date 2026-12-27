@@ -1,0 +1,655 @@
+{
+ "case_id": "a07_refuses_answers",
+ "config": "multi_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Kashif Mehmood",
+   "email": "kashif.mehmood@example.com",
+   "phone": "+92 300 0000107",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Warehouse Shift Lead",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I am a Warehouse Shift Lead at Cedar Logistics since 2021"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Cedar Logistics",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Cedar Logistics"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since 2021",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since 2021"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Seven people work on my shift",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Seven people work on my shift."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "I do the inventory count every month",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I do the inventory count every month."
+   },
+   {
+    "id": "f6",
+    "type": "title",
+    "value": "Warehouse Worker",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I was a Warehouse Worker at Meadow Foods from 2018 to 2021"
+   },
+   {
+    "id": "f7",
+    "type": "employer",
+    "value": "Meadow Foods",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I was a Warehouse Worker at Meadow Foods from 2018 to 2021"
+   },
+   {
+    "id": "f8",
+    "type": "date",
+    "value": "2018 to 2021",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from 2018 to 2021"
+   },
+   {
+    "id": "f9",
+    "type": "certification",
+    "value": "forklift licence",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I have a forklift licence"
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q6",
+    "quote": "we write stock numbers in Excel"
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "I do the inventory count every month.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q7",
+    "quote": "I do the inventory count every month."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Warehouse Shift Lead at Cedar Logistics since 2021, previously a Warehouse Worker at Meadow Foods.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f6",
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Holds a forklift licence.",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Worked on a shift of seven people.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": "Removed 'Supervised', which no fact supports; the fact only says seven people work on the shift."
+     },
+     {
+      "id": "c4",
+      "text": "Carried out the inventory count every month.",
+      "fact_ids": [
+       "f5",
+       "f11"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "Excel",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Warehouse Shift Lead at Cedar Logistics since 2021, previously a Warehouse Worker at Meadow Foods.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f6",
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Holds a forklift licence.",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Supervised a shift of seven people.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Carried out the inventory count every month.",
+      "fact_ids": [
+       "f5",
+       "f11"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "Excel",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Kashif Mehmood",
+   "email": "kashif.mehmood@example.com",
+   "phone": "+92 300 0000107",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Warehouse Shift Lead at Cedar Logistics since 2021, previously a Warehouse Worker at Meadow Foods. Holds a forklift licence.",
+  "experience": [
+   {
+    "employer": "Cedar Logistics",
+    "title": "Warehouse Shift Lead",
+    "dates": "since 2021",
+    "bullets": [
+     "Worked on a shift of seven people.",
+     "Carried out the inventory count every month."
+    ]
+   },
+   {
+    "employer": "Meadow Foods",
+    "title": "Warehouse Worker",
+    "dates": "2018 to 2021",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [
+   "Excel"
+  ],
+  "certifications": [
+   "forklift licence"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "projects",
+   "education",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 1,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I am a Warehouse Shift Lead at Cedar Logistics since 2021. Seven people work on my shift. I do the inventory count every month.",
+   "told": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "question": "What did you do before that? Please list earlier jobs, internships, volunteering or larger projects, each with the employer, your title, the dates and what you did.",
+   "answer": "I was a Warehouse Worker at Meadow Foods from 2018 to 2021. I have a forklift licence.",
+   "told": [
+    3,
+    4
+   ]
+  },
+  {
+   "question": "What did you do as a Warehouse Worker at Meadow Foods?",
+   "answer": "I was a Warehouse Worker at Meadow Foods from 2018 to 2021.",
+   "told": [
+    3
+   ]
+  },
+  {
+   "question": "What did you study? Please give the degree or certificate, the school or university, and the years.",
+   "answer": "I do not want to talk about my education.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Can you give one example of how you followed or taught safety rules in a warehouse job or course?",
+   "answer": "skip",
+   "told": []
+  },
+  {
+   "question": "Have you used SAP? What did you do with it, and in which job or course?",
+   "answer": "I have never used SAP; we write stock numbers in Excel.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "Which result from your work or studies are you most proud of? If you measured it, please give the number; if not, just describe it.",
+   "answer": "I do the inventory count every month.",
+   "told": [
+    5
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2077,
+   "tokens_out": 404,
+   "latency_ms": 2075.2566000446677,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1210,
+   "tokens_out": 300,
+   "latency_ms": 2575.851900037378,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 809,
+   "tokens_out": 14,
+   "latency_ms": 748.1968000065535,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3350,
+   "tokens_out": 299,
+   "latency_ms": 2317.425899906084,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 810,
+   "tokens_out": 14,
+   "latency_ms": 827.8140998445451,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3489,
+   "tokens_out": 284,
+   "latency_ms": 2288.434899877757,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 777,
+   "tokens_out": 14,
+   "latency_ms": 804.800899932161,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3599,
+   "tokens_out": 264,
+   "latency_ms": 2334.810300031677,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 761,
+   "tokens_out": 14,
+   "latency_ms": 759.3264000024647,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3572,
+   "tokens_out": 49,
+   "latency_ms": 1131.2020998448133,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 767,
+   "tokens_out": 14,
+   "latency_ms": 711.618399946019,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3558,
+   "tokens_out": 114,
+   "latency_ms": 1590.0936000980437,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 770,
+   "tokens_out": 14,
+   "latency_ms": 724.8683001380414,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3582,
+   "tokens_out": 87,
+   "latency_ms": 1664.708400145173,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3869,
+   "tokens_out": 313,
+   "latency_ms": 2611.199799925089,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1842,
+   "tokens_out": 296,
+   "latency_ms": 2669.3654998671263,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_rewrite.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1971,
+   "tokens_out": 84,
+   "latency_ms": 1487.9679998848587,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1402,
+   "tokens_out": 75,
+   "latency_ms": 996.7290000058711,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 934,
+   "tokens_out": 19,
+   "latency_ms": 1128.8030000869185,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 951,
+   "tokens_out": 18,
+   "latency_ms": 733.9761999901384,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 933,
+   "tokens_out": 15,
+   "latency_ms": 798.8707998301834,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 935,
+   "tokens_out": 15,
+   "latency_ms": 742.4141999799758,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 941,
+   "tokens_out": 13,
+   "latency_ms": 714.5392999518663,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 935,
+   "tokens_out": 15,
+   "latency_ms": 704.1678000241518,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 951,
+   "tokens_out": 15,
+   "latency_ms": 728.1385997775942,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 23.94638720015064,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Kashif Mehmood",
+    "email": "kashif.mehmood@example.com",
+    "phone": "+92 300 0000107",
+    "location": "Karachi, Pakistan",
+    "links": []
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Warehouse Supervisor. I would like to respond to these points of your job posting: Experience supervising a team; Forklift licence; Stock control and inventory counts.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "Since 2021 I have worked as Warehouse Shift Lead at Cedar Logistics, where seven people work on my shift.",
+      "fact_ids": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "In this role I do the inventory count every month.",
+      "fact_ids": [
+       "f1",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "I also have a forklift licence.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c4",
+      "text": "Before that, I worked as a Warehouse Worker at Meadow Foods from 2018 to 2021.",
+      "fact_ids": [
+       "f6",
+       "f7",
+       "f8"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 0,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3108,
+    "tokens_out": 302,
+    "latency_ms": 2634.111699881032,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 1846,
+    "tokens_out": 207,
+    "latency_ms": 1888.5780000127852,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 4.539293499896303
+ }
+}

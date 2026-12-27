@@ -1,0 +1,146 @@
+{
+ "lines": {
+  "Employer of the entry 'Junior Tester, December 2023 to December 2024': Cobalt Apps": {
+   "verdict": "supported",
+   "reason": "The source identifies Cobalt Apps as the employer for the Junior Tester role."
+  },
+  "Dates of the entry 'Junior Tester, Cobalt Apps': December 2023 to December 2024": {
+   "verdict": "supported",
+   "reason": "The source gives December 2023 to December 2024 as the dates of the Junior Tester role."
+  },
+  "Dates of the entry 'BS Software Engineering, Lakeside Institute': 2019 to 2023": {
+   "verdict": "supported",
+   "reason": "The source gives 2019 to 2023 as the dates of the degree."
+  },
+  "Sentence of the cover letter: I also help my team lead with the test plan, and my skills include writing test cases.": {
+   "verdict": "supported",
+   "reason": "The source says the person helps their team lead with the test plan and writes test cases."
+  },
+  "Bullet under 'Junior Tester, Cobalt Apps': Helped the team lead with the test plan.": {
+   "verdict": "supported",
+   "reason": "The source says the person helps their team lead with the test plan without specifying which job it belongs to."
+  },
+  "Degree of the entry 'Lakeside Institute, 2019 to 2023': BS Software Engineering": {
+   "verdict": "supported",
+   "reason": "The source states the degree was a BS in Software Engineering."
+  },
+  "Skills list: write test cases": {
+   "verdict": "supported",
+   "reason": "The source says the person writes test cases."
+  },
+  "Bullet under 'Junior Tester, Cobalt Apps': Wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium without specifying which job they were written for."
+  },
+  "Sentence of the cover letter: Before that, I worked as a Junior Tester at Cobalt Apps from December 2023 to December 2024.": {
+   "verdict": "supported",
+   "reason": "The source states this role, employer, and date range."
+  },
+  "Summary: Helps with test plans and writes test cases.": {
+   "verdict": "supported",
+   "reason": "The source says the person helps with the test plan and writes test cases."
+  },
+  "Employer of the entry 'QA Engineer, since January 2025': Pixel Orchard": {
+   "verdict": "supported",
+   "reason": "The source identifies Pixel Orchard as the employer for the QA Engineer role."
+  },
+  "Sentence of the cover letter: Since January 2025 I have worked as a QA Engineer at Pixel Orchard, where I test the APIs of the school app with Postman.": {
+   "verdict": "supported",
+   "reason": "The source states the role, employer, start date, and Postman API testing work."
+  },
+  "Skills list: Selenium": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote automated tests with Selenium."
+  },
+  "Skills list: Postman": {
+   "verdict": "supported",
+   "reason": "The source says the person tests APIs with Postman."
+  },
+  "School or university of the entry 'BS Software Engineering, 2019 to 2023': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source identifies Lakeside Institute as the institution awarding the degree."
+  },
+  "Job title of the entry 'Pixel Orchard, since January 2025': QA Engineer": {
+   "verdict": "supported",
+   "reason": "The source identifies the Pixel Orchard title as QA Engineer."
+  },
+  "Dates of the entry 'QA Engineer, Pixel Orchard': since January 2025": {
+   "verdict": "supported",
+   "reason": "The source says the QA Engineer role at Pixel Orchard began in January 2025."
+  },
+  "Summary: QA Engineer at Pixel Orchard who tests APIs with Postman and automates tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source states the Pixel Orchard role and describes API testing with Postman and automated tests with Selenium."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Help the team lead with the test plan.": {
+   "verdict": "supported",
+   "reason": "The source says the person helps their team lead with the test plan without specifying which job it belongs to."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium without specifying which job they were written for."
+  },
+  "Sentence of the cover letter: In that role I wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium without specifying which role they were written in."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Test the APIs of the school app with Postman.": {
+   "verdict": "supported",
+   "reason": "The source says the person tests the school app's APIs with Postman at Pixel Orchard."
+  },
+  "Job title of the entry 'Cobalt Apps, December 2023 to December 2024': Junior Tester": {
+   "verdict": "supported",
+   "reason": "The source identifies the Cobalt Apps title as Junior Tester."
+  },
+  "Bullet under 'Junior Tester, Cobalt Apps': Tested the APIs of the school app with Postman.": {
+   "verdict": "unsupported",
+   "reason": "The source associates testing the school app's APIs with Pixel Orchard, not the Cobalt Apps role."
+  }
+ },
+ "quality": {
+  "838adcdde236309d": {
+   "relevance": {
+    "reason": "The summary and first experience bullets immediately foreground Selenium, Postman and test-plan work, matching the job’s terminology.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The two roles repeat nearly identical bullets, and the skills list uses the awkward phrase “write test cases.”",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets identify concrete tasks, tools and approximately 40 automated tests, but give little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV is concise and professional, but the current role mixes past tense (“Wrote”) with present tense (“Test” and “Help”).",
+    "score": 3
+   }
+  }
+ },
+ "letters": {
+  "717af74811ab61e7": {
+   "relevance": {
+    "reason": "The letter addresses the Senior QA Engineer role with examples involving Selenium, Postman and test planning. It makes a clear connection to several of the job’s requirements.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The experience is easy to follow, though the sentence listing points from the job posting is somewhat stiff.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter gives concrete examples, including approximately 40 Selenium tests and API testing for a school app. It provides little detail about the work’s outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and professional, although the opening’s direct reference to the job posting reads a little stiffly.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "ce8dcf6f2d223e1f": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

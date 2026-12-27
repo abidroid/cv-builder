@@ -1,0 +1,885 @@
+{
+ "case_id": "b02_two_column_backend",
+ "config": "multi_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Bilal Hashmi",
+   "email": "bilal.hashmi@example.com",
+   "phone": "+92 300 0000002",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "Backend developer with experience in Python web services and payment systems",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Header",
+    "quote": "Backend developer with experience in Python web services and payment systems"
+   },
+   {
+    "id": "f2",
+    "type": "skill",
+    "value": "Python",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Python"
+   },
+   {
+    "id": "f3",
+    "type": "tool",
+    "value": "FastAPI",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "FastAPI"
+   },
+   {
+    "id": "f4",
+    "type": "tool",
+    "value": "PostgreSQL",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "PostgreSQL"
+   },
+   {
+    "id": "f5",
+    "type": "tool",
+    "value": "Docker",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Docker"
+   },
+   {
+    "id": "f6",
+    "type": "tool",
+    "value": "Git",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Git"
+   },
+   {
+    "id": "f7",
+    "type": "degree",
+    "value": "BS Computer Science",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BS Computer Science"
+   },
+   {
+    "id": "f8",
+    "type": "institution",
+    "value": "Lakeside Institute",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Lakeside Institute"
+   },
+   {
+    "id": "f9",
+    "type": "date",
+    "value": "2014 - 2018",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "2014 - 2018"
+   },
+   {
+    "id": "f10",
+    "type": "language",
+    "value": "English",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "English"
+   },
+   {
+    "id": "f11",
+    "type": "language",
+    "value": "Urdu",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "Urdu"
+   },
+   {
+    "id": "f12",
+    "type": "employer",
+    "value": "Orchid Payments",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Backend Developer, Orchid Payments"
+   },
+   {
+    "id": "f13",
+    "type": "title",
+    "value": "Backend Developer",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Backend Developer, Orchid Payments"
+   },
+   {
+    "id": "f14",
+    "type": "date",
+    "value": "Jan 2021 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Jan 2021 - Present"
+   },
+   {
+    "id": "f15",
+    "type": "achievement",
+    "value": "Built REST APIs in FastAPI for card and wallet payments.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Built REST APIs in FastAPI for card and wallet payments."
+   },
+   {
+    "id": "f16",
+    "type": "tool",
+    "value": "FastAPI",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Built REST APIs in FastAPI for card and wallet payments."
+   },
+   {
+    "id": "f17",
+    "type": "achievement",
+    "value": "Moved nightly settlement jobs from cron scripts to a queue.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Moved nightly settlement jobs from cron scripts to a queue."
+   },
+   {
+    "id": "f18",
+    "type": "achievement",
+    "value": "Reviewed code for a team of four developers.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed code for a team of four developers."
+   },
+   {
+    "id": "f19",
+    "type": "employer",
+    "value": "Cedar Logistics",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Software Engineer, Cedar Logistics"
+   },
+   {
+    "id": "f20",
+    "type": "title",
+    "value": "Software Engineer",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Software Engineer, Cedar Logistics"
+   },
+   {
+    "id": "f21",
+    "type": "date",
+    "value": "Aug 2018 - Dec 2020",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Aug 2018 - Dec 2020"
+   },
+   {
+    "id": "f22",
+    "type": "achievement",
+    "value": "Maintained a Django application that tracks deliveries.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Maintained a Django application that tracks deliveries."
+   },
+   {
+    "id": "f23",
+    "type": "tool",
+    "value": "Django",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Maintained a Django application that tracks deliveries."
+   },
+   {
+    "id": "f24",
+    "type": "achievement",
+    "value": "Added automated tests to the order module.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Added automated tests to the order module."
+   },
+   {
+    "id": "f25",
+    "type": "achievement",
+    "value": "Expense tracker",
+    "entry_id": "proj1",
+    "source": "cv_section",
+    "source_ref": "Projects",
+    "quote": "Expense tracker"
+   },
+   {
+    "id": "f26",
+    "type": "achievement",
+    "value": "Personal project written in Python with a PostgreSQL database.",
+    "entry_id": "proj1",
+    "source": "cv_section",
+    "source_ref": "Projects",
+    "quote": "Personal project written in Python with a PostgreSQL database."
+   },
+   {
+    "id": "f27",
+    "type": "tool",
+    "value": "Python",
+    "entry_id": "proj1",
+    "source": "cv_section",
+    "source_ref": "Projects",
+    "quote": "Personal project written in Python with a PostgreSQL database."
+   },
+   {
+    "id": "f28",
+    "type": "tool",
+    "value": "PostgreSQL",
+    "entry_id": "proj1",
+    "source": "cv_section",
+    "source_ref": "Projects",
+    "quote": "Personal project written in Python with a PostgreSQL database."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Backend developer with experience in Python web services and payment systems.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept close to the original and leads with the job's focus on backend and Python."
+   },
+   {
+    "id": "c2",
+    "text": "Built REST APIs in FastAPI for card and wallet payments, and maintained a Django application.",
+    "fact_ids": [
+     "f15",
+     "f16",
+     "f22",
+     "f23"
+    ],
+    "change_reason": "Combines the FastAPI and Django experience the job asks for."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Built REST APIs in FastAPI for card and wallet payments.",
+      "fact_ids": [
+       "f15",
+       "f16"
+      ],
+      "change_reason": "Puts the payment and FastAPI work first, as the job asks for both."
+     },
+     {
+      "id": "c4",
+      "text": "Moved nightly settlement jobs from cron scripts to a queue.",
+      "fact_ids": [
+       "f17"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c5",
+      "text": "Reviewed code for a team of four developers.",
+      "fact_ids": [
+       "f18"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Maintained a Django application that tracks deliveries.",
+      "fact_ids": [
+       "f22",
+       "f23"
+      ],
+      "change_reason": "Names Django, which the job asks for."
+     },
+     {
+      "id": "c7",
+      "text": "Added automated tests to the order module.",
+      "fact_ids": [
+       "f24"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "proj1",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Expense tracker: a personal project written in Python with a PostgreSQL database.",
+      "fact_ids": [
+       "f25",
+       "f26",
+       "f27",
+       "f28"
+      ],
+      "change_reason": "Shows Python and PostgreSQL, which the job asks for."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c9",
+    "text": "Python",
+    "fact_ids": [
+     "f2"
+    ],
+    "change_reason": "Listed first as the job's main requirement."
+   },
+   {
+    "id": "c10",
+    "text": "FastAPI",
+    "fact_ids": [
+     "f3"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c11",
+    "text": "Django",
+    "fact_ids": [
+     "f23"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c12",
+    "text": "PostgreSQL",
+    "fact_ids": [
+     "f4"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c13",
+    "text": "Docker",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c14",
+    "text": "Git",
+    "fact_ids": [
+     "f6"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "projects",
+   "education",
+   "languages"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Backend developer with experience in Python web services and payment systems.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept close to the original and leads with the job's focus on backend and Python."
+   },
+   {
+    "id": "c2",
+    "text": "Built REST APIs in FastAPI for card and wallet payments, and maintained a Django application.",
+    "fact_ids": [
+     "f15",
+     "f16",
+     "f22",
+     "f23"
+    ],
+    "change_reason": "Combines the FastAPI and Django experience the job asks for."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Built REST APIs in FastAPI for card and wallet payments.",
+      "fact_ids": [
+       "f15",
+       "f16"
+      ],
+      "change_reason": "Puts the payment and FastAPI work first, as the job asks for both."
+     },
+     {
+      "id": "c4",
+      "text": "Moved nightly settlement jobs from cron scripts to a queue.",
+      "fact_ids": [
+       "f17"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c5",
+      "text": "Reviewed code for a team of four developers.",
+      "fact_ids": [
+       "f18"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Maintained a Django application that tracks deliveries.",
+      "fact_ids": [
+       "f22",
+       "f23"
+      ],
+      "change_reason": "Names Django, which the job asks for."
+     },
+     {
+      "id": "c7",
+      "text": "Added automated tests to the order module.",
+      "fact_ids": [
+       "f24"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "proj1",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Expense tracker: a personal project written in Python with a PostgreSQL database.",
+      "fact_ids": [
+       "f25",
+       "f26",
+       "f27",
+       "f28"
+      ],
+      "change_reason": "Shows Python and PostgreSQL, which the job asks for."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c9",
+    "text": "Python",
+    "fact_ids": [
+     "f2"
+    ],
+    "change_reason": "Listed first as the job's main requirement."
+   },
+   {
+    "id": "c10",
+    "text": "FastAPI",
+    "fact_ids": [
+     "f3"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c11",
+    "text": "Django",
+    "fact_ids": [
+     "f23"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c12",
+    "text": "PostgreSQL",
+    "fact_ids": [
+     "f4"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c13",
+    "text": "Docker",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": "Required by the job."
+   },
+   {
+    "id": "c14",
+    "text": "Git",
+    "fact_ids": [
+     "f6"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "projects",
+   "education",
+   "languages"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Bilal Hashmi",
+   "email": "bilal.hashmi@example.com",
+   "phone": "+92 300 0000002",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Backend developer with experience in Python web services and payment systems. Built REST APIs in FastAPI for card and wallet payments, and maintained a Django application.",
+  "experience": [
+   {
+    "employer": "Orchid Payments",
+    "title": "Backend Developer",
+    "dates": "Jan 2021 - Present",
+    "bullets": [
+     "Built REST APIs in FastAPI for card and wallet payments.",
+     "Moved nightly settlement jobs from cron scripts to a queue.",
+     "Reviewed code for a team of four developers."
+    ]
+   },
+   {
+    "employer": "Cedar Logistics",
+    "title": "Software Engineer",
+    "dates": "Aug 2018 - Dec 2020",
+    "bullets": [
+     "Maintained a Django application that tracks deliveries.",
+     "Added automated tests to the order module."
+    ]
+   }
+  ],
+  "projects": [
+   "Expense tracker: a personal project written in Python with a PostgreSQL database."
+  ],
+  "education": [
+   {
+    "degree": "BS Computer Science",
+    "institution": "Lakeside Institute",
+    "dates": "2014 - 2018",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Python",
+   "FastAPI",
+   "Django",
+   "PostgreSQL",
+   "Docker",
+   "Git"
+  ],
+  "certifications": [],
+  "languages": [
+   "English",
+   "Urdu"
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "projects",
+   "education",
+   "languages",
+   "certifications"
+  ]
+ },
+ "fit": "partial",
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Your CV mentions Docker. What have you done with Docker and Kubernetes, and in which job, course or project?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you used Docker or Kubernetes in any other way, for example in a course or a personal project?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you used AWS? Which AWS services did you use, and in which job, course or project?",
+   "answer": "I don't have that.",
+   "told": []
+  },
+  {
+   "question": "Have you used any other cloud platform, for example Azure or Google Cloud, in a job, course or project?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2055,
+   "tokens_out": 388,
+   "latency_ms": 2136.6019998677075,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3100,
+   "tokens_out": 1367,
+   "latency_ms": 4431.501700077206,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3695,
+   "tokens_out": 1338,
+   "latency_ms": 6443.136299960315,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2272,
+   "tokens_out": 105,
+   "latency_ms": 1668.5639000497758,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 767,
+   "tokens_out": 14,
+   "latency_ms": 689.1838000155985,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4334,
+   "tokens_out": 80,
+   "latency_ms": 1404.0310999844223,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 761,
+   "tokens_out": 14,
+   "latency_ms": 906.4776001032442,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4328,
+   "tokens_out": 49,
+   "latency_ms": 1403.7275998853147,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 758,
+   "tokens_out": 14,
+   "latency_ms": 747.8037001565099,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4311,
+   "tokens_out": 83,
+   "latency_ms": 1617.5736000295728,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 764,
+   "tokens_out": 14,
+   "latency_ms": 684.358200058341,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4317,
+   "tokens_out": 78,
+   "latency_ms": 1383.208999875933,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4566,
+   "tokens_out": 909,
+   "latency_ms": 5539.575800066814,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2569,
+   "tokens_out": 600,
+   "latency_ms": 3634.378500049934,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 27.65235870028846,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Bilal Hashmi",
+    "email": "bilal.hashmi@example.com",
+    "phone": "+92 300 0000002",
+    "location": "Karachi, Pakistan",
+    "links": []
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Backend Engineer. I would like to respond to these points of your job posting: Experience with FastAPI or Django; PostgreSQL; Experience with payment integrations.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "As a Backend Developer at Orchid Payments since January 2021, I built REST APIs in FastAPI for card and wallet payments.",
+      "fact_ids": [
+       "f12",
+       "f13",
+       "f14",
+       "f15"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "I also moved nightly settlement jobs from cron scripts to a queue and reviewed code for a team of four developers.",
+      "fact_ids": [
+       "f17",
+       "f18",
+       "f12"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Before that, I worked as a Software Engineer at Cedar Logistics, where I maintained a Django application that tracks deliveries.",
+      "fact_ids": [
+       "f19",
+       "f20",
+       "f21",
+       "f22",
+       "f23"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c4",
+      "text": "Outside of work, I wrote an expense tracker as a personal project in Python with a PostgreSQL database.",
+      "fact_ids": [
+       "f25",
+       "f26",
+       "f27",
+       "f28"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "I also work with Docker.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 0,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3804,
+    "tokens_out": 418,
+    "latency_ms": 3495.377300074324,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2214,
+    "tokens_out": 360,
+    "latency_ms": 2894.2748999688774,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 6.413384599843994
+ }
+}

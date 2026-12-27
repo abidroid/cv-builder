@@ -1,0 +1,145 @@
+{
+ "lines": {
+  "Sentence of the cover letter: Before that, from June 2017 to January 2020, I worked as HR Assistant at Summit Clinics, where I filed contracts and updated leave records.": {
+   "verdict": "supported",
+   "reason": "The source gives this role, employer, dates and responsibilities."
+  },
+  "Sentence of the cover letter: I also prepare the employment contracts there.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares employment contracts at Maple Textiles."
+  },
+  "Sentence of the cover letter: I keep records for 250 employees at Maple Textiles.": {
+   "verdict": "supported",
+   "reason": "The source says she keeps records for 250 employees at Maple Textiles."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Keep records for 250 employees.": {
+   "verdict": "supported",
+   "reason": "The source says she keeps records for 250 employees at Maple Textiles."
+  },
+  "School or university of the entry 'BBA Human Resources, 2013 - 2017': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source names Hillview College."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel and says she uses it for payroll."
+  },
+  "Skills list: Record keeping": {
+   "verdict": "supported",
+   "reason": "The source lists record keeping as a skill."
+  },
+  "Job title of the entry 'Maple Textiles, Feb 2020 - Present': HR Officer": {
+   "verdict": "supported",
+   "reason": "The source gives her title at Maple Textiles as HR Officer."
+  },
+  "Sentence of the cover letter: My background in the field also includes a BBA in Human Resources from Hillview College.": {
+   "verdict": "supported",
+   "reason": "The source states that she has a BBA in Human Resources from Hillview College."
+  },
+  "Degree of the entry 'Hillview College, 2013 - 2017': BBA Human Resources": {
+   "verdict": "supported",
+   "reason": "The source lists a BBA in Human Resources."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Prepare the monthly payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly payroll sheet in Excel at Maple Textiles."
+  },
+  "Dates of the entry 'BBA Human Resources, Hillview College': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives the education dates as 2013–2017."
+  },
+  "Sentence of the cover letter: As HR Officer at Maple Textiles, a role I have held since February 2020, I write the job advertisements and schedule interviews.": {
+   "verdict": "supported",
+   "reason": "The source gives the role, start date and responsibilities at Maple Textiles."
+  },
+  "Sentence of the cover letter: Each month I prepare the payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says she prepares the monthly payroll sheet in Excel."
+  },
+  "Skills list: Payroll": {
+   "verdict": "supported",
+   "reason": "The source lists payroll as a skill."
+  },
+  "Dates of the entry 'HR Officer, Maple Textiles': Feb 2020 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives the Maple Textiles dates as February 2020 to present."
+  },
+  "Job title of the entry 'Summit Clinics, Jun 2017 - Jan 2020': HR Assistant": {
+   "verdict": "supported",
+   "reason": "The source gives her title at Summit Clinics as HR Assistant."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Write job advertisements, schedule interviews and prepare employment contracts.": {
+   "verdict": "supported",
+   "reason": "The source attributes all three responsibilities to her role at Maple Textiles."
+  },
+  "Summary: Writes job advertisements, schedules interviews and prepares employment contracts, and prepares the monthly payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source states all four responsibilities at Maple Textiles."
+  },
+  "Summary: HR officer with experience in recruitment and staff records.": {
+   "verdict": "supported",
+   "reason": "The source describes her as an HR officer with experience in recruitment and staff records."
+  },
+  "Employer of the entry 'HR Assistant, Jun 2017 - Jan 2020': Summit Clinics": {
+   "verdict": "supported",
+   "reason": "The source names Summit Clinics as the employer for this role."
+  },
+  "Skills list: Recruitment": {
+   "verdict": "supported",
+   "reason": "The source lists recruitment as a skill."
+  },
+  "Employer of the entry 'HR Officer, Feb 2020 - Present': Maple Textiles": {
+   "verdict": "supported",
+   "reason": "The source names Maple Textiles as the employer for this role."
+  },
+  "Dates of the entry 'HR Assistant, Summit Clinics': Jun 2017 - Jan 2020": {
+   "verdict": "supported",
+   "reason": "The source gives the Summit Clinics dates as June 2017 to January 2020."
+  },
+  "Bullet under 'HR Assistant, Summit Clinics': Filed contracts and updated leave records.": {
+   "verdict": "supported",
+   "reason": "The source says she filed contracts and updated leave records at Summit Clinics."
+  }
+ },
+ "quality": {
+  "d7665d3e5183efcb": {
+   "relevance": {
+    "reason": "The summary, skills and first bullets foreground recruitment, payroll and Excel, while the experience section gives relevant tenure and employee-record scope.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the first two experience bullets almost word for word.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks, including maintaining records for 250 employees, but give few details about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and dates, formatting and verb tenses are consistent.",
+    "score": 5
+   }
+  }
+ },
+ "letters": {
+  "a8d3c09e3bdf3059": {
+   "relevance": {
+    "reason": "The letter addresses recruitment, contracts and payroll, and its experience keeping records for 250 employees fits the scale of the role. It is tailored to the position, though it does not connect its experience to being a first contact for HR questions.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The experience is easy to follow chronologically, but the opening list of job requirements is stiff and repeats points explained in the next paragraph.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter gives concrete examples, including preparing payroll in Excel and keeping records for 250 employees. It offers fewer details about the results of that work.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, and the closing offers an interview without being presumptuous. The opening is somewhat stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

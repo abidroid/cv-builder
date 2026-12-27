@@ -1,0 +1,602 @@
+{
+ "case_id": "b06_linkedin_weak_match",
+ "config": "multi_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Hina Qureshi",
+   "email": "hina.qureshi@example.com",
+   "phone": null,
+   "location": "Lahore, Punjab, Pakistan",
+   "links": [
+    "www.linkedin.com/in/hina-qureshi-example"
+   ]
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "skill",
+    "value": "Content Strategy",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "Content Strategy"
+   },
+   {
+    "id": "f2",
+    "type": "skill",
+    "value": "SEO",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "SEO"
+   },
+   {
+    "id": "f3",
+    "type": "skill",
+    "value": "Copywriting",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "Copywriting"
+   },
+   {
+    "id": "f4",
+    "type": "language",
+    "value": "English (Professional Working)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "English (Professional Working)"
+   },
+   {
+    "id": "f5",
+    "type": "language",
+    "value": "Urdu (Native or Bilingual)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Languages",
+    "quote": "Urdu (Native or Bilingual)"
+   },
+   {
+    "id": "f6",
+    "type": "certification",
+    "value": "Digital Marketing Basics",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Certifications",
+    "quote": "Digital Marketing Basics"
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "I plan and write content for software companies.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Summary",
+    "quote": "I plan and write content for software companies."
+   },
+   {
+    "id": "f8",
+    "type": "employer",
+    "value": "Juniper Media",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Juniper Media"
+   },
+   {
+    "id": "f9",
+    "type": "title",
+    "value": "Content Marketing Specialist",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Content Marketing Specialist"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "April 2022 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "April 2022 - Present (2 years 9 months)"
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "Plan the blog calendar and write two articles a week.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Plan the blog calendar and write two articles a week."
+   },
+   {
+    "id": "f12",
+    "type": "achievement",
+    "value": "Work with designers on email campaigns.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Work with designers on email campaigns."
+   },
+   {
+    "id": "f13",
+    "type": "employer",
+    "value": "Pine Street Agency",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Pine Street Agency"
+   },
+   {
+    "id": "f14",
+    "type": "title",
+    "value": "Copywriter",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Copywriter"
+   },
+   {
+    "id": "f15",
+    "type": "date",
+    "value": "June 2020 - March 2022",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "June 2020 - March 2022 (1 year 10 months)"
+   },
+   {
+    "id": "f16",
+    "type": "achievement",
+    "value": "Wrote website copy for small business clients.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Wrote website copy for small business clients."
+   },
+   {
+    "id": "f17",
+    "type": "degree",
+    "value": "Bachelor of Arts, English Literature",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Bachelor of Arts, English Literature (2016 - 2020)"
+   },
+   {
+    "id": "f18",
+    "type": "institution",
+    "value": "Garden City University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Garden City University"
+   },
+   {
+    "id": "f19",
+    "type": "date",
+    "value": "2016 - 2020",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Bachelor of Arts, English Literature (2016 - 2020)"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Content marketer who plans and writes content for software companies.",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": "Removed first person and kept only what the facts state."
+   },
+   {
+    "id": "c2",
+    "text": "Currently Content Marketing Specialist at Juniper Media, planning a blog calendar and writing two articles a week.",
+    "fact_ids": [
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "change_reason": "Added the current role and kept the weekly writing detail from the facts."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Plan the blog calendar and write two articles a week.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept the facts, with a tighter wording."
+     },
+     {
+      "id": "c4",
+      "text": "Work with designers on email campaigns.",
+      "fact_ids": [
+       "f12"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c5",
+      "text": "Wrote website copy for small business clients.",
+      "fact_ids": [
+       "f16"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c6",
+    "text": "Content Strategy",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c7",
+    "text": "SEO",
+    "fact_ids": [
+     "f2"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c8",
+    "text": "Copywriting",
+    "fact_ids": [
+     "f3"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "certifications",
+   "languages"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Content marketer who plans and writes content for software companies.",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": "Removed first person and kept only what the facts state."
+   },
+   {
+    "id": "c2",
+    "text": "Currently Content Marketing Specialist at Juniper Media, planning a blog calendar and writing two articles a week.",
+    "fact_ids": [
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "change_reason": "Added the current role and kept the weekly writing detail from the facts."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Plan the blog calendar and write two articles a week.",
+      "fact_ids": [
+       "f11"
+      ],
+      "change_reason": "Kept the facts, with a tighter wording."
+     },
+     {
+      "id": "c4",
+      "text": "Work with designers on email campaigns.",
+      "fact_ids": [
+       "f12"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c5",
+      "text": "Wrote website copy for small business clients.",
+      "fact_ids": [
+       "f16"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c6",
+    "text": "Content Strategy",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c7",
+    "text": "SEO",
+    "fact_ids": [
+     "f2"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c8",
+    "text": "Copywriting",
+    "fact_ids": [
+     "f3"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "certifications",
+   "languages"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Hina Qureshi",
+   "email": "hina.qureshi@example.com",
+   "phone": null,
+   "location": "Lahore, Punjab, Pakistan",
+   "links": [
+    "www.linkedin.com/in/hina-qureshi-example"
+   ]
+  },
+  "summary": "Content marketer who plans and writes content for software companies. Currently Content Marketing Specialist at Juniper Media, planning a blog calendar and writing two articles a week.",
+  "experience": [
+   {
+    "employer": "Juniper Media",
+    "title": "Content Marketing Specialist",
+    "dates": "April 2022 - Present",
+    "bullets": [
+     "Plan the blog calendar and write two articles a week.",
+     "Work with designers on email campaigns."
+    ]
+   },
+   {
+    "employer": "Pine Street Agency",
+    "title": "Copywriter",
+    "dates": "June 2020 - March 2022",
+    "bullets": [
+     "Wrote website copy for small business clients."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "Bachelor of Arts, English Literature",
+    "institution": "Garden City University",
+    "dates": "2016 - 2020",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Content Strategy",
+   "SEO",
+   "Copywriting"
+  ],
+  "certifications": [
+   "Digital Marketing Basics"
+  ],
+  "languages": [
+   "English (Professional Working)",
+   "Urdu (Native or Bilingual)"
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "certifications",
+   "languages",
+   "projects"
+  ]
+ },
+ "fit": "weak",
+ "rejected": 0,
+ "turns": [],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2067,
+   "tokens_out": 446,
+   "latency_ms": 2119.161000009626,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 7305,
+   "tokens_out": 2578,
+   "latency_ms": 9190.308000193909,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 3416,
+   "tokens_out": 659,
+   "latency_ms": 2861.443900037557,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4287,
+   "tokens_out": 539,
+   "latency_ms": 4196.262999903411,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1986,
+   "tokens_out": 395,
+   "latency_ms": 2673.7942998297513,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 18.984520600177348,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Hina Qureshi",
+    "email": "hina.qureshi@example.com",
+    "phone": null,
+    "location": "Lahore, Punjab, Pakistan",
+    "links": [
+     "www.linkedin.com/in/hina-qureshi-example"
+    ]
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Data Engineer.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "Since April 2022 I have worked as a Content Marketing Specialist at Juniper Media, where I plan the blog calendar and write two articles a week.",
+      "fact_ids": [
+       "f8",
+       "f9",
+       "f10",
+       "f11"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "In that role I also work with designers on email campaigns.",
+      "fact_ids": [
+       "f10",
+       "f12"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "I plan and write content for software companies.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c4",
+      "text": "I worked as a Copywriter at Pine Street Agency from June 2020 to March 2022, writing website copy for small business clients.",
+      "fact_ids": [
+       "f13",
+       "f14",
+       "f15",
+       "f16"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "I studied English Literature at Garden City University from 2016 to 2020.",
+      "fact_ids": [
+       "f17",
+       "f18",
+       "f19"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 1,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3525,
+    "tokens_out": 383,
+    "latency_ms": 2762.5110999215394,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 1866,
+    "tokens_out": 252,
+    "latency_ms": 2224.887799937278,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "writer_letter_rewrite.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2270,
+    "tokens_out": 92,
+    "latency_ms": 1729.67019979842,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 1535,
+    "tokens_out": 79,
+    "latency_ms": 1153.1501999124885,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 7.908380100037903
+ }
+}

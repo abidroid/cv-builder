@@ -1,0 +1,105 @@
+{
+ "lines": {
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Looked after about 15 children aged two to four.": {
+   "verdict": "supported",
+   "reason": "The source says the person looked after children in a group of about 15 aged two to four."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Read stories to the children.": {
+   "verdict": "supported",
+   "reason": "The source says the person read stories while working at Sunrise Day Care."
+  },
+  "Certificate: two-day first aid course for children": {
+   "verdict": "supported",
+   "reason": "The source says the person took a two-day first aid course for children."
+  },
+  "Dates of the entry 'Child Care Assistant, Sunrise Day Care': 2023 to 2025": {
+   "verdict": "supported",
+   "reason": "The source gives the Sunrise Day Care employment dates as 2023 to 2025."
+  },
+  "Sentence of the cover letter: Alongside this, I prepared snacks, read stories and tidied the play room.": {
+   "verdict": "supported",
+   "reason": "The source says the person prepared snacks, read stories and tidied the play room."
+  },
+  "Summary: Child Care Assistant who looked after about 15 children aged two to four at a day care.": {
+   "verdict": "supported",
+   "reason": "The source identifies the person as a Child Care Assistant who looked after a group of about 15 children aged two to four at Sunrise Day Care."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Prepared snacks for the children.": {
+   "verdict": "supported",
+   "reason": "The source says the person prepared snacks while working at Sunrise Day Care."
+  },
+  "Employer of the entry '2023 to 2025, Child Care Assistant': Sunrise Day Care": {
+   "verdict": "supported",
+   "reason": "The source names Sunrise Day Care as the employer for the 2023 to 2025 Child Care Assistant role."
+  },
+  "Sentence of the cover letter: I have also completed a two-day first aid course for children.": {
+   "verdict": "supported",
+   "reason": "The source says the person took a two-day first aid course for children."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Tidied the play room.": {
+   "verdict": "supported",
+   "reason": "The source says the person tidied the play room while working at Sunrise Day Care."
+  },
+  "Job title of the entry 'Sunrise Day Care, 2023 to 2025': Child Care Assistant": {
+   "verdict": "supported",
+   "reason": "The source gives the job title at Sunrise Day Care as Child Care Assistant."
+  },
+  "Sentence of the cover letter: From 2023 to 2025 I worked as a Child Care Assistant at Sunrise Day Care, where I looked after about 15 children aged two to four.": {
+   "verdict": "supported",
+   "reason": "The source gives the role, employer, dates and group size and ages stated here."
+  },
+  "Summary: Prepared snacks, read stories and tidied the play room.": {
+   "verdict": "supported",
+   "reason": "The source says the person prepared snacks, read stories and tidied the play room."
+  }
+ },
+ "quality": {
+  "2ad22e94b0f8341a": {
+   "relevance": {
+    "reason": "The summary immediately highlights care for young children, stories and tidying, all relevant to the role. The first aid course is useful but appears only at the end.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the experience bullets repeat nearly everything in the summary.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks and give the number and ages of children cared for, but offer little detail about how the work was done or what resulted.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and dates are clear and consistent. The certification entry begins in lowercase and gives no provider or date.",
+    "score": 4
+   }
+  }
+ },
+ "letters": {
+  "6981fd45ce3dc7dc": {
+   "relevance": {
+    "reason": "The letter names the Kindergarten Helper role and highlights child care and tidying experience, though it says little about supporting teachers or playing with children.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The experience and qualifications are easy to scan, though the sentence listing points from the posting is awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter gives a time frame, the approximate number and ages of children, and specific tasks such as reading stories and preparing snacks.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, with a courteous closing, though the opening is somewhat mechanical.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "940a6feb71d2c233": {
+   "repeated": [
+    10,
+    11
+   ],
+   "irrelevant": []
+  }
+ }
+}

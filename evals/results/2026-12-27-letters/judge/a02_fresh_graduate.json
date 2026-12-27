@@ -1,0 +1,94 @@
+{
+ "lines": {
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Urdu."
+  },
+  "Degree of the entry 'Lakeside Institute, started in 2022': BS Computer Science": {
+   "verdict": "supported",
+   "reason": "The source states that the person completed a BS in Computer Science at Lakeside Institute."
+  },
+  "Sentence of the cover letter: I finished my BS Computer Science at Lakeside Institute, where I started in 2022.": {
+   "verdict": "supported",
+   "reason": "The source states that the person started at Lakeside Institute in 2022 and finished a BS in Computer Science there."
+  },
+  "Sentence of the cover letter: I worked on it with two classmates and wrote the booking and login parts.": {
+   "verdict": "supported",
+   "reason": "The source says the person worked on the final year project with two classmates and wrote the booking and login parts."
+  },
+  "Sentence of the cover letter: I also wrote the SQL queries for the project reports.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote the SQL queries for the project reports."
+  },
+  "Dates of the entry 'BS Computer Science, Lakeside Institute': started in 2022": {
+   "verdict": "supported",
+   "reason": "The source states that the person started the degree in 2022."
+  },
+  "Summary: Computer Science graduate-level candidate with a final year project built in Python, Flask and MySQL.": {
+   "verdict": "supported",
+   "reason": "The source confirms that the person is a Computer Science graduate whose final year project used Python, Flask and MySQL."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks English."
+  },
+  "School or university of the entry 'BS Computer Science, started in 2022': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source identifies Lakeside Institute as the institution where the person completed the degree."
+  },
+  "Sentence of the cover letter: My studies included databases, algorithms and web development.": {
+   "verdict": "supported",
+   "reason": "The source says the person took courses in databases, algorithms and web development."
+  },
+  "Sentence of the cover letter: My final year project was a library booking website written in Python with Flask and a MySQL database.": {
+   "verdict": "supported",
+   "reason": "The source describes the final year project as a library booking website written in Python with Flask and a MySQL database."
+  }
+ },
+ "quality": {
+  "cc7d718cec958faf": {
+   "relevance": {
+    "reason": "The summary immediately highlights Python, Flask and MySQL, followed by the relevant Computer Science degree. A dedicated project section would make the relevant work easier to find.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is brief and easy to scan, though “graduate-level candidate” and “started in 2022” leave the degree status unclear.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The final-year project names its technologies but does not explain what the candidate built or achieved.",
+    "score": 2
+   },
+   "professionalism": {
+    "reason": "The tone and formatting are professional, but the education entry does not clearly state whether the degree is completed or ongoing.",
+    "score": 4
+   }
+  }
+ },
+ "letters": {
+  "43fe9f79839f4e9d": {
+   "relevance": {
+    "reason": "The letter addresses the junior Python role with a Flask and MySQL project, SQL experience, and a computer science degree.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The project and education are easy to follow, though the opening list of job requirements is a little awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The library project identifies the tools used, the team size, and the applicant’s contributions to booking, login, and reporting queries. It gives limited detail about the outcome.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and confident, though the phrasing about responding to points in the posting feels somewhat stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "9ff5215ba14068b5": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "lines": {
+  "Summary: Shows older customers how to use the mobile banking app and handles complaints at the counter.": {
+   "verdict": "supported",
+   "reason": "The source states both responsibilities."
+  },
+  "Sentence of the cover letter: In 2024 I trained two new cashiers.": {
+   "verdict": "supported",
+   "reason": "The source says the person trained two new cashiers in 2024."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Trained two new cashiers in 2024.": {
+   "verdict": "supported",
+   "reason": "The source says the person trained two new cashiers in 2024."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Urdu."
+  },
+  "Sentence of the cover letter: I studied for a BA in English at Garden City University from 2016 to 2020.": {
+   "verdict": "supported",
+   "reason": "The source states the degree, university and dates."
+  },
+  "Dates of the entry 'BA in English, Garden City University': 2016 to 2020": {
+   "verdict": "supported",
+   "reason": "The source gives 2016 to 2020 as the dates of study."
+  },
+  "School or university of the entry 'BA in English, 2016 to 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University."
+  },
+  "Dates of the entry 'Cashier, Harbour Bank': since March 2021": {
+   "verdict": "supported",
+   "reason": "The source says the person has been a cashier at Harbour Bank since March 2021."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Show older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says the person shows older customers how to use the mobile banking app."
+  },
+  "Employer of the entry 'Cashier, since March 2021': Harbour Bank": {
+   "verdict": "supported",
+   "reason": "The source names Harbour Bank as the employer."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Handle complaints at the counter and pass difficult ones to the branch manager.": {
+   "verdict": "supported",
+   "reason": "The source states both the complaint-handling duty and the escalation of difficult complaints."
+  },
+  "Bullet under 'Cashier, Harbour Bank': Serve around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source says the person serves around 70 customers a day at the counter."
+  },
+  "Degree of the entry 'Garden City University, 2016 to 2020': BA in English": {
+   "verdict": "supported",
+   "reason": "The source says the person studied for a BA in English."
+  },
+  "Summary: Cashier at Harbour Bank since March 2021, serving customers at the counter.": {
+   "verdict": "supported",
+   "reason": "The source states the cashier role, employer, start date and counter service."
+  },
+  "Job title of the entry 'Harbour Bank, since March 2021': Cashier": {
+   "verdict": "supported",
+   "reason": "The source gives the job title as Cashier."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks English."
+  },
+  "Sentence of the cover letter: Since March 2021 I have worked as a Cashier at Harbour Bank, where I serve around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source states the cashier role, employer, start date and approximate daily customer count."
+  },
+  "Sentence of the cover letter: I handle complaints at the counter and pass difficult ones to the branch manager.": {
+   "verdict": "supported",
+   "reason": "The source states both the complaint-handling duty and the escalation of difficult complaints."
+  },
+  "Language: Sindhi": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Sindhi."
+  },
+  "Sentence of the cover letter: I speak English, Urdu and Sindhi.": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks all three languages."
+  },
+  "Sentence of the cover letter: I also show older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says the person shows older customers how to use the mobile banking app."
+  }
+ },
+ "quality": {
+  "4d138399fed5afd3": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground customer service and explaining the mobile banking app, both relevant to the role. English appears lower down under languages.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the mobile-app and complaints bullets almost verbatim.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets give useful scope, including around 70 customers a day and two cashiers trained, but say little about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the dates, spelling and use of present and past tense are consistent.",
+    "score": 5
+   }
+  }
+ },
+ "letters": {
+  "999a6be91c8ed5e8": {
+   "relevance": {
+    "reason": "The letter addresses customer-facing experience, explaining an app and handling a high volume of customers. It names the role but does not connect these examples to helping businesses use payroll software.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The examples are easy to follow, although the opening list of job requirements is awkward and repeats the posting.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "Serving around 70 customers a day, showing customers the banking app and training two cashiers provide specific evidence of relevant work. The examples give limited detail about outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The greeting and closing are polite, and the tone is straightforward. The opening is somewhat mechanical.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "dbabc71ea8a09ae8": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}
