@@ -29,3 +29,4 @@ Complete exported sessions, one per phase, in `docs/ai-logs/`:
 | 5 — API, auth, guardrails and monitoring | `docs/ai-logs/phase-05.md` |
 | 6 — Frontend | `docs/ai-logs/phase-06.md` |
 | 7 — Evaluation | `docs/ai-logs/phase-07.md` |
+| 8 — Monitoring and bonuses | `docs/ai-logs/phase-08.md` |
