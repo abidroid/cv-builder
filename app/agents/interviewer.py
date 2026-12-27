@@ -424,10 +424,46 @@ def _has_news(state: CVState, reading: AnswerReading) -> bool:
     return len(_add_facts(before, reading.facts, "").facts) > len(before.facts)
 
 
+def tasks_of_another_job(
+    profile: CandidateProfile, facts: list[AnsweredFact]
+) -> list[AnsweredFact]:
+    """Find tasks that an earlier answer already gave for a different job.
+
+    People repeat themselves: asked about an earlier job, they describe the current
+    one again. The quote is real, so the proof check passes, but the task would
+    stand under a job where it was never done. Only earlier answers count: "at
+    both jobs I trained new staff" in one answer is a statement about both.
+
+    Args:
+        profile: The facts known before this answer.
+        facts: Proven facts from this answer.
+
+    Returns:
+        The facts that must not be stored.
+    """
+    jobs: dict[str, set[str]] = {}
+    for known in profile.facts:
+        if known.type == "achievement" and known.entry_id:
+            jobs.setdefault(_same_task(known.value), set()).add(known.entry_id)
+    return [
+        fact
+        for fact in facts
+        if fact.type == "achievement"
+        and fact.entry_id
+        and fact.entry_id
+        not in jobs.get(_same_task(fact.value.strip() or fact.quote), {fact.entry_id})
+    ]
+
+
+def _same_task(text: str) -> str:
+    """Return the form in which two descriptions of a task are compared."""
+    return normalise(text).rstrip(". ")
+
+
 def _add_facts(
     profile: CandidateProfile, facts: list[AnsweredFact], question_id: str
 ) -> CandidateProfile:
-    """Store proven facts, skipping any the profile already has.
+    """Store proven facts, skipping known ones and tasks that belong to another job.
 
     Args:
         profile: The facts known so far.
@@ -440,7 +476,10 @@ def _add_facts(
     stored = list(profile.facts)
     known = {(f.type, normalise(f.value), f.entry_id) for f in stored}
     number = max((int(f.id[1:]) for f in stored if f.id[1:].isdigit()), default=0)
+    misplaced = tasks_of_another_job(profile, facts)
     for fact in facts:
+        if fact in misplaced:
+            continue
         value = fact.value.strip() or fact.quote.strip()
         key = (fact.type, normalise(value), fact.entry_id)
         if key in known:

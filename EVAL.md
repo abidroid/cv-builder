@@ -304,7 +304,11 @@ as in the earlier runs. Asked about the earlier job, the simulated candidate rep
 stored them for both jobs. Our Fact-Checker could not notice, because by then the facts said so. Two weaknesses
 met here: the test candidate answers with whole sentences from its sheet, also when they do not fit the question,
 and the Interviewer does not become suspicious when two jobs have the same tasks. A user would see the
-duplicates at the profile review. Not fixed in this phase.
+duplicates at the profile review.
+
+**Fixed after this run:** a task that an earlier answer already gave, word for word, for another job is no longer
+stored for the second job. The evaluation was not run again, so the numbers above are from before the fix. A task
+repeated in other words still gets through.
 
 **Still open from section 9:** in b07 a job title is sometimes read together with its employer and dates. I saw it
 again when I tried the app by hand.

@@ -36,6 +36,7 @@ from app.agents.interviewer import (
     next_step,
     plan_slots,
     read_answer,
+    tasks_of_another_job,
     write_questions,
 )
 from app.agents.writer import replace_claims, rewrite_claims, write_cover_letter, write_cv
@@ -292,6 +293,9 @@ class Nodes:
             f"{state.current_question.id} ({state.current_question.slot_id}) {reading.outcome}, "
             f"{len(reading.facts)} facts; {outlook}"
         )
+        if state.profile and (repeated := tasks_of_another_job(state.profile, reading.facts)):
+            # The number only: it explains a missing task without showing its text.
+            decision += f"; {len(repeated)} tasks of another job not stored again"
         await self._log(state, "Interviewer", "read answer", decision, llm)
         return _interview_update(after)
 

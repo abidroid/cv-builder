@@ -32,7 +32,7 @@ services:
       - key: LANGFUSE_HOST
         value: https://cloud.langfuse.com
       - key: CORS_ORIGINS
-        sync: false             # e.g. https://cv-builder-web.onrender.com
+        sync: false             # https://cv-builder-web-tkf8.onrender.com (without -tkf8 it is a stranger's site)
 
   # ---------- Frontend: Next.js static export ----------
   # Plain files on Render's CDN: free, and no Node server to run.
