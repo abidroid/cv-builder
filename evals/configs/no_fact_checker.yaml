@@ -1,0 +1,5 @@
+name: no_fact_checker
+description: The same runs, but the Writer's first draft is the final CV
+system: graph
+effort_sonnet: medium
+first_draft_of: multi_agent
