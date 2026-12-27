@@ -179,3 +179,25 @@ From the DB.
 _Added in review:_ from the table `activity_events`. Each graph step writes one entry: agent, step,
 decision, model, tokens and time, but no CV text. They arrive with the same `GET /sessions/{id}`, so the
 panel grows while the agents work.
+
+## Phase 7 — Evaluation
+
+> Prepared answers, written by the AI assistant and not in my own words yet. I will learn them and then
+> rewrite them myself.
+
+**1. How is fabrication rate computed, exactly?**
+Each final CV is split into lines: summary sentences, bullets, skills, employers, titles, dates and so on.
+The judge compares every line with the original source: the hidden fact sheet, or the original CV plus the
+candidate's answers. I confirm or reject each line it flags. Rate = untrue lines ÷ all lines; for the four
+agents 2 ÷ 340 = 0.6%. Our own Fact-Checker is not asked, because it already approved those lines.
+
+**2. What did the single-agent baseline do worse (or better), and why?**
+Worse: it lost titles, dates or degrees in 3 of 8 CVs, because it must save every fact itself, while in our
+system code copies them. It captured less of the fact sheet (78% against 87%), because it asked fewer
+questions. Better: it was faster (20 s against 32 s) and cheaper ($0.079 against $0.097), with fewer
+questions and prompt caching; without caching it would cost $0.189. Fabrication was about the same: one line apart.
+
+**3. Why must you check the judge against your own labels?**
+The judge is a model too, so it can be wrong or too generous. Its scores mean little until they are compared
+with a person's. We gave the same grade 27% of the time and were within one point 77% of the time, and the
+judge was almost one point higher. So its scores allow a rough comparison, not exact values.
