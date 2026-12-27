@@ -1,0 +1,358 @@
+{
+ "case_id": "b07_career_switcher",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Adeel Raza",
+   "email": "adeel.raza@example.com",
+   "phone": "+92 300 0000006",
+   "location": "Multan, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Mathematics Teacher",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Mathematics Teacher, Greenfield High School, Aug 2017 - Present"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Greenfield High School",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Mathematics Teacher, Greenfield High School, Aug 2017 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "achievement",
+    "value": "Teach algebra and statistics to classes of 35 students.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Teach algebra and statistics to classes of 35 students."
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Track exam results for 210 students in Excel and present them to parents and the principal.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Track exam results for 210 students in Excel and present them to parents and the principal."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Wrote a Python script that turns exam results into charts for each class.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Wrote a Python script that turns exam results into charts for each class."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Analysed open data on bus delays with pandas and wrote a short report.",
+    "entry_id": "proj1",
+    "source": "cv_section",
+    "source_ref": "Projects",
+    "quote": "Analysed open data on bus delays with pandas and wrote a short report."
+   },
+   {
+    "id": "f7",
+    "type": "degree",
+    "value": "BSc Mathematics",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Mathematics, Southern Plains University, 2011 - 2015"
+   },
+   {
+    "id": "f8",
+    "type": "institution",
+    "value": "Southern Plains University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BSc Mathematics, Southern Plains University, 2011 - 2015"
+   },
+   {
+    "id": "f9",
+    "type": "certification",
+    "value": "Introduction to SQL",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Certifications",
+    "quote": "Introduction to SQL, Open Course Academy, 2024"
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel, Python, pandas, Statistics, Presenting"
+   },
+   {
+    "id": "f11",
+    "type": "tool",
+    "value": "Python",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel, Python, pandas, Statistics, Presenting"
+   },
+   {
+    "id": "f12",
+    "type": "tool",
+    "value": "pandas",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel, Python, pandas, Statistics, Presenting"
+   },
+   {
+    "id": "f13",
+    "type": "skill",
+    "value": "Statistics",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel, Python, pandas, Statistics, Presenting"
+   },
+   {
+    "id": "f14",
+    "type": "skill",
+    "value": "Presenting",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Excel, Python, pandas, Statistics, Presenting"
+   },
+   {
+    "id": "f15",
+    "type": "achievement",
+    "value": "Mathematics teacher moving into data analysis.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Profile",
+    "quote": "Mathematics teacher moving into data analysis."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Mathematics teacher moving into data analysis.",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c2",
+    "text": "BSc Mathematics with Excel, Python and pandas skills.",
+    "fact_ids": [
+     "f7",
+     "f10",
+     "f11",
+     "f12"
+    ],
+    "change_reason": "Highlights the degree and tools the job asks for."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Track exam results for 210 students in Excel and present them to parents and the principal.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": "Kept close to the original."
+     },
+     {
+      "id": "c4",
+      "text": "Wrote a Python script that turns exam results into charts for each class.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Kept as it was."
+     },
+     {
+      "id": "c5",
+      "text": "Teach algebra and statistics to classes of 35 students.",
+      "fact_ids": [
+       "f3"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   },
+   {
+    "entry_id": "proj1",
+    "bullets": [
+     {
+      "id": "c6",
+      "text": "Analysed open data on bus delays with pandas and wrote a short report.",
+      "fact_ids": [
+       "f6",
+       "f12"
+      ],
+      "change_reason": "Kept as it was."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "Excel",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "Python",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "pandas",
+    "fact_ids": [
+     "f12"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Statistics",
+    "fact_ids": [
+     "f13"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c11",
+    "text": "Presenting",
+    "fact_ids": [
+     "f14"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "skills",
+   "experience",
+   "projects",
+   "education",
+   "certifications"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Adeel Raza",
+   "email": "adeel.raza@example.com",
+   "phone": "+92 300 0000006",
+   "location": "Multan, Pakistan",
+   "links": []
+  },
+  "summary": "Mathematics teacher moving into data analysis. BSc Mathematics with Excel, Python and pandas skills.",
+  "experience": [
+   {
+    "employer": "Greenfield High School",
+    "title": "Mathematics Teacher",
+    "dates": "",
+    "bullets": [
+     "Track exam results for 210 students in Excel and present them to parents and the principal.",
+     "Wrote a Python script that turns exam results into charts for each class.",
+     "Teach algebra and statistics to classes of 35 students."
+    ]
+   }
+  ],
+  "projects": [
+   "Analysed open data on bus delays with pandas and wrote a short report."
+  ],
+  "education": [
+   {
+    "degree": "BSc Mathematics",
+    "institution": "Southern Plains University",
+    "dates": "",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Excel",
+   "Python",
+   "pandas",
+   "Statistics",
+   "Presenting"
+  ],
+  "certifications": [
+   "Introduction to SQL"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "skills",
+   "experience",
+   "projects",
+   "education",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15135,
+   "tokens_out": 1775,
+   "latency_ms": 8790.840300032869,
+   "cache_read": 0,
+   "cache_write": 15131
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17133,
+   "tokens_out": 661,
+   "latency_ms": 3952.19390001148,
+   "cache_read": 15131,
+   "cache_write": 2000
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17886,
+   "tokens_out": 839,
+   "latency_ms": 4955.359899904579,
+   "cache_read": 17131,
+   "cache_write": 753
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 17.70481240004301
+}

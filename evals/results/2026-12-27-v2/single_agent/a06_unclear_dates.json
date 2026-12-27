@@ -1,0 +1,383 @@
+{
+ "case_id": "a06_unclear_dates",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Rabia Anwar",
+   "email": "rabia.anwar@example.com",
+   "phone": "+92 300 0000106",
+   "location": "Islamabad, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Summit Clinics",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Summit Clinics"
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "Receptionist",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Receptionist"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since September 2025",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Since September 2025"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "answer the phone and book appointments for four doctors",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I answer the phone and book appointments for four doctors"
+   },
+   {
+    "id": "f5",
+    "type": "tool",
+    "value": "Microsoft Word",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "I use Microsoft Word well"
+   },
+   {
+    "id": "f6",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Excel for simple lists"
+   },
+   {
+    "id": "f7",
+    "type": "employer",
+    "value": "Delta Survey Group",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Delta Survey Group"
+   },
+   {
+    "id": "f8",
+    "type": "title",
+    "value": "Office Assistant",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "Office Assistant"
+   },
+   {
+    "id": "f9",
+    "type": "achievement",
+    "value": "ordered office supplies",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "I ordered office supplies"
+   },
+   {
+    "id": "f10",
+    "type": "achievement",
+    "value": "arranged meetings",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q3",
+    "quote": "arranged meetings"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Receptionist at Summit Clinics, with earlier office experience as an Office Assistant at Delta Survey Group.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f7",
+     "f8"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Answer the phone and book appointments for four doctors.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Arranged meetings.",
+      "fact_ids": [
+       "f10"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Ordered office supplies.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "Microsoft Word",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c6",
+    "text": "Excel",
+    "fact_ids": [
+     "f6"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Rabia Anwar",
+   "email": "rabia.anwar@example.com",
+   "phone": "+92 300 0000106",
+   "location": "Islamabad, Pakistan",
+   "links": []
+  },
+  "summary": "Receptionist at Summit Clinics, with earlier office experience as an Office Assistant at Delta Survey Group.",
+  "experience": [
+   {
+    "employer": "Summit Clinics",
+    "title": "Receptionist",
+    "dates": "since September 2025",
+    "bullets": [
+     "Answer the phone and book appointments for four doctors."
+    ]
+   },
+   {
+    "employer": "Delta Survey Group",
+    "title": "Office Assistant",
+    "dates": "",
+    "bullets": [
+     "Arranged meetings.",
+     "Ordered office supplies."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [
+   "Microsoft Word",
+   "Excel"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "projects",
+   "education",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current job? Please tell me the employer, your job title, and the dates.",
+   "answer": "Since September 2025 I work part-time as a Receptionist at Summit Clinics.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "What did you do at Summit Clinics day to day? For example, did you arrange meetings or travel, or answer the phone?",
+   "answer": "At Summit Clinics I answer the phone and book appointments for four doctors. I never arranged travel.",
+   "told": [
+    5,
+    7
+   ]
+  },
+  {
+   "question": "Have you used Microsoft Word or Excel? What did you do with them, and in which job or course?",
+   "answer": "I use Microsoft Word well and Excel for simple lists. I was an Office Assistant at Delta Survey Group; I started in 2014 and I do not remember the month. At Delta Survey Group I ordered office supplies and arranged meetings.",
+   "told": [
+    8,
+    1,
+    6
+   ]
+  },
+  {
+   "question": "Until when did you work at Delta Survey Group? Please give the year.",
+   "answer": "I left Delta Survey Group around 2018, I am not sure of the exact date.",
+   "told": [
+    2
+   ]
+  },
+  {
+   "question": "Have you done any bookkeeping? What did you do, and in which job or course?",
+   "answer": "I have never done bookkeeping.",
+   "told": [
+    9
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12998,
+   "tokens_out": 430,
+   "latency_ms": 2812.480099964887,
+   "cache_read": 0,
+   "cache_write": 12994
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13572,
+   "tokens_out": 314,
+   "latency_ms": 2605.7397997938097,
+   "cache_read": 12994,
+   "cache_write": 576
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14030,
+   "tokens_out": 213,
+   "latency_ms": 1658.9164999313653,
+   "cache_read": 13570,
+   "cache_write": 458
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14414,
+   "tokens_out": 531,
+   "latency_ms": 3150.0206999480724,
+   "cache_read": 14028,
+   "cache_write": 384
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15062,
+   "tokens_out": 194,
+   "latency_ms": 2469.748000148684,
+   "cache_read": 14412,
+   "cache_write": 648
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15292,
+   "tokens_out": 400,
+   "latency_ms": 2556.851699948311,
+   "cache_read": 15060,
+   "cache_write": 230
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15763,
+   "tokens_out": 460,
+   "latency_ms": 2966.4698000997305,
+   "cache_read": 15290,
+   "cache_write": 471
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1010,
+   "tokens_out": 15,
+   "latency_ms": 1549.3279001675546,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1024,
+   "tokens_out": 17,
+   "latency_ms": 1054.342299932614,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1022,
+   "tokens_out": 21,
+   "latency_ms": 643.0898001417518,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1023,
+   "tokens_out": 15,
+   "latency_ms": 1196.674200007692,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1028,
+   "tokens_out": 15,
+   "latency_ms": 773.2166999485344,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 18.22030740021728
+}

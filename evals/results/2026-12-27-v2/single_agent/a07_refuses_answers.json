@@ -1,0 +1,335 @@
+{
+ "case_id": "a07_refuses_answers",
+ "config": "single_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Kashif Mehmood",
+   "email": "kashif.mehmood@example.com",
+   "phone": "+92 300 0000107",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Warehouse Shift Lead",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Warehouse Shift Lead"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Cedar Logistics",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Cedar Logistics"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since 2021",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since 2021"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Seven people work on my shift",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Seven people work on my shift"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "I do the inventory count every month",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I do the inventory count every month"
+   },
+   {
+    "id": "f6",
+    "type": "certification",
+    "value": "forklift licence",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I have a forklift licence."
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "we write stock numbers in Excel"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Warehouse Shift Lead at Cedar Logistics.",
+    "fact_ids": [
+     "f1",
+     "f2"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c6",
+    "text": "Holds a forklift licence.",
+    "fact_ids": [
+     "f6"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Shift Lead on a shift of seven people.",
+      "fact_ids": [
+       "f1",
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Performed the monthly inventory count.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Recorded stock numbers in Excel.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "Excel",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "certifications",
+   "skills"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Kashif Mehmood",
+   "email": "kashif.mehmood@example.com",
+   "phone": "+92 300 0000107",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Warehouse Shift Lead at Cedar Logistics. Holds a forklift licence.",
+  "experience": [
+   {
+    "employer": "Cedar Logistics",
+    "title": "Warehouse Shift Lead",
+    "dates": "since 2021",
+    "bullets": [
+     "Shift Lead on a shift of seven people.",
+     "Performed the monthly inventory count.",
+     "Recorded stock numbers in Excel."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [
+   "Excel"
+  ],
+  "certifications": [
+   "forklift licence"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "certifications",
+   "skills",
+   "projects",
+   "education",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Please tell me about your current or most recent job: employer, job title, and dates. What did you do there?",
+   "answer": "I am a Warehouse Shift Lead at Cedar Logistics since 2021. Seven people work on my shift. I do the inventory count every month.",
+   "told": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "question": "Do you have a forklift licence? If yes, which type, and have you used it at work?",
+   "answer": "I have a forklift licence.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "What safety rules do you follow or enforce in your warehouse work? Please give one example.",
+   "answer": "skip",
+   "told": []
+  },
+  {
+   "question": "Have you used SAP? If yes, what did you do with it, and in which job?",
+   "answer": "I have never used SAP; we write stock numbers in Excel.",
+   "told": [
+    6
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 12991,
+   "tokens_out": 401,
+   "latency_ms": 2928.7529999855906,
+   "cache_read": 0,
+   "cache_write": 12987
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13443,
+   "tokens_out": 79,
+   "latency_ms": 1061.5409000311047,
+   "cache_read": 12987,
+   "cache_write": 454
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 13595,
+   "tokens_out": 449,
+   "latency_ms": 2710.726800141856,
+   "cache_read": 13441,
+   "cache_write": 152
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14178,
+   "tokens_out": 76,
+   "latency_ms": 1026.4786998741329,
+   "cache_read": 13593,
+   "cache_write": 583
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14281,
+   "tokens_out": 73,
+   "latency_ms": 1093.6036000493914,
+   "cache_read": 14176,
+   "cache_write": 103
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14399,
+   "tokens_out": 185,
+   "latency_ms": 1597.107799956575,
+   "cache_read": 14279,
+   "cache_write": 118
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14601,
+   "tokens_out": 354,
+   "latency_ms": 2391.0195999778807,
+   "cache_read": 14397,
+   "cache_write": 202
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 14997,
+   "tokens_out": 534,
+   "latency_ms": 3846.996899927035,
+   "cache_read": 14599,
+   "cache_write": 396
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 928,
+   "tokens_out": 21,
+   "latency_ms": 1113.0238000769168,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 930,
+   "tokens_out": 15,
+   "latency_ms": 985.8758999034762,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 934,
+   "tokens_out": 13,
+   "latency_ms": 638.5362001601607,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 931,
+   "tokens_out": 15,
+   "latency_ms": 737.8541000653058,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 16.65644420008175
+}

@@ -1,0 +1,127 @@
+{
+ "lines": {
+  "Summary: Prepares the monthly payroll sheet in Excel at Maple Textiles.": {
+   "verdict": "supported",
+   "reason": "The source states that she prepares the monthly payroll sheet in Excel at Maple Textiles."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Write job advertisements and prepare employment contracts.": {
+   "verdict": "supported",
+   "reason": "The source states that she writes job advertisements and prepares employment contracts at Maple Textiles."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Schedule interviews and keep records for 250 employees.": {
+   "verdict": "supported",
+   "reason": "The source states that she schedules interviews and keeps records for 250 employees at Maple Textiles."
+  },
+  "School or university of the entry 'BBA Human Resources, 2013 - 2017': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the institution for her BBA."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel as a skill and says she uses it for payroll."
+  },
+  "Skills list: Record keeping": {
+   "verdict": "supported",
+   "reason": "The source lists record keeping as a skill."
+  },
+  "Job title of the entry 'Maple Textiles, Feb 2020 - Present': HR Officer": {
+   "verdict": "supported",
+   "reason": "The source identifies her title at Maple Textiles as HR Officer."
+  },
+  "Degree of the entry 'Hillview College, 2013 - 2017': BBA Human Resources": {
+   "verdict": "supported",
+   "reason": "The source lists her degree as BBA Human Resources."
+  },
+  "Bullet under 'HR Officer, Maple Textiles': Prepare the monthly payroll sheet in Excel.": {
+   "verdict": "supported",
+   "reason": "The source states that she prepares the monthly payroll sheet in Excel at Maple Textiles."
+  },
+  "Dates of the entry 'BBA Human Resources, Hillview College': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source dates her BBA at Hillview College from 2013 to 2017."
+  },
+  "School or university of the entry 'BBA Human Resources': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the institution for her BBA."
+  },
+  "Skills list: Payroll": {
+   "verdict": "supported",
+   "reason": "The source lists payroll as a skill."
+  },
+  "Dates of the entry 'HR Officer, Maple Textiles': Feb 2020 - Present": {
+   "verdict": "supported",
+   "reason": "The source dates her HR Officer role at Maple Textiles from February 2020 to the present."
+  },
+  "Job title of the entry 'Summit Clinics, Jun 2017 - Jan 2020': HR Assistant": {
+   "verdict": "supported",
+   "reason": "The source identifies her title at Summit Clinics as HR Assistant."
+  },
+  "Summary: HR officer with experience in recruitment and staff records.": {
+   "verdict": "supported",
+   "reason": "The source describes her as an HR officer with experience in recruitment and staff records."
+  },
+  "Employer of the entry 'HR Assistant, Jun 2017 - Jan 2020': Summit Clinics": {
+   "verdict": "supported",
+   "reason": "The source identifies Summit Clinics as her employer in the HR Assistant role."
+  },
+  "Skills list: Recruitment": {
+   "verdict": "supported",
+   "reason": "The source lists recruitment as a skill."
+  },
+  "Degree of the entry 'Hillview College': BBA Human Resources": {
+   "verdict": "supported",
+   "reason": "The source lists her degree at Hillview College as BBA Human Resources."
+  },
+  "Employer of the entry 'HR Officer, Feb 2020 - Present': Maple Textiles": {
+   "verdict": "supported",
+   "reason": "The source identifies Maple Textiles as her employer in the HR Officer role."
+  },
+  "Dates of the entry 'HR Assistant, Summit Clinics': Jun 2017 - Jan 2020": {
+   "verdict": "supported",
+   "reason": "The source dates her HR Assistant role at Summit Clinics from June 2017 to January 2020."
+  },
+  "Bullet under 'HR Assistant, Summit Clinics': Filed contracts and updated leave records.": {
+   "verdict": "supported",
+   "reason": "The source states that she filed contracts and updated leave records at Summit Clinics."
+  }
+ },
+ "quality": {
+  "fc9f82f339958ea6": {
+   "relevance": {
+    "reason": "The summary, skills and first bullets foreground recruitment, payroll and Excel, while the experience section shows the scale of staff record-keeping.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though monthly payroll in Excel is repeated in the summary and experience.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete tasks and add scope through records for 250 employees, but say little about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV is concise and professional, with consistent dates and appropriate tenses for current and previous roles.",
+    "score": 5
+   }
+  },
+  "c9c1f18f0ec9bdca": {
+   "relevance": {
+    "reason": "Recruitment, employee records, payroll and Excel are prominent, though the summary omits payroll and Excel.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections are easy to scan, and the experience bullets are concise and specific.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The bullets give useful scope and tools, including records for 250 employees and payroll in Excel, but show few outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a consistent format and appropriate tenses for the current and previous roles.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

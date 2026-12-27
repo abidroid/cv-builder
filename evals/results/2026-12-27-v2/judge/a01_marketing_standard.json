@@ -1,0 +1,146 @@
+{
+ "lines": {
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Check website traffic in Google Analytics every week.": {
+   "verdict": "supported",
+   "reason": "The source says they check website traffic in Google Analytics every week."
+  },
+  "Summary: Digital Marketing Officer at Lemon Tree Clothing, an online clothing shop, working with Google Ads, Mailchimp and Google Analytics.": {
+   "verdict": "supported",
+   "reason": "The source confirms the role, shop type, and use of all three tools."
+  },
+  "Skills list: Mailchimp": {
+   "verdict": "supported",
+   "reason": "The source says they use Mailchimp to send newsletters."
+  },
+  "Skills list: Google Analytics": {
+   "verdict": "supported",
+   "reason": "The source says they use Google Analytics to check website traffic."
+  },
+  "Job title of the entry 'Riverbank Media, June 2021 to April 2022': Marketing Intern": {
+   "verdict": "supported",
+   "reason": "The source identifies the Riverbank Media role as Marketing Intern."
+  },
+  "Dates of the entry 'BBA in Marketing, Hillview College': 2017 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives 2017 to 2021 as the BBA dates."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says they speak Urdu."
+  },
+  "Degree of the entry 'Hillview College, 2017 to 2021': BBA in Marketing": {
+   "verdict": "supported",
+   "reason": "The source says they have a BBA in Marketing from Hillview College."
+  },
+  "Employer of the entry 'Marketing Intern, June 2021 to April 2022': Riverbank Media": {
+   "verdict": "supported",
+   "reason": "The source identifies Riverbank Media as the internship employer."
+  },
+  "Summary: Plans and runs Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns with a monthly budget of 150,000 rupees."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Send a newsletter twice a month to about 8,000 subscribers with Mailchimp.": {
+   "verdict": "supported",
+   "reason": "The source confirms the newsletter frequency, approximate subscriber count, and use of Mailchimp."
+  },
+  "Summary: Makes simple banners in Canva.": {
+   "verdict": "supported",
+   "reason": "The source says they make simple banners in Canva."
+  },
+  "Summary: Digital Marketing Officer at Lemon Tree Clothing since May 2022, working with Google Ads, Mailchimp and Google Analytics.": {
+   "verdict": "supported",
+   "reason": "The source confirms the role, start date, and use of all three tools."
+  },
+  "Bullet under 'Marketing Intern, Riverbank Media': Wrote social media posts for four clients.": {
+   "verdict": "supported",
+   "reason": "The source says they wrote social media posts for four clients as an intern."
+  },
+  "Employer of the entry 'Digital Marketing Officer, since May 2022': Lemon Tree Clothing": {
+   "verdict": "supported",
+   "reason": "The source identifies Lemon Tree Clothing as the employer for the Digital Marketing Officer role."
+  },
+  "Skills list: Canva": {
+   "verdict": "supported",
+   "reason": "The source says they use Canva to make simple banners."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says they speak English."
+  },
+  "Dates of the entry 'Digital Marketing Officer, Lemon Tree Clothing': since May 2022": {
+   "verdict": "supported",
+   "reason": "The source says they have held the role since May 2022."
+  },
+  "Job title of the entry 'Lemon Tree Clothing, since May 2022': Digital Marketing Officer": {
+   "verdict": "supported",
+   "reason": "The source identifies the Lemon Tree Clothing role as Digital Marketing Officer."
+  },
+  "Skills list: Google Ads": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns."
+  },
+  "Dates of the entry 'Marketing Intern, Riverbank Media': June 2021 to April 2022": {
+   "verdict": "supported",
+   "reason": "The source gives June 2021 to April 2022 as the internship dates."
+  },
+  "School or university of the entry 'BBA in Marketing, 2017 to 2021': Hillview College": {
+   "verdict": "supported",
+   "reason": "The source identifies Hillview College as the institution for the BBA."
+  },
+  "Bullet under 'Digital Marketing Officer, Lemon Tree Clothing': Plan and run Google Ads campaigns with a monthly budget of 150,000 rupees.": {
+   "verdict": "supported",
+   "reason": "The source says they plan and run Google Ads campaigns with a monthly budget of 150,000 rupees."
+  }
+ },
+ "quality": {
+  "12c4b4a1be2582d1": {
+   "relevance": {
+    "reason": "The summary and first experience bullets lead with Google Ads, Mailchimp, Analytics and Canva, matching the job’s priorities.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the Google Ads budget is repeated in the summary and experience.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets specify a 150,000-rupee monthly ad budget and an 8,000-subscriber newsletter, but do not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, clear dates and consistent tense for current and past roles.",
+    "score": 5
+   }
+  },
+  "3dbfa0904c419264": {
+   "relevance": {
+    "reason": "The summary and first bullets immediately foreground e-commerce, Google Ads and Mailchimp, with Google Analytics also prominent.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The summary and bullets are short and specific, and the skills are easy to scan.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The bullets specify a 150,000-rupee ad budget and a newsletter audience of about 8,000, but do not describe campaign results.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, consistent present tense and a clear employment date.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "0abdc834bf417e22": {
+   "repeated": [
+    8
+   ],
+   "irrelevant": []
+  },
+  "2733b34b2cb93d85": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

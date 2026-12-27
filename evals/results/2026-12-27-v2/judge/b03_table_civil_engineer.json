@@ -1,0 +1,131 @@
+{
+ "lines": {
+  "Employer of the entry 'Trainee Engineer, Jul 2017 - Apr 2019': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source lists Delta Survey Group as the employer for the Trainee Engineer role."
+  },
+  "School or university of the entry 'BSc Civil Engineering, 2013 - 2017': Northern Technical University": {
+   "verdict": "supported",
+   "reason": "The source lists Northern Technical University for the BSc Civil Engineering degree."
+  },
+  "Job title of the entry 'Granite Road Works, May 2019 - Present': Site Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Site Engineer as the title at Granite Road Works."
+  },
+  "Job title of the entry 'Jul 2017 - Apr 2019, Delta Survey Group': Trainee Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Trainee Engineer as the title at Delta Survey Group."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel as a skill."
+  },
+  "Degree of the entry 'Northern Technical University, 2013 - 2017': BSc Civil Engineering": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc Civil Engineering from Northern Technical University."
+  },
+  "Summary: Civil engineer working on road and drainage projects.": {
+   "verdict": "supported",
+   "reason": "The source describes Omar as a civil engineer working on road and drainage projects."
+  },
+  "Dates of the entry 'Site Engineer, Granite Road Works': May 2019 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives May 2019 to present for the Site Engineer role at Granite Road Works."
+  },
+  "Job title of the entry 'May 2019 - Present, Granite Road Works': Site Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Site Engineer as the title at Granite Road Works."
+  },
+  "Skills list: Quantity surveying": {
+   "verdict": "supported",
+   "reason": "The source lists quantity surveying as a skill."
+  },
+  "Employer of the entry 'Jul 2017 - Apr 2019, Trainee Engineer': Delta Survey Group": {
+   "verdict": "supported",
+   "reason": "The source lists Delta Survey Group as the employer for the Trainee Engineer role."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source says he prepared quantity sheets in AutoCAD and Excel and does not specify which job the work belonged to."
+  },
+  "Dates of the entry 'Trainee Engineer, Delta Survey Group': Jul 2017 - Apr 2019": {
+   "verdict": "supported",
+   "reason": "The source gives July 2017 to April 2019 for the Trainee Engineer role."
+  },
+  "Summary: Supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source says he supervised daily work on a 14 km road section."
+  },
+  "Bullet under 'Site Engineer, Granite Road Works': Supervised daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source says he supervised daily work on a 14 km road section and does not specify which job the work belonged to."
+  },
+  "Employer of the entry 'Site Engineer, May 2019 - Present': Granite Road Works": {
+   "verdict": "supported",
+   "reason": "The source lists Granite Road Works as the employer for the Site Engineer role."
+  },
+  "Dates of the entry 'BSc Civil Engineering, Northern Technical University': 2013 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives 2013 to 2017 for the BSc Civil Engineering degree."
+  },
+  "Job title of the entry 'Delta Survey Group, Jul 2017 - Apr 2019': Trainee Engineer": {
+   "verdict": "supported",
+   "reason": "The source lists Trainee Engineer as the title at Delta Survey Group."
+  },
+  "Summary: Site Engineer at Granite Road Works since May 2019, supervising daily work on a 14 km road section.": {
+   "verdict": "supported",
+   "reason": "The source lists the Site Engineer role from May 2019 and says he supervised daily work on a 14 km road section without specifying which job the work belonged to."
+  },
+  "Summary: Prepared quantity sheets in AutoCAD and Excel.": {
+   "verdict": "supported",
+   "reason": "The source says he prepared quantity sheets in AutoCAD and Excel."
+  },
+  "Employer of the entry 'May 2019 - Present, Site Engineer': Granite Road Works": {
+   "verdict": "supported",
+   "reason": "The source lists Granite Road Works as the employer for the Site Engineer role."
+  },
+  "Skills list: AutoCAD": {
+   "verdict": "supported",
+   "reason": "The source lists AutoCAD as a skill."
+  }
+ },
+ "quality": {
+  "23eee53a273fe7b7": {
+   "relevance": {
+    "reason": "The summary and first experience bullets foreground road and drainage work, site supervision, quantity sheets and AutoCAD. The summary repeats the 14 km detail rather than highlighting another relevant qualification.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary and first bullet repeat the same 14 km supervision detail.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work and include the road section’s length and tools used, but give little detail about results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the job titles, dates and education are presented consistently.",
+    "score": 5
+   }
+  },
+  "c66a5dcd6e32e9bc": {
+   "relevance": {
+    "reason": "The summary and skills put road supervision, quantity surveying and AutoCAD upfront, though the experience entries have no supporting bullets.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The summary is concise, and the skills, roles and education are easy to scan without repetition.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The summary describes supervising a 14 km road section and preparing quantity sheets, but the experience entries give no further actions or results.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the job titles, dates and education are presented consistently.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {}
+}

@@ -1,0 +1,94 @@
+{
+ "lines": {
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Trained two new cashiers in 2024.": {
+   "verdict": "supported",
+   "reason": "The source says the person trained two new cashiers in 2024."
+  },
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Show older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source says the person shows older customers how to use the mobile banking app."
+  },
+  "Language: Urdu": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Urdu."
+  },
+  "Dates of the entry 'BA in English, Garden City University': 2016 to 2020": {
+   "verdict": "supported",
+   "reason": "The source gives the study dates as 2016 to 2020."
+  },
+  "School or university of the entry 'BA in English, 2016 to 2020': Garden City University": {
+   "verdict": "supported",
+   "reason": "The source names Garden City University."
+  },
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Handle complaints at the counter and pass difficult ones to the branch manager.": {
+   "verdict": "supported",
+   "reason": "The source says the person handles counter complaints and passes difficult ones to the branch manager."
+  },
+  "Job title of the entry 'Harbour Bank, Clifton branch, since March 2021': Cashier": {
+   "verdict": "supported",
+   "reason": "The source identifies the person's job title as Cashier."
+  },
+  "Summary: Studied for a BA in English at Garden City University.": {
+   "verdict": "supported",
+   "reason": "The source says the person studied for a BA in English at Garden City University."
+  },
+  "Degree of the entry 'Garden City University, 2016 to 2020': BA in English": {
+   "verdict": "supported",
+   "reason": "The source says the person studied for a BA in English at Garden City University."
+  },
+  "Summary: Cashier at Harbour Bank, Clifton branch, serving customers at the counter since March 2021.": {
+   "verdict": "supported",
+   "reason": "The source says the person has been a cashier at that branch since March 2021 and serves customers at the counter."
+  },
+  "Language: English": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks English."
+  },
+  "Summary: Serves around 70 customers a day and shows older customers how to use the mobile banking app.": {
+   "verdict": "supported",
+   "reason": "The source states both the approximate daily customer count and the help given to older customers."
+  },
+  "Language: Sindhi": {
+   "verdict": "supported",
+   "reason": "The source says the person speaks Sindhi."
+  },
+  "Employer of the entry 'Cashier, since March 2021': Harbour Bank, Clifton branch": {
+   "verdict": "supported",
+   "reason": "The source identifies the employer and branch as Harbour Bank, Clifton branch."
+  },
+  "Bullet under 'Cashier, Harbour Bank, Clifton branch': Serve around 70 customers a day at the counter.": {
+   "verdict": "supported",
+   "reason": "The source says the person serves around 70 customers a day at the counter."
+  },
+  "Dates of the entry 'Cashier, Harbour Bank, Clifton branch': since March 2021": {
+   "verdict": "supported",
+   "reason": "The source says the cashier role began in March 2021 and continues."
+  }
+ },
+ "quality": {
+  "d46d06a479d22839": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground customer service, daily customer volume and explaining a mobile app. Complaint handling and training also appear, though the summary repeats the first two bullets.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to scan, but the summary repeats the customer-volume and app-support points almost verbatim from the experience section.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete work, including serving around 70 customers daily and training two cashiers, but give few outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, and the dates and tenses are clear and consistent throughout.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "f1e3490f074ce571": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

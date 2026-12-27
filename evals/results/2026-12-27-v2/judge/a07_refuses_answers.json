@@ -1,0 +1,120 @@
+{
+ "lines": {
+  "Job title of the entry 'Cedar Logistics, since 2021': Warehouse Shift Lead": {
+   "verdict": "supported",
+   "reason": "The source identifies the person as a Warehouse Shift Lead at Cedar Logistics."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Carry out the inventory count every month.": {
+   "verdict": "supported",
+   "reason": "The source says the person does the inventory count every month."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Shift Lead on a shift of seven people.": {
+   "verdict": "supported",
+   "reason": "The source says the person is a Shift Lead and seven people work on the shift."
+  },
+  "Summary: Holds a forklift licence.": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Recorded stock numbers in Excel.": {
+   "verdict": "supported",
+   "reason": "The source says stock numbers are written in Excel."
+  },
+  "Employer of the entry 'Warehouse Shift Lead, since 2021': Cedar Logistics": {
+   "verdict": "supported",
+   "reason": "The source names Cedar Logistics as the employer."
+  },
+  "Summary: Warehouse Shift Lead at Cedar Logistics.": {
+   "verdict": "supported",
+   "reason": "The source states that the person is a Warehouse Shift Lead at Cedar Logistics."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Excel for stock numbers."
+  },
+  "Dates of the entry 'Warehouse Worker, Meadow Foods': 2018 to 2021": {
+   "verdict": "supported",
+   "reason": "The source gives 2018 to 2021 as the Meadow Foods employment dates."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Work with a shift team of seven people.": {
+   "verdict": "supported",
+   "reason": "The source says seven people work on the person's shift."
+  },
+  "Employer of the entry 'Warehouse Worker, 2018 to 2021': Meadow Foods": {
+   "verdict": "supported",
+   "reason": "The source names Meadow Foods as the employer for the Warehouse Worker role."
+  },
+  "Certificate: forklift licence": {
+   "verdict": "supported",
+   "reason": "The source states that the person has a forklift licence."
+  },
+  "Job title of the entry 'Meadow Foods, 2018 to 2021': Warehouse Worker": {
+   "verdict": "supported",
+   "reason": "The source identifies the Meadow Foods role as Warehouse Worker."
+  },
+  "Dates of the entry 'Warehouse Shift Lead, Cedar Logistics': since 2021": {
+   "verdict": "supported",
+   "reason": "The source says the person has worked as a Warehouse Shift Lead at Cedar Logistics since 2021."
+  },
+  "Bullet under 'Warehouse Shift Lead, Cedar Logistics': Performed the monthly inventory count.": {
+   "verdict": "supported",
+   "reason": "The source says the person does the inventory count every month."
+  },
+  "Summary: Warehouse Shift Lead at Cedar Logistics since 2021, with earlier work as a Warehouse Worker at Meadow Foods.": {
+   "verdict": "supported",
+   "reason": "The source states both roles and the Cedar Logistics start date."
+  },
+  "Summary: Works with a team of seven people on the shift and carries out the monthly inventory count.": {
+   "verdict": "supported",
+   "reason": "The source says seven people work on the shift and the person does the inventory count monthly."
+  }
+ },
+ "quality": {
+  "a703a6365fb7a566": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground warehouse work, the seven-person team and inventory counts, though the forklift licence appears only at the end.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The CV is easy to follow, but the first two experience bullets repeat the summary almost exactly.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets give concrete tasks and scope, including a team of seven and monthly counts, but do not show outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone and layout are professional, with a minor capitalization inconsistency in “forklift licence.”",
+    "score": 4
+   }
+  },
+  "565ccfc81ec6de62": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground the forklift licence, shift leadership, team size and inventory counts. The CV puts its relevant experience in view immediately.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The CV is brief and easy to scan, though the forklift licence is repeated and “Shift Lead on a shift” is awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets give useful details, including a seven-person shift, monthly counts and Excel, but do not describe outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, but the current role uses past-tense bullets and the certification heading uses inconsistent capitalization.",
+    "score": 3
+   }
+  }
+ },
+ "interviews": {
+  "c63bcc5d69927b7e": {
+   "repeated": [],
+   "irrelevant": []
+  },
+  "0d0633e8eb6ddb9d": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

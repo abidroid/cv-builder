@@ -1,0 +1,2539 @@
+{
+ "case_id": "b05_long_project_manager",
+ "config": "no_fact_checker",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Kamran Sheikh",
+   "email": "kamran.sheikh@example.com",
+   "phone": "+92 300 0000005",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "achievement",
+    "value": "Project manager with 24 years of experience in telecom, banking and transport.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Summary",
+    "quote": "Project manager with 24 years of experience in telecom, banking and transport."
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Falcon Telecom",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f4",
+    "type": "date",
+    "value": "2023 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Falcon Telecom, 2023 - Present"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Tracked the testing schedule for a mobile app and collected feedback from department heads after each phase.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the testing schedule for a mobile app and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Planned the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f8",
+    "type": "achievement",
+    "value": "Tracked an audit of project records and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked an audit of project records and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f9",
+    "type": "achievement",
+    "value": "Presented the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f10",
+    "type": "achievement",
+    "value": "Planned a procurement process for laptops and collected feedback from department heads after each phase.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a procurement process for laptops and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f11",
+    "type": "achievement",
+    "value": "Coordinated the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f12",
+    "type": "achievement",
+    "value": "Documented an audit of project records with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented an audit of project records with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f13",
+    "type": "achievement",
+    "value": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f14",
+    "type": "achievement",
+    "value": "Reviewed the office relocation plan and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the office relocation plan and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f15",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f16",
+    "type": "achievement",
+    "value": "Presented a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f17",
+    "type": "achievement",
+    "value": "Reviewed vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f18",
+    "type": "employer",
+    "value": "Harbour Bank",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f19",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f20",
+    "type": "date",
+    "value": "2021 - 2023",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Harbour Bank, 2021 - 2023"
+   },
+   {
+    "id": "f21",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f22",
+    "type": "achievement",
+    "value": "Planned a data centre move and collected feedback from department heads after each phase.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a data centre move and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f23",
+    "type": "achievement",
+    "value": "Coordinated a customer portal upgrade with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a customer portal upgrade with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f24",
+    "type": "achievement",
+    "value": "Documented the rollout of a billing system together with an external supplier and the internal support desk.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the rollout of a billing system together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f25",
+    "type": "achievement",
+    "value": "Planned a customer portal upgrade and collected feedback from department heads after each phase.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a customer portal upgrade and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f26",
+    "type": "achievement",
+    "value": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f27",
+    "type": "achievement",
+    "value": "Documented a data centre move using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a data centre move using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f28",
+    "type": "achievement",
+    "value": "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f29",
+    "type": "achievement",
+    "value": "Reviewed the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f30",
+    "type": "achievement",
+    "value": "Planned the monthly risk register and collected feedback from department heads after each phase.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the monthly risk register and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f31",
+    "type": "achievement",
+    "value": "Reviewed the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f32",
+    "type": "achievement",
+    "value": "Documented vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented vendor contracts for network equipment with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f33",
+    "type": "achievement",
+    "value": "Presented a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f34",
+    "type": "achievement",
+    "value": "Coordinated the testing schedule for a mobile app and collected feedback from department heads after each phase.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the testing schedule for a mobile app and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f35",
+    "type": "employer",
+    "value": "Willow Insurance",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f36",
+    "type": "title",
+    "value": "Senior Project Manager",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f37",
+    "type": "date",
+    "value": "2019 - 2021",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Senior Project Manager, Willow Insurance, 2019 - 2021"
+   },
+   {
+    "id": "f38",
+    "type": "achievement",
+    "value": "Tracked a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f39",
+    "type": "achievement",
+    "value": "Documented a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f40",
+    "type": "achievement",
+    "value": "Reviewed the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f41",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f42",
+    "type": "achievement",
+    "value": "Tracked the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f43",
+    "type": "achievement",
+    "value": "Planned the staff training programme with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the staff training programme with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f44",
+    "type": "achievement",
+    "value": "Presented the staff training programme and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the staff training programme and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f45",
+    "type": "achievement",
+    "value": "Planned an audit of project records and collected feedback from department heads after each phase.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f46",
+    "type": "achievement",
+    "value": "Tracked the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f47",
+    "type": "achievement",
+    "value": "Documented a data centre move together with an external supplier and the internal support desk.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a data centre move together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f48",
+    "type": "achievement",
+    "value": "Presented the office relocation plan and collected feedback from department heads after each phase.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the office relocation plan and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f49",
+    "type": "achievement",
+    "value": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f50",
+    "type": "achievement",
+    "value": "Planned the office relocation plan with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the office relocation plan with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f51",
+    "type": "achievement",
+    "value": "Planned the monthly risk register with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp3",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the monthly risk register with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f52",
+    "type": "employer",
+    "value": "Crescent Airlines",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Crescent Airlines, 2017 - 2019"
+   },
+   {
+    "id": "f53",
+    "type": "title",
+    "value": "Project Manager",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Crescent Airlines, 2017 - 2019"
+   },
+   {
+    "id": "f54",
+    "type": "date",
+    "value": "2017 - 2019",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Crescent Airlines, 2017 - 2019"
+   },
+   {
+    "id": "f55",
+    "type": "achievement",
+    "value": "Planned the office relocation plan together with an external supplier and the internal support desk.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the office relocation plan together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f56",
+    "type": "achievement",
+    "value": "Planned an audit of project records and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f57",
+    "type": "achievement",
+    "value": "Tracked the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f58",
+    "type": "achievement",
+    "value": "Coordinated a data centre move and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a data centre move and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f59",
+    "type": "achievement",
+    "value": "Planned a data centre move using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a data centre move using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f60",
+    "type": "achievement",
+    "value": "Planned the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f61",
+    "type": "achievement",
+    "value": "Presented an audit of project records with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented an audit of project records with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f62",
+    "type": "achievement",
+    "value": "Reviewed a data centre move using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a data centre move using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f63",
+    "type": "achievement",
+    "value": "Reviewed a procurement process for laptops and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a procurement process for laptops and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f64",
+    "type": "achievement",
+    "value": "Presented a data centre move and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented a data centre move and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f65",
+    "type": "achievement",
+    "value": "Planned the rollout of a billing system and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the rollout of a billing system and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f66",
+    "type": "achievement",
+    "value": "Tracked the staff training programme and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the staff training programme and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f67",
+    "type": "achievement",
+    "value": "Documented a procurement process for laptops and collected feedback from department heads after each phase.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a procurement process for laptops and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f68",
+    "type": "achievement",
+    "value": "Reviewed the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp4",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f69",
+    "type": "employer",
+    "value": "Meadow Energy",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f70",
+    "type": "title",
+    "value": "Project Manager",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f71",
+    "type": "date",
+    "value": "2015 - 2017",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Meadow Energy, 2015 - 2017"
+   },
+   {
+    "id": "f72",
+    "type": "achievement",
+    "value": "Documented a data centre move using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a data centre move using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f73",
+    "type": "achievement",
+    "value": "Reviewed the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f74",
+    "type": "achievement",
+    "value": "Reviewed the rollout of a billing system with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the rollout of a billing system with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f75",
+    "type": "achievement",
+    "value": "Coordinated the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f76",
+    "type": "achievement",
+    "value": "Reviewed a data centre move and collected feedback from department heads after each phase.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a data centre move and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f77",
+    "type": "achievement",
+    "value": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f78",
+    "type": "achievement",
+    "value": "Planned the office relocation plan with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the office relocation plan with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f79",
+    "type": "achievement",
+    "value": "Documented the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f80",
+    "type": "achievement",
+    "value": "Tracked a procurement process for laptops and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a procurement process for laptops and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f81",
+    "type": "achievement",
+    "value": "Reviewed the monthly risk register and collected feedback from department heads after each phase.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the monthly risk register and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f82",
+    "type": "achievement",
+    "value": "Planned a customer portal upgrade together with an external supplier and the internal support desk.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a customer portal upgrade together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f83",
+    "type": "achievement",
+    "value": "Presented the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f84",
+    "type": "achievement",
+    "value": "Reviewed the office relocation plan with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the office relocation plan with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f85",
+    "type": "achievement",
+    "value": "Presented the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp5",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f86",
+    "type": "employer",
+    "value": "Ivory Software",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Ivory Software, 2013 - 2015"
+   },
+   {
+    "id": "f87",
+    "type": "title",
+    "value": "Project Manager",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Ivory Software, 2013 - 2015"
+   },
+   {
+    "id": "f88",
+    "type": "date",
+    "value": "2013 - 2015",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Manager, Ivory Software, 2013 - 2015"
+   },
+   {
+    "id": "f89",
+    "type": "achievement",
+    "value": "Presented the testing schedule for a mobile app together with an external supplier and the internal support desk.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the testing schedule for a mobile app together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f90",
+    "type": "achievement",
+    "value": "Presented the staff training programme and collected feedback from department heads after each phase.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the staff training programme and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f91",
+    "type": "achievement",
+    "value": "Tracked a customer portal upgrade with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a customer portal upgrade with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f92",
+    "type": "achievement",
+    "value": "Coordinated a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f93",
+    "type": "achievement",
+    "value": "Planned an audit of project records and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f94",
+    "type": "achievement",
+    "value": "Coordinated a customer portal upgrade and collected feedback from department heads after each phase.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a customer portal upgrade and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f95",
+    "type": "achievement",
+    "value": "Documented an audit of project records with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented an audit of project records with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f96",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment and collected feedback from department heads after each phase.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f97",
+    "type": "achievement",
+    "value": "Documented the office relocation plan together with an external supplier and the internal support desk.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the office relocation plan together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f98",
+    "type": "achievement",
+    "value": "Documented the staff training programme and collected feedback from department heads after each phase.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the staff training programme and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f99",
+    "type": "achievement",
+    "value": "Documented a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a procurement process for laptops using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f100",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade together with an external supplier and the internal support desk.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f101",
+    "type": "achievement",
+    "value": "Tracked the monthly risk register together with an external supplier and the internal support desk.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the monthly risk register together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f102",
+    "type": "achievement",
+    "value": "Planned a data centre move together with an external supplier and the internal support desk.",
+    "entry_id": "exp6",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a data centre move together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f103",
+    "type": "employer",
+    "value": "Copperfield Motors",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Copperfield Motors, 2011 - 2013"
+   },
+   {
+    "id": "f104",
+    "type": "title",
+    "value": "Project Coordinator",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Copperfield Motors, 2011 - 2013"
+   },
+   {
+    "id": "f105",
+    "type": "date",
+    "value": "2011 - 2013",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Copperfield Motors, 2011 - 2013"
+   },
+   {
+    "id": "f106",
+    "type": "achievement",
+    "value": "Documented a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f107",
+    "type": "achievement",
+    "value": "Coordinated vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated vendor contracts for network equipment with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f108",
+    "type": "achievement",
+    "value": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f109",
+    "type": "achievement",
+    "value": "Tracked the office relocation plan and collected feedback from department heads after each phase.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the office relocation plan and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f110",
+    "type": "achievement",
+    "value": "Coordinated the monthly risk register and collected feedback from department heads after each phase.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the monthly risk register and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f111",
+    "type": "achievement",
+    "value": "Tracked an audit of project records together with an external supplier and the internal support desk.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked an audit of project records together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f112",
+    "type": "achievement",
+    "value": "Reviewed the monthly risk register and collected feedback from department heads after each phase.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the monthly risk register and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f113",
+    "type": "achievement",
+    "value": "Tracked a procurement process for laptops with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a procurement process for laptops with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f114",
+    "type": "achievement",
+    "value": "Reviewed the staff training programme and collected feedback from department heads after each phase.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the staff training programme and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f115",
+    "type": "achievement",
+    "value": "Presented a procurement process for laptops and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented a procurement process for laptops and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f116",
+    "type": "achievement",
+    "value": "Documented the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the testing schedule for a mobile app using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f117",
+    "type": "achievement",
+    "value": "Tracked the testing schedule for a mobile app and collected feedback from department heads after each phase.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the testing schedule for a mobile app and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f118",
+    "type": "achievement",
+    "value": "Coordinated the staff training programme and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the staff training programme and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f119",
+    "type": "achievement",
+    "value": "Planned a procurement process for laptops together with an external supplier and the internal support desk.",
+    "entry_id": "exp7",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a procurement process for laptops together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f120",
+    "type": "employer",
+    "value": "Lantern Hospitals",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Lantern Hospitals, 2009 - 2011"
+   },
+   {
+    "id": "f121",
+    "type": "title",
+    "value": "Project Coordinator",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Lantern Hospitals, 2009 - 2011"
+   },
+   {
+    "id": "f122",
+    "type": "date",
+    "value": "2009 - 2011",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Lantern Hospitals, 2009 - 2011"
+   },
+   {
+    "id": "f123",
+    "type": "achievement",
+    "value": "Tracked an audit of project records using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked an audit of project records using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f124",
+    "type": "achievement",
+    "value": "Presented the rollout of a billing system and collected feedback from department heads after each phase.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the rollout of a billing system and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f125",
+    "type": "achievement",
+    "value": "Coordinated the staff training programme using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the staff training programme using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f126",
+    "type": "achievement",
+    "value": "Documented vendor contracts for network equipment and collected feedback from department heads after each phase.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented vendor contracts for network equipment and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f127",
+    "type": "achievement",
+    "value": "Presented the office relocation plan with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the office relocation plan with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f128",
+    "type": "achievement",
+    "value": "Planned the staff training programme with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the staff training programme with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f129",
+    "type": "achievement",
+    "value": "Reviewed the monthly risk register using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the monthly risk register using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f130",
+    "type": "achievement",
+    "value": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f131",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f132",
+    "type": "achievement",
+    "value": "Documented a procurement process for laptops and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a procurement process for laptops and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f133",
+    "type": "achievement",
+    "value": "Documented the rollout of a billing system and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the rollout of a billing system and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f134",
+    "type": "achievement",
+    "value": "Coordinated the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the testing schedule for a mobile app with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f135",
+    "type": "achievement",
+    "value": "Planned an audit of project records together with an external supplier and the internal support desk.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f136",
+    "type": "achievement",
+    "value": "Planned a customer portal upgrade together with an external supplier and the internal support desk.",
+    "entry_id": "exp8",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a customer portal upgrade together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f137",
+    "type": "employer",
+    "value": "Quartz Cement",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Quartz Cement, 2007 - 2009"
+   },
+   {
+    "id": "f138",
+    "type": "title",
+    "value": "Project Coordinator",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Quartz Cement, 2007 - 2009"
+   },
+   {
+    "id": "f139",
+    "type": "date",
+    "value": "2007 - 2009",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Coordinator, Quartz Cement, 2007 - 2009"
+   },
+   {
+    "id": "f140",
+    "type": "achievement",
+    "value": "Tracked the monthly risk register together with an external supplier and the internal support desk.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the monthly risk register together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f141",
+    "type": "achievement",
+    "value": "Documented a procurement process for laptops and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a procurement process for laptops and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f142",
+    "type": "achievement",
+    "value": "Reviewed a data centre move and collected feedback from department heads after each phase.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a data centre move and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f143",
+    "type": "achievement",
+    "value": "Planned an audit of project records and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f144",
+    "type": "achievement",
+    "value": "Coordinated a procurement process for laptops and collected feedback from department heads after each phase.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a procurement process for laptops and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f145",
+    "type": "achievement",
+    "value": "Tracked an audit of project records and collected feedback from department heads after each phase.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked an audit of project records and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f146",
+    "type": "achievement",
+    "value": "Documented a data centre move with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a data centre move with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f147",
+    "type": "achievement",
+    "value": "Presented the testing schedule for a mobile app together with an external supplier and the internal support desk.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the testing schedule for a mobile app together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f148",
+    "type": "achievement",
+    "value": "Documented a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f149",
+    "type": "achievement",
+    "value": "Presented the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f150",
+    "type": "achievement",
+    "value": "Planned a data centre move and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a data centre move and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f151",
+    "type": "achievement",
+    "value": "Reviewed an audit of project records using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed an audit of project records using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f152",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f153",
+    "type": "achievement",
+    "value": "Planned a customer portal upgrade with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp9",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a customer portal upgrade with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f154",
+    "type": "employer",
+    "value": "Saffron Hotels",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Saffron Hotels, 2005 - 2007"
+   },
+   {
+    "id": "f155",
+    "type": "title",
+    "value": "Project Officer",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Saffron Hotels, 2005 - 2007"
+   },
+   {
+    "id": "f156",
+    "type": "date",
+    "value": "2005 - 2007",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Saffron Hotels, 2005 - 2007"
+   },
+   {
+    "id": "f157",
+    "type": "achievement",
+    "value": "Planned vendor contracts for network equipment and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned vendor contracts for network equipment and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f158",
+    "type": "achievement",
+    "value": "Planned an audit of project records with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned an audit of project records with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f159",
+    "type": "achievement",
+    "value": "Reviewed vendor contracts for network equipment and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed vendor contracts for network equipment and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f160",
+    "type": "achievement",
+    "value": "Tracked a procurement process for laptops and collected feedback from department heads after each phase.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a procurement process for laptops and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f161",
+    "type": "achievement",
+    "value": "Reviewed the office relocation plan and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the office relocation plan and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f162",
+    "type": "achievement",
+    "value": "Documented vendor contracts for network equipment together with an external supplier and the internal support desk.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented vendor contracts for network equipment together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f163",
+    "type": "achievement",
+    "value": "Planned the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f164",
+    "type": "achievement",
+    "value": "Planned the staff training programme using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the staff training programme using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f165",
+    "type": "achievement",
+    "value": "Tracked a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f166",
+    "type": "achievement",
+    "value": "Coordinated the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f167",
+    "type": "achievement",
+    "value": "Documented an audit of project records together with an external supplier and the internal support desk.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented an audit of project records together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f168",
+    "type": "achievement",
+    "value": "Coordinated the monthly risk register using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the monthly risk register using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f169",
+    "type": "achievement",
+    "value": "Planned a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a customer portal upgrade using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f170",
+    "type": "achievement",
+    "value": "Documented the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp10",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f171",
+    "type": "employer",
+    "value": "Tulip Pharma",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Tulip Pharma, 2003 - 2005"
+   },
+   {
+    "id": "f172",
+    "type": "title",
+    "value": "Project Officer",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Tulip Pharma, 2003 - 2005"
+   },
+   {
+    "id": "f173",
+    "type": "date",
+    "value": "2003 - 2005",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Tulip Pharma, 2003 - 2005"
+   },
+   {
+    "id": "f174",
+    "type": "achievement",
+    "value": "Planned the monthly risk register together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the monthly risk register together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f175",
+    "type": "achievement",
+    "value": "Tracked a customer portal upgrade with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a customer portal upgrade with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f176",
+    "type": "achievement",
+    "value": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the rollout of a billing system together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f177",
+    "type": "achievement",
+    "value": "Tracked a procurement process for laptops together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a procurement process for laptops together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f178",
+    "type": "achievement",
+    "value": "Coordinated a data centre move and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a data centre move and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f179",
+    "type": "achievement",
+    "value": "Tracked vendor contracts for network equipment and collected feedback from department heads after each phase.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked vendor contracts for network equipment and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f180",
+    "type": "achievement",
+    "value": "Reviewed a data centre move together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a data centre move together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f181",
+    "type": "achievement",
+    "value": "Planned a procurement process for laptops with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned a procurement process for laptops with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f182",
+    "type": "achievement",
+    "value": "Documented vendor contracts for network equipment and collected feedback from department heads after each phase.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented vendor contracts for network equipment and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f183",
+    "type": "achievement",
+    "value": "Documented the office relocation plan together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the office relocation plan together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f184",
+    "type": "achievement",
+    "value": "Reviewed the staff training programme with the operations and finance teams, including weekly status meetings.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed the staff training programme with the operations and finance teams, including weekly status meetings."
+   },
+   {
+    "id": "f185",
+    "type": "achievement",
+    "value": "Presented the staff training programme and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the staff training programme and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f186",
+    "type": "achievement",
+    "value": "Tracked a data centre move using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked a data centre move using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f187",
+    "type": "achievement",
+    "value": "Documented an audit of project records together with an external supplier and the internal support desk.",
+    "entry_id": "exp11",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented an audit of project records together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f188",
+    "type": "employer",
+    "value": "Anchor Shipping",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Anchor Shipping, 2001 - 2003"
+   },
+   {
+    "id": "f189",
+    "type": "title",
+    "value": "Project Officer",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Anchor Shipping, 2001 - 2003"
+   },
+   {
+    "id": "f190",
+    "type": "date",
+    "value": "2001 - 2003",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Project Officer, Anchor Shipping, 2001 - 2003"
+   },
+   {
+    "id": "f191",
+    "type": "achievement",
+    "value": "Tracked the monthly risk register and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the monthly risk register and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f192",
+    "type": "achievement",
+    "value": "Presented a data centre move and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented a data centre move and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f193",
+    "type": "achievement",
+    "value": "Presented the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f194",
+    "type": "achievement",
+    "value": "Coordinated the testing schedule for a mobile app and collected feedback from department heads after each phase.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated the testing schedule for a mobile app and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f195",
+    "type": "achievement",
+    "value": "Presented an audit of project records and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Presented an audit of project records and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f196",
+    "type": "achievement",
+    "value": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a customer portal upgrade and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f197",
+    "type": "achievement",
+    "value": "Documented the rollout of a billing system and collected feedback from department heads after each phase.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the rollout of a billing system and collected feedback from department heads after each phase."
+   },
+   {
+    "id": "f198",
+    "type": "achievement",
+    "value": "Reviewed vendor contracts for network equipment together with an external supplier and the internal support desk.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed vendor contracts for network equipment together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f199",
+    "type": "achievement",
+    "value": "Reviewed a data centre move together with an external supplier and the internal support desk.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Reviewed a data centre move together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f200",
+    "type": "achievement",
+    "value": "Tracked the testing schedule for a mobile app and reported progress to the steering committee every two weeks.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked the testing schedule for a mobile app and reported progress to the steering committee every two weeks."
+   },
+   {
+    "id": "f201",
+    "type": "achievement",
+    "value": "Planned the staff training programme together with an external supplier and the internal support desk.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Planned the staff training programme together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f202",
+    "type": "achievement",
+    "value": "Documented the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Documented the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+   },
+   {
+    "id": "f203",
+    "type": "achievement",
+    "value": "Tracked vendor contracts for network equipment together with an external supplier and the internal support desk.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Tracked vendor contracts for network equipment together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f204",
+    "type": "achievement",
+    "value": "Coordinated a procurement process for laptops together with an external supplier and the internal support desk.",
+    "entry_id": "exp12",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Coordinated a procurement process for laptops together with an external supplier and the internal support desk."
+   },
+   {
+    "id": "f205",
+    "type": "degree",
+    "value": "MBA",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "MBA, Westbridge University, 1999 - 2001"
+   },
+   {
+    "id": "f206",
+    "type": "institution",
+    "value": "Westbridge University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "MBA, Westbridge University, 1999 - 2001"
+   },
+   {
+    "id": "f207",
+    "type": "date",
+    "value": "1999 - 2001",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "MBA, Westbridge University, 1999 - 2001"
+   },
+   {
+    "id": "f208",
+    "type": "degree",
+    "value": "BCom",
+    "entry_id": "edu2",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Westbridge University, 1996 - 1999"
+   },
+   {
+    "id": "f209",
+    "type": "institution",
+    "value": "Westbridge University",
+    "entry_id": "edu2",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Westbridge University, 1996 - 1999"
+   },
+   {
+    "id": "f210",
+    "type": "date",
+    "value": "1996 - 1999",
+    "entry_id": "edu2",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "BCom, Westbridge University, 1996 - 1999"
+   },
+   {
+    "id": "f211",
+    "type": "certification",
+    "value": "Project Management Professional (PMP)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Certifications",
+    "quote": "Project Management Professional (PMP), 2008"
+   },
+   {
+    "id": "f212",
+    "type": "skill",
+    "value": "Risk management",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f213",
+    "type": "skill",
+    "value": "Budgeting",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f214",
+    "type": "skill",
+    "value": "Procurement",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f215",
+    "type": "tool",
+    "value": "Microsoft Project",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   },
+   {
+    "id": "f216",
+    "type": "tool",
+    "value": "Jira",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "Microsoft Project, Jira, Risk management, Budgeting, Procurement"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Project manager with 24 years of experience in telecom, banking and transport.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept the figures exactly as stated in the facts."
+   },
+   {
+    "id": "c2",
+    "text": "Senior Project Manager at Falcon Telecom since 2023, reporting progress to the steering committee every two weeks.",
+    "fact_ids": [
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ],
+    "change_reason": "Added the steering committee reporting the job asks for."
+   },
+   {
+    "id": "c3",
+    "text": "Project Management Professional (PMP) with a record of managing risk, vendor contracts and project plans in Microsoft Project and Jira.",
+    "fact_ids": [
+     "f211",
+     "f212",
+     "f215",
+     "f216",
+     "f13",
+     "f17"
+    ],
+    "change_reason": "Puts the certification and tools the job requires up front."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Reported progress on a customer portal upgrade to the steering committee every two weeks.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Leads with steering committee reporting, a core requirement."
+     },
+     {
+      "id": "c5",
+      "text": "Reviewed vendor contracts for network equipment, using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f17"
+      ],
+      "change_reason": "Shows vendor contracts and the required tools."
+     },
+     {
+      "id": "c6",
+      "text": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+      "fact_ids": [
+       "f15"
+      ],
+      "change_reason": "Highlights contract work the job asks for."
+     },
+     {
+      "id": "c7",
+      "text": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": "Names the tools the job asks for."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f28"
+      ],
+      "change_reason": "Shows risk management and steering committee reporting."
+     },
+     {
+      "id": "c9",
+      "text": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+      "fact_ids": [
+       "f21"
+      ],
+      "change_reason": "Shows work with an external supplier and contracts."
+     },
+     {
+      "id": "c10",
+      "text": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f26"
+      ],
+      "change_reason": "Names the tools the job asks for."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp3",
+    "bullets": [
+     {
+      "id": "c11",
+      "text": "Planned the monthly risk register with the operations and finance teams, including weekly status meetings.",
+      "fact_ids": [
+       "f51"
+      ],
+      "change_reason": "Shows risk management work."
+     },
+     {
+      "id": "c12",
+      "text": "Presented the staff training programme and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f44"
+      ],
+      "change_reason": "Shows steering committee reporting."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp4",
+    "bullets": [
+     {
+      "id": "c13",
+      "text": "Tracked the monthly risk register and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f57"
+      ],
+      "change_reason": "Shows risk management and steering committee reporting."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp5",
+    "bullets": [
+     {
+      "id": "c14",
+      "text": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f77"
+      ],
+      "change_reason": "Shows vendor contracts and the required tools in the energy sector."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c15",
+    "text": "Risk management",
+    "fact_ids": [
+     "f212"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c16",
+    "text": "Microsoft Project",
+    "fact_ids": [
+     "f215"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c17",
+    "text": "Jira",
+    "fact_ids": [
+     "f216"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c18",
+    "text": "Procurement",
+    "fact_ids": [
+     "f214"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c19",
+    "text": "Budgeting",
+    "fact_ids": [
+     "f213"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "education"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Project manager with 24 years of experience in telecom, banking and transport.",
+    "fact_ids": [
+     "f1"
+    ],
+    "change_reason": "Kept the figures exactly as stated in the facts."
+   },
+   {
+    "id": "c2",
+    "text": "Senior Project Manager at Falcon Telecom since 2023, reporting progress to the steering committee every two weeks.",
+    "fact_ids": [
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ],
+    "change_reason": "Added the steering committee reporting the job asks for."
+   },
+   {
+    "id": "c3",
+    "text": "Project Management Professional (PMP) with a record of managing risk, vendor contracts and project plans in Microsoft Project and Jira.",
+    "fact_ids": [
+     "f211",
+     "f212",
+     "f215",
+     "f216",
+     "f13",
+     "f17"
+    ],
+    "change_reason": "Puts the certification and tools the job requires up front."
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Reported progress on a customer portal upgrade to the steering committee every two weeks.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": "Leads with steering committee reporting, a core requirement."
+     },
+     {
+      "id": "c5",
+      "text": "Reviewed vendor contracts for network equipment, using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f17"
+      ],
+      "change_reason": "Shows vendor contracts and the required tools."
+     },
+     {
+      "id": "c6",
+      "text": "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+      "fact_ids": [
+       "f15"
+      ],
+      "change_reason": "Highlights contract work the job asks for."
+     },
+     {
+      "id": "c7",
+      "text": "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f13"
+      ],
+      "change_reason": "Names the tools the job asks for."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c8",
+      "text": "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f28"
+      ],
+      "change_reason": "Shows risk management and steering committee reporting."
+     },
+     {
+      "id": "c9",
+      "text": "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+      "fact_ids": [
+       "f21"
+      ],
+      "change_reason": "Shows work with an external supplier and contracts."
+     },
+     {
+      "id": "c10",
+      "text": "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f26"
+      ],
+      "change_reason": "Names the tools the job asks for."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp3",
+    "bullets": [
+     {
+      "id": "c11",
+      "text": "Planned the monthly risk register with the operations and finance teams, including weekly status meetings.",
+      "fact_ids": [
+       "f51"
+      ],
+      "change_reason": "Shows risk management work."
+     },
+     {
+      "id": "c12",
+      "text": "Presented the staff training programme and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f44"
+      ],
+      "change_reason": "Shows steering committee reporting."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp4",
+    "bullets": [
+     {
+      "id": "c13",
+      "text": "Tracked the monthly risk register and reported progress to the steering committee every two weeks.",
+      "fact_ids": [
+       "f57"
+      ],
+      "change_reason": "Shows risk management and steering committee reporting."
+     }
+    ]
+   },
+   {
+    "entry_id": "exp5",
+    "bullets": [
+     {
+      "id": "c14",
+      "text": "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues.",
+      "fact_ids": [
+       "f77"
+      ],
+      "change_reason": "Shows vendor contracts and the required tools in the energy sector."
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c15",
+    "text": "Risk management",
+    "fact_ids": [
+     "f212"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c16",
+    "text": "Microsoft Project",
+    "fact_ids": [
+     "f215"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c17",
+    "text": "Jira",
+    "fact_ids": [
+     "f216"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c18",
+    "text": "Procurement",
+    "fact_ids": [
+     "f214"
+    ],
+    "change_reason": "Kept as it was."
+   },
+   {
+    "id": "c19",
+    "text": "Budgeting",
+    "fact_ids": [
+     "f213"
+    ],
+    "change_reason": "Kept as it was."
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "education"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Kamran Sheikh",
+   "email": "kamran.sheikh@example.com",
+   "phone": "+92 300 0000005",
+   "location": "Rawalpindi, Pakistan",
+   "links": []
+  },
+  "summary": "Project manager with 24 years of experience in telecom, banking and transport. Senior Project Manager at Falcon Telecom since 2023, reporting progress to the steering committee every two weeks. Project Management Professional (PMP) with a record of managing risk, vendor contracts and project plans in Microsoft Project and Jira.",
+  "experience": [
+   {
+    "employer": "Falcon Telecom",
+    "title": "Senior Project Manager",
+    "dates": "2023 - Present",
+    "bullets": [
+     "Reported progress on a customer portal upgrade to the steering committee every two weeks.",
+     "Reviewed vendor contracts for network equipment, using Microsoft Project and Jira to follow tasks and open issues.",
+     "Planned vendor contracts for network equipment with the operations and finance teams, including weekly status meetings.",
+     "Coordinated the office relocation plan using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   },
+   {
+    "employer": "Harbour Bank",
+    "title": "Senior Project Manager",
+    "dates": "2021 - 2023",
+    "bullets": [
+     "Presented the monthly risk register and reported progress to the steering committee every two weeks.",
+     "Planned vendor contracts for network equipment together with an external supplier and the internal support desk.",
+     "Coordinated the rollout of a billing system using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   },
+   {
+    "employer": "Willow Insurance",
+    "title": "Senior Project Manager",
+    "dates": "2019 - 2021",
+    "bullets": [
+     "Planned the monthly risk register with the operations and finance teams, including weekly status meetings.",
+     "Presented the staff training programme and reported progress to the steering committee every two weeks."
+    ]
+   },
+   {
+    "employer": "Crescent Airlines",
+    "title": "Project Manager",
+    "dates": "2017 - 2019",
+    "bullets": [
+     "Tracked the monthly risk register and reported progress to the steering committee every two weeks."
+    ]
+   },
+   {
+    "employer": "Meadow Energy",
+    "title": "Project Manager",
+    "dates": "2015 - 2017",
+    "bullets": [
+     "Tracked vendor contracts for network equipment using Microsoft Project and Jira to follow tasks and open issues."
+    ]
+   },
+   {
+    "employer": "Ivory Software",
+    "title": "Project Manager",
+    "dates": "2013 - 2015",
+    "bullets": []
+   },
+   {
+    "employer": "Copperfield Motors",
+    "title": "Project Coordinator",
+    "dates": "2011 - 2013",
+    "bullets": []
+   },
+   {
+    "employer": "Lantern Hospitals",
+    "title": "Project Coordinator",
+    "dates": "2009 - 2011",
+    "bullets": []
+   },
+   {
+    "employer": "Quartz Cement",
+    "title": "Project Coordinator",
+    "dates": "2007 - 2009",
+    "bullets": []
+   },
+   {
+    "employer": "Saffron Hotels",
+    "title": "Project Officer",
+    "dates": "2005 - 2007",
+    "bullets": []
+   },
+   {
+    "employer": "Tulip Pharma",
+    "title": "Project Officer",
+    "dates": "2003 - 2005",
+    "bullets": []
+   },
+   {
+    "employer": "Anchor Shipping",
+    "title": "Project Officer",
+    "dates": "2001 - 2003",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "MBA",
+    "institution": "Westbridge University",
+    "dates": "1999 - 2001",
+    "details": []
+   },
+   {
+    "degree": "BCom",
+    "institution": "Westbridge University",
+    "dates": "1996 - 1999",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Risk management",
+   "Microsoft Project",
+   "Jira",
+   "Procurement",
+   "Budgeting"
+  ],
+  "certifications": [
+   "Project Management Professional (PMP)"
+  ],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "certifications",
+   "education",
+   "projects",
+   "languages"
+  ]
+ },
+ "fit": "strong",
+ "rejected": 0,
+ "turns": [],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2096,
+   "tokens_out": 427,
+   "latency_ms": 2235.3770998306572,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_cv.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 9082,
+   "tokens_out": 12191,
+   "latency_ms": 36628.252000082284,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "analyst_gap.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 15193,
+   "tokens_out": 791,
+   "latency_ms": 5021.792699815705,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 16064,
+   "tokens_out": 1467,
+   "latency_ms": 9526.685800170526,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 51.6938120003324
+}

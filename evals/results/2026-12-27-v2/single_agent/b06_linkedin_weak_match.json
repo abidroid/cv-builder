@@ -1,0 +1,340 @@
+{
+ "case_id": "b06_linkedin_weak_match",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Hina Qureshi",
+   "email": "hina.qureshi@example.com",
+   "phone": null,
+   "location": "Lahore, Punjab, Pakistan",
+   "links": [
+    "www.linkedin.com/in/hina-qureshi"
+   ]
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Juniper Media",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Juniper Media"
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "Content Marketing Specialist",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Content Marketing Specialist"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "April 2022 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "April 2022 - Present"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Plan the blog calendar and write two articles a week.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Plan the blog calendar and write two articles a week."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Work with designers on email campaigns.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Work with designers on email campaigns."
+   },
+   {
+    "id": "f6",
+    "type": "employer",
+    "value": "Pine Street Agency",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Pine Street Agency"
+   },
+   {
+    "id": "f7",
+    "type": "title",
+    "value": "Copywriter",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Copywriter"
+   },
+   {
+    "id": "f8",
+    "type": "date",
+    "value": "June 2020 - March 2022",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "June 2020 - March 2022"
+   },
+   {
+    "id": "f9",
+    "type": "achievement",
+    "value": "Wrote website copy for small business clients.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Wrote website copy for small business clients."
+   },
+   {
+    "id": "f10",
+    "type": "skill",
+    "value": "SEO",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "SEO"
+   },
+   {
+    "id": "f11",
+    "type": "skill",
+    "value": "Content Strategy",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "Content Strategy"
+   },
+   {
+    "id": "f12",
+    "type": "skill",
+    "value": "Copywriting",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Top Skills",
+    "quote": "Copywriting"
+   },
+   {
+    "id": "f13",
+    "type": "degree",
+    "value": "Bachelor of Arts, English Literature",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Bachelor of Arts, English Literature (2016 - 2020)"
+   },
+   {
+    "id": "f14",
+    "type": "institution",
+    "value": "Garden City University",
+    "entry_id": "edu1",
+    "source": "cv_section",
+    "source_ref": "Education",
+    "quote": "Garden City University"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Content Marketing Specialist at Juniper Media.",
+    "fact_ids": [
+     "f1",
+     "f2"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c1b",
+    "text": "Plans the blog calendar and writes two articles a week.",
+    "fact_ids": [
+     "f4"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Plan the blog calendar and write two articles a week.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Work with designers on email campaigns.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Wrote website copy for small business clients.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c5",
+    "text": "SEO",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c6",
+    "text": "Content Strategy",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c7",
+    "text": "Copywriting",
+    "fact_ids": [
+     "f12"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Hina Qureshi",
+   "email": "hina.qureshi@example.com",
+   "phone": null,
+   "location": "Lahore, Punjab, Pakistan",
+   "links": [
+    "www.linkedin.com/in/hina-qureshi"
+   ]
+  },
+  "summary": "Content Marketing Specialist at Juniper Media. Plans the blog calendar and writes two articles a week.",
+  "experience": [
+   {
+    "employer": "Juniper Media",
+    "title": "Content Marketing Specialist",
+    "dates": "April 2022 - Present",
+    "bullets": [
+     "Plan the blog calendar and write two articles a week.",
+     "Work with designers on email campaigns."
+    ]
+   },
+   {
+    "employer": "Pine Street Agency",
+    "title": "Copywriter",
+    "dates": "June 2020 - March 2022",
+    "bullets": [
+     "Wrote website copy for small business clients."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "Bachelor of Arts, English Literature",
+    "institution": "Garden City University",
+    "dates": "",
+    "details": []
+   }
+  ],
+  "skills": [
+   "SEO",
+   "Content Strategy",
+   "Copywriting"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Your CV shows content marketing work. Have you ever worked with data pipelines, Python, SQL or Spark? If yes, what did you do, and in which job or course?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15150,
+   "tokens_out": 558,
+   "latency_ms": 3360.560799948871,
+   "cache_read": 0,
+   "cache_write": 15146
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15826,
+   "tokens_out": 1263,
+   "latency_ms": 6828.144999919459,
+   "cache_read": 15146,
+   "cache_write": 678
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17280,
+   "tokens_out": 471,
+   "latency_ms": 3253.4596000332385,
+   "cache_read": 15824,
+   "cache_write": 1454
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17863,
+   "tokens_out": 561,
+   "latency_ms": 3521.356699988246,
+   "cache_read": 17278,
+   "cache_write": 583
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 16.969071899773553
+}

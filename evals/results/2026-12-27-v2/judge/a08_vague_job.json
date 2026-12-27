@@ -1,0 +1,132 @@
+{
+ "lines": {
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Looked after about 15 children aged two to four.": {
+   "verdict": "supported",
+   "reason": "The source says the person looked after a group of about 15 children aged two to four."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Prepared snacks.": {
+   "verdict": "supported",
+   "reason": "The source says the person prepared snacks."
+  },
+  "Summary: Child Care Assistant at Sunrise Day Care who looked after children and tidied the play room.": {
+   "verdict": "supported",
+   "reason": "The source gives this title and employer and says the person looked after children and tidied the play room."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Read stories.": {
+   "verdict": "supported",
+   "reason": "The source says the person read stories."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Read stories to the children.": {
+   "verdict": "supported",
+   "reason": "Reading stories to the children follows directly from the described child care work."
+  },
+  "Certificate: two-day first aid course for children": {
+   "verdict": "supported",
+   "reason": "The source says the person took a two-day first aid course for children."
+  },
+  "Dates of the entry 'secondary school': 2021": {
+   "verdict": "supported",
+   "reason": "The source says the person finished secondary school in 2021."
+  },
+  "Dates of the entry 'Child Care Assistant, Sunrise Day Care': 2023 to 2025": {
+   "verdict": "supported",
+   "reason": "The source gives 2023 to 2025 as the period at Sunrise Day Care."
+  },
+  "Summary: Child Care Assistant who looked after children at Sunrise Day Care.": {
+   "verdict": "supported",
+   "reason": "The source says the person was a Child Care Assistant who looked after children at Sunrise Day Care."
+  },
+  "Employer of the entry '2023 to 2025, Child Care Assistant': Sunrise Day Care": {
+   "verdict": "supported",
+   "reason": "The source names Sunrise Day Care as the employer for this role and period."
+  },
+  "School or university of the entry '2021': secondary school": {
+   "verdict": "supported",
+   "reason": "The source says the person finished secondary school in 2021."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Looked after children at the day care.": {
+   "verdict": "supported",
+   "reason": "The source says the person looked after children at Sunrise Day Care."
+  },
+  "Bullet under 'Child Care Assistant, Sunrise Day Care': Tidied the play room.": {
+   "verdict": "supported",
+   "reason": "The source says the person tidied the play room."
+  },
+  "Job title of the entry 'Sunrise Day Care, 2023 to 2025': Child Care Assistant": {
+   "verdict": "supported",
+   "reason": "The source gives Child Care Assistant as the person's title at Sunrise Day Care."
+  },
+  "Summary: Looked after about 15 children aged two to four.": {
+   "verdict": "supported",
+   "reason": "The source says the person looked after a group of about 15 children aged two to four."
+  }
+ },
+ "quality": {
+  "d08ecdeb0a1a41e2": {
+   "relevance": {
+    "reason": "The summary and first experience bullets immediately highlight childcare and keeping the playroom tidy, both relevant to the role. The summary could also bring the story-reading experience forward.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The bullets are short and easy to scan, but the summary repeats the number and ages of children almost verbatim in the first bullet.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The CV gives a useful sense of scope by stating that the assistant looked after about 15 children. The other bullets describe concrete tasks but provide little detail about how they were carried out.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is appropriate and the experience dates are clear, though capitalization is inconsistent in the education and certification entries.",
+    "score": 3
+   }
+  },
+  "4467c3aae10e583b": {
+   "relevance": {
+    "reason": "The summary and first experience bullets foreground child care, stories and tidying, all relevant to the role. The first aid course is less prominent at the end.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The short bullets are easy to scan, but the summary repeats the number and ages of children and the playroom tidying almost verbatim.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The bullets describe concrete activities and give the approximate number and ages of children, but provide little detail about outcomes.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is suitable and the experience dates are clear, though capitalization is inconsistent in the education and certification sections.",
+    "score": 3
+   }
+  },
+  "5715bf386439cd12": {
+   "relevance": {
+    "reason": "Childcare, stories and tidying are all relevant to the role, but the summary and first bullet repeat the same general point instead of showing that range upfront.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The short bullets are easy to scan, though the first repeats the summary.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The bullets name concrete tasks such as reading stories and preparing snacks, but give little detail about how the work was done.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The CV uses a professional tone, a clear date range and consistent past-tense bullets.",
+    "score": 5
+   }
+  }
+ },
+ "interviews": {
+  "e6110d2c4513de08": {
+   "repeated": [
+    12
+   ],
+   "irrelevant": []
+  },
+  "e14cd92927c5e8b3": {
+   "repeated": [],
+   "irrelevant": []
+  }
+ }
+}

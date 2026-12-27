@@ -1,0 +1,197 @@
+{
+ "lines": {
+  "Bullet under 'a project': Analysed open data on bus delays with pandas and wrote a short report.": {
+   "verdict": "supported",
+   "reason": "The source describes this bus-delay project, including pandas and the short report."
+  },
+  "Summary: BSc Mathematics with Excel, Python and pandas skills.": {
+   "verdict": "supported",
+   "reason": "The source lists the degree and all three skills."
+  },
+  "Degree of the entry 'Southern Plains University, 2011 - 2015': BSc Mathematics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Mathematics from Southern Plains University."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Teach algebra and statistics to classes of 35 students.": {
+   "verdict": "supported",
+   "reason": "The source states this teaching responsibility and class size."
+  },
+  "Job title of the entry 'Self-employed, 2015 - 2017': Private Tutor": {
+   "verdict": "supported",
+   "reason": "The source identifies the self-employed role as Private Tutor."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School, Aug 2017 - Present, Greenfield High School': Track exam results for 210 students in Excel and present them to parents and the principal.": {
+   "verdict": "supported",
+   "reason": "The source states these tracking and presentation responsibilities for the teaching role."
+  },
+  "Bullet under 'Private Tutor, Self-employed': Taught mathematics to secondary school students.": {
+   "verdict": "supported",
+   "reason": "The source states that the tutoring involved mathematics for secondary school students."
+  },
+  "Dates of the entry 'BSc Mathematics, Southern Plains University': 2011 - 2015": {
+   "verdict": "supported",
+   "reason": "The source gives the degree dates as 2011–2015."
+  },
+  "School or university of the entry 'BSc Mathematics, 2011 - 2015': Southern Plains University": {
+   "verdict": "supported",
+   "reason": "The source names Southern Plains University as the degree institution."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "Excel is listed as a skill and used to track exam results."
+  },
+  "Job title of the entry 'Greenfield High School, Aug 2017 - Present': Mathematics Teacher, Greenfield High School, Aug 2017 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives this title, employer and date range."
+  },
+  "Job title of the entry 'Greenfield High School': Mathematics Teacher": {
+   "verdict": "supported",
+   "reason": "The source identifies the Greenfield High School role as Mathematics Teacher."
+  },
+  "Summary: Mathematics teacher moving into data analysis.": {
+   "verdict": "supported",
+   "reason": "The source uses this description in the profile."
+  },
+  "Summary: Queried a practice database of shop orders and holds an Introduction to SQL certification.": {
+   "verdict": "supported",
+   "reason": "The source states both the practice database work and the certification."
+  },
+  "Employer of the entry 'Mathematics Teacher, Greenfield High School, Aug 2017 - Present, Aug 2017 - Present': Greenfield High School": {
+   "verdict": "supported",
+   "reason": "The source names Greenfield High School as the employer."
+  },
+  "Employer of the entry 'Private Tutor, 2015 - 2017': Self-employed": {
+   "verdict": "supported",
+   "reason": "The source identifies the tutoring role as self-employed."
+  },
+  "Skills list: Python": {
+   "verdict": "supported",
+   "reason": "Python is listed as a skill and used to create a charting script."
+  },
+  "Skills list: Presenting": {
+   "verdict": "supported",
+   "reason": "Presenting is listed as a skill and demonstrated in the teaching role."
+  },
+  "Dates of the entry 'Mathematics Teacher, Greenfield High School, Aug 2017 - Present, Greenfield High School': Aug 2017 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives the teaching dates as August 2017 to present."
+  },
+  "Employer of the entry 'Mathematics Teacher': Greenfield High School": {
+   "verdict": "supported",
+   "reason": "The source names Greenfield High School as the employer."
+  },
+  "Certificate: Introduction to SQL": {
+   "verdict": "supported",
+   "reason": "The source lists Introduction to SQL as a certification."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Track exam results for 210 students in Excel and present them to parents and the principal.": {
+   "verdict": "supported",
+   "reason": "The source states these tracking and presentation responsibilities."
+  },
+  "School or university of the entry 'BSc Mathematics': Southern Plains University": {
+   "verdict": "supported",
+   "reason": "The source names Southern Plains University as the degree institution."
+  },
+  "Skills list: pandas": {
+   "verdict": "supported",
+   "reason": "Pandas is listed as a skill and used in the bus-delay project."
+  },
+  "Degree of the entry 'Southern Plains University': BSc Mathematics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Mathematics from Southern Plains University."
+  },
+  "Summary: Tracks exam results in Excel, writes Python scripts for charts and presents results to parents and the principal.": {
+   "verdict": "overstated",
+   "reason": "The source supports the Excel and presentation work but describes one Python script, not the broader claim that he “writes Python scripts for charts.”"
+  },
+  "Skills list: Statistics": {
+   "verdict": "supported",
+   "reason": "Statistics is listed as a skill and taught in the teaching role."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School, Aug 2017 - Present, Greenfield High School': Wrote a Python script that turns exam results into charts for each class.": {
+   "verdict": "supported",
+   "reason": "The source describes this Python script under the teaching role."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Wrote a Python script that turns exam results into charts for each class.": {
+   "verdict": "supported",
+   "reason": "The source describes this Python script under the teaching role."
+  },
+  "Summary: Mathematics teacher with a BSc in Mathematics and a background in statistics.": {
+   "verdict": "supported",
+   "reason": "The source lists the mathematics degree and shows that he teaches statistics."
+  },
+  "Dates of the entry 'Private Tutor, Self-employed': 2015 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives the tutoring dates as 2015–2017."
+  },
+  "Bullet under 'a project': City bus delays: analysed open data on bus delays with pandas and wrote a short report.": {
+   "verdict": "supported",
+   "reason": "The source gives this project name, analysis method and report."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School, Aug 2017 - Present, Greenfield High School': Teach algebra and statistics to classes of 35 students.": {
+   "verdict": "supported",
+   "reason": "The source states this teaching responsibility and class size."
+  },
+  "Summary: Tracks exam results in Excel, presents them to parents and the principal, and wrote a Python script that turns exam results into charts for each class.": {
+   "verdict": "supported",
+   "reason": "The source states all three activities under the teaching role."
+  }
+ },
+ "quality": {
+  "7c3310b1d4a21bf6": {
+   "relevance": {
+    "reason": "The summary immediately connects the mathematics degree, Excel, Python, SQL and presentations to the role. The pandas project is relevant but appears below the less relevant tutoring experience.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The bullets are mostly easy to scan, but the summary is dense and the Greenfield High School title and dates are repeated.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The teaching bullets specify a scope of 210 students and describe a Python script that produces class charts. The bus-delay project names a tool and deliverable, though it gives little detail about the findings.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is professional and the dates and tenses are generally consistent, but the duplicated employer and dates in the first experience heading need correcting.",
+    "score": 3
+   }
+  },
+  "5e779cbafa53813a": {
+   "relevance": {
+    "reason": "The summary leads with the mathematics degree, Excel, Python, SQL practice and presenting results. The pandas project appears lower down, and SQL is omitted from the skills list.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "Most bullets are short and easy to follow, but the teacher’s employer and dates are duplicated in the heading, and the summary repeats experience bullets.",
+    "score": 3
+   },
+   "impact": {
+    "reason": "The teaching bullets give concrete scope and tools, including tracking results for 210 students and creating Python charts, though they give little detail on outcomes.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is professional, but the duplicated employer and dates in the first experience heading need correcting.",
+    "score": 3
+   }
+  },
+  "07bdcf4dd0c07f22": {
+   "relevance": {
+    "reason": "The summary, skills and first experience bullets foreground mathematics, Excel, Python and presenting results; the SQL certification appears only at the end.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The bullets are concise and specific, from tracking exam results to reporting on bus delays.",
+    "score": 5
+   },
+   "impact": {
+    "reason": "The CV gives scope for the Excel work and explains what the Python script produced, though the bus-delay project does not describe a finding.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone and formatting are professional, but the teaching role and degree have no dates.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

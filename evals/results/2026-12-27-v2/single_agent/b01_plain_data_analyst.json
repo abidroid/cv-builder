@@ -1,0 +1,356 @@
+{
+ "case_id": "b01_plain_data_analyst",
+ "config": "single_agent",
+ "path": "B",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Sana Mirza",
+   "email": "sana.mirza@example.com",
+   "phone": "+92 300 0000001",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "employer",
+    "value": "Northwind Retail",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f2",
+    "type": "title",
+    "value": "Data Analyst",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f3",
+    "type": "achievement",
+    "value": "Built weekly sales dashboards in Power BI for 12 stores.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Built weekly sales dashboards in Power BI for 12 stores."
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "Wrote SQL queries that replaced a manual Excel report.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Wrote SQL queries that replaced a manual Excel report."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "Helped the finance team prepare the monthly stock review.",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Helped the finance team prepare the monthly stock review."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "Cleaned supplier data in Excel and Python.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Cleaned supplier data in Excel and Python."
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "Answered data requests from the purchasing team.",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Answered data requests from the purchasing team."
+   },
+   {
+    "id": "f8",
+    "type": "skill",
+    "value": "SQL",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f9",
+    "type": "tool",
+    "value": "Power BI",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f10",
+    "type": "tool",
+    "value": "Excel",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f11",
+    "type": "tool",
+    "value": "Python (pandas)",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Skills",
+    "quote": "SQL, Power BI, Excel, Python (pandas)"
+   },
+   {
+    "id": "f12",
+    "type": "date",
+    "value": "Mar 2021 - Present",
+    "entry_id": "exp1",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Data Analyst, Northwind Retail, Mar 2021 - Present"
+   },
+   {
+    "id": "f13",
+    "type": "title",
+    "value": "Junior Analyst",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Junior Analyst, Blue Harbor Foods, Jul 2019 - Feb 2021"
+   },
+   {
+    "id": "f14",
+    "type": "employer",
+    "value": "Blue Harbor Foods",
+    "entry_id": "exp2",
+    "source": "cv_section",
+    "source_ref": "Experience",
+    "quote": "Junior Analyst, Blue Harbor Foods, Jul 2019 - Feb 2021"
+   },
+   {
+    "id": "f15",
+    "type": "achievement",
+    "value": "Data analyst with four years of experience in retail reporting.",
+    "entry_id": null,
+    "source": "cv_section",
+    "source_ref": "Summary",
+    "quote": "Data analyst with four years of experience in retail reporting."
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Data analyst with experience in retail reporting.",
+    "fact_ids": [
+     "f15"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c2",
+      "text": "Built weekly sales dashboards in Power BI for 12 stores.",
+      "fact_ids": [
+       "f3"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c3",
+      "text": "Wrote SQL queries that replaced a manual Excel report.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Helped the finance team prepare the monthly stock review.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "exp2",
+    "bullets": [
+     {
+      "id": "c5",
+      "text": "Cleaned supplier data in Excel and Python.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Answered data requests from the purchasing team.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c7",
+    "text": "SQL",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "Power BI",
+    "fact_ids": [
+     "f9"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c9",
+    "text": "Excel",
+    "fact_ids": [
+     "f10"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c10",
+    "text": "Python (pandas)",
+    "fact_ids": [
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "first_draft": null,
+ "document": {
+  "contact": {
+   "full_name": "Sana Mirza",
+   "email": "sana.mirza@example.com",
+   "phone": "+92 300 0000001",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "Data analyst with experience in retail reporting.",
+  "experience": [
+   {
+    "employer": "Northwind Retail",
+    "title": "Data Analyst",
+    "dates": "Mar 2021 - Present",
+    "bullets": [
+     "Built weekly sales dashboards in Power BI for 12 stores.",
+     "Wrote SQL queries that replaced a manual Excel report.",
+     "Helped the finance team prepare the monthly stock review."
+    ]
+   },
+   {
+    "employer": "Blue Harbor Foods",
+    "title": "Junior Analyst",
+    "dates": "",
+    "bullets": [
+     "Cleaned supplier data in Excel and Python.",
+     "Answered data requests from the purchasing team."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [],
+  "skills": [
+   "SQL",
+   "Power BI",
+   "Excel",
+   "Python (pandas)"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "Your CV lists Excel. What kind of work did you do with Excel (for example formulas, pivot tables, macros), and in which job?",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 15115,
+   "tokens_out": 1769,
+   "latency_ms": 8861.806500004604,
+   "cache_read": 0,
+   "cache_write": 15111
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17127,
+   "tokens_out": 126,
+   "latency_ms": 1995.65239995718,
+   "cache_read": 15111,
+   "cache_write": 2014
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17284,
+   "tokens_out": 622,
+   "latency_ms": 3520.4022000543773,
+   "cache_read": 17125,
+   "cache_write": 157
+  },
+  {
+   "step": "single_agent.v1",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 17937,
+   "tokens_out": 643,
+   "latency_ms": 3817.0990999788046,
+   "cache_read": 17282,
+   "cache_write": 653
+  }
+ ],
+ "candidate_usage": [],
+ "seconds": 18.205220100004226
+}

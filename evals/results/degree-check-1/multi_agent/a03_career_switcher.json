@@ -1,0 +1,670 @@
+{
+ "case_id": "a03_career_switcher",
+ "config": "multi_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Zoya Khalid",
+   "email": "zoya.khalid@example.com",
+   "phone": "+92 300 0000103",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Cashier",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I have been a Cashier at Harbour Bank, Clifton branch, since March 2021."
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Harbour Bank, Clifton branch",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Harbour Bank, Clifton branch"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since March 2021",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since March 2021"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "I serve around 70 customers a day at the counter.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I serve around 70 customers a day at the counter."
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "I show older customers how to use the mobile banking app.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I show older customers how to use the mobile banking app."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "I trained two new cashiers in 2024.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I trained two new cashiers in 2024."
+   },
+   {
+    "id": "f7",
+    "type": "achievement",
+    "value": "I handle complaints at the counter and pass difficult ones to the branch manager.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I handle complaints at the counter and pass difficult ones to the branch manager."
+   },
+   {
+    "id": "f8",
+    "type": "degree",
+    "value": "BA in English",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I studied for a BA in English"
+   },
+   {
+    "id": "f9",
+    "type": "institution",
+    "value": "Garden City University",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "at Garden City University"
+   },
+   {
+    "id": "f10",
+    "type": "date",
+    "value": "2016 to 2020",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from 2016 to 2020"
+   },
+   {
+    "id": "f11",
+    "type": "language",
+    "value": "English",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I speak English"
+   },
+   {
+    "id": "f12",
+    "type": "language",
+    "value": "Urdu",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I speak English, Urdu and Sindhi"
+   },
+   {
+    "id": "f13",
+    "type": "language",
+    "value": "Sindhi",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I speak English, Urdu and Sindhi"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Cashier at Harbour Bank's Clifton branch, serving customers face to face since March 2021.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Serves around 70 customers a day at the counter and shows older customers how to use the mobile banking app.",
+    "fact_ids": [
+     "f4",
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Studied for a BA in English at Garden City University.",
+    "fact_ids": [
+     "f8",
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Serve around 70 customers a day at the counter.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Show older customers how to use the mobile banking app.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Handle complaints at the counter and pass difficult ones to the branch manager.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c7",
+      "text": "Trained two new cashiers in 2024.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "edu1",
+    "bullets": []
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "languages"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Cashier at Harbour Bank's Clifton branch, serving customers face to face since March 2021.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Serves around 70 customers a day at the counter and shows older customers how to use the mobile banking app.",
+    "fact_ids": [
+     "f4",
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c3",
+    "text": "Studied for a BA in English at Garden City University.",
+    "fact_ids": [
+     "f8",
+     "f9"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c4",
+      "text": "Serve around 70 customers a day at the counter.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Show older customers how to use the mobile banking app.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "Handle complaints at the counter and pass difficult ones to the branch manager.",
+      "fact_ids": [
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c7",
+      "text": "Trained two new cashiers in 2024.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     }
+    ]
+   },
+   {
+    "entry_id": "edu1",
+    "bullets": []
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "languages"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Zoya Khalid",
+   "email": "zoya.khalid@example.com",
+   "phone": "+92 300 0000103",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Cashier at Harbour Bank's Clifton branch, serving customers face to face since March 2021. Serves around 70 customers a day at the counter and shows older customers how to use the mobile banking app. Studied for a BA in English at Garden City University.",
+  "experience": [
+   {
+    "employer": "Harbour Bank, Clifton branch",
+    "title": "Cashier",
+    "dates": "since March 2021",
+    "bullets": [
+     "Serve around 70 customers a day at the counter.",
+     "Show older customers how to use the mobile banking app.",
+     "Handle complaints at the counter and pass difficult ones to the branch manager.",
+     "Trained two new cashiers in 2024."
+    ]
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BA in English",
+    "institution": "Garden City University",
+    "dates": "2016 to 2020",
+    "details": []
+   }
+  ],
+  "skills": [],
+  "certifications": [],
+  "languages": [
+   "English",
+   "Urdu",
+   "Sindhi"
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "languages",
+   "projects",
+   "skills",
+   "certifications"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I have been a Cashier at Harbour Bank, Clifton branch, since March 2021. I serve around 70 customers a day at the counter. I show older customers how to use the mobile banking app. I trained two new cashiers in 2024. I handle complaints at the counter and pass difficult ones to the branch manager.",
+   "told": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "question": "What did you do before that? Please list earlier jobs, internships, volunteering or larger projects, each with the employer, your title, the dates and what you did.",
+   "answer": "I studied for a BA in English at Garden City University from 2016 to 2020.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Did you have any other jobs, internships, volunteering or larger projects before the cashier job? If so, what was the employer, your title, the dates and what you did?",
+   "answer": "I studied for a BA in English at Garden City University from 2016 to 2020.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Can you tell me about a time when you used English at work or in your studies, for speaking or for writing? What did you do, and where?",
+   "answer": "I speak English, Urdu and Sindhi.",
+   "told": [
+    9
+   ]
+  },
+  {
+   "question": "Can you give one example of when you used English, for speaking or writing? What did you do, and where?",
+   "answer": "I handle complaints at the counter and pass difficult ones to the branch manager. I show older customers how to use the mobile banking app.",
+   "told": [
+    5,
+    3
+   ]
+  },
+  {
+   "question": "Have you used a CRM such as HubSpot or Salesforce? What did you do with it, and in which job or course?",
+   "answer": "I have never worked with a CRM or in a software company.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "What do you know about payroll? Where did you learn it or use it, for example in a job or a course?",
+   "answer": "I have never worked with payroll.",
+   "told": [
+    7
+   ]
+  },
+  {
+   "question": "Which result from your work or studies are you most proud of? If you measured it, please give the number; if not, just describe it.",
+   "answer": "I trained two new cashiers in 2024.",
+   "told": [
+    4
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2113,
+   "tokens_out": 438,
+   "latency_ms": 2388.3506001438946,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1237,
+   "tokens_out": 338,
+   "latency_ms": 2886.687299935147,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 862,
+   "tokens_out": 14,
+   "latency_ms": 1931.5833000000566,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3432,
+   "tokens_out": 394,
+   "latency_ms": 3022.2299001179636,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 797,
+   "tokens_out": 14,
+   "latency_ms": 1164.8210000712425,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3630,
+   "tokens_out": 225,
+   "latency_ms": 2150.3476998768747,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 799,
+   "tokens_out": 14,
+   "latency_ms": 719.5421000942588,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3754,
+   "tokens_out": 87,
+   "latency_ms": 1728.4802999347448,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 779,
+   "tokens_out": 14,
+   "latency_ms": 753.6135998088866,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3723,
+   "tokens_out": 197,
+   "latency_ms": 1957.4362998828292,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 794,
+   "tokens_out": 14,
+   "latency_ms": 733.0992999486625,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3832,
+   "tokens_out": 369,
+   "latency_ms": 5625.412299996242,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 777,
+   "tokens_out": 14,
+   "latency_ms": 3059.7027000039816,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3802,
+   "tokens_out": 84,
+   "latency_ms": 2251.9652999471873,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 764,
+   "tokens_out": 14,
+   "latency_ms": 1079.0071999654174,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3747,
+   "tokens_out": 85,
+   "latency_ms": 1705.874599982053,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 774,
+   "tokens_out": 14,
+   "latency_ms": 1753.9135001134127,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3744,
+   "tokens_out": 91,
+   "latency_ms": 3180.9607001487166,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4003,
+   "tokens_out": 462,
+   "latency_ms": 3214.9362000636756,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2108,
+   "tokens_out": 375,
+   "latency_ms": 3726.147700101137,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 971,
+   "tokens_out": 27,
+   "latency_ms": 861.2673999741673,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 994,
+   "tokens_out": 15,
+   "latency_ms": 630.182399880141,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 999,
+   "tokens_out": 15,
+   "latency_ms": 965.9506999887526,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 988,
+   "tokens_out": 15,
+   "latency_ms": 1073.6943997908384,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 981,
+   "tokens_out": 18,
+   "latency_ms": 757.640500087291,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 989,
+   "tokens_out": 15,
+   "latency_ms": 690.8389998134226,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 985,
+   "tokens_out": 15,
+   "latency_ms": 685.0868000183254,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 994,
+   "tokens_out": 15,
+   "latency_ms": 577.8133999556303,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 35.05216660001315
+}

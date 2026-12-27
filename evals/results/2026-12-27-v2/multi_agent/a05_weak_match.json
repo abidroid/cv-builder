@@ -1,0 +1,519 @@
+{
+ "case_id": "a05_weak_match",
+ "config": "multi_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Danish Iqbal",
+   "email": "danish.iqbal@example.com",
+   "phone": "+92 300 0000105",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "Sous Chef",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I am a Sous Chef at the Saffron Hotel in Karachi since 2020"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Saffron Hotel in Karachi",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Saffron Hotel in Karachi"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since 2020",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since 2020"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "run the evening shift in the kitchen with six cooks",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I run the evening shift in the kitchen with six cooks"
+   },
+   {
+    "id": "f5",
+    "type": "achievement",
+    "value": "check food safety and keep the temperature records",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I check food safety and keep the temperature records"
+   },
+   {
+    "id": "f6",
+    "type": "title",
+    "value": "Line Cook",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I was a Line Cook at Corner Lane Grill from 2017 to 2020"
+   },
+   {
+    "id": "f7",
+    "type": "employer",
+    "value": "Corner Lane Grill",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "Corner Lane Grill"
+   },
+   {
+    "id": "f8",
+    "type": "date",
+    "value": "2017 to 2020",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "from 2017 to 2020"
+   },
+   {
+    "id": "f9",
+    "type": "degree",
+    "value": "Diploma in Culinary Arts",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I have a Diploma in Culinary Arts"
+   },
+   {
+    "id": "f10",
+    "type": "institution",
+    "value": "Coastal Hotel School",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from the Coastal Hotel School"
+   },
+   {
+    "id": "f11",
+    "type": "date",
+    "value": "2016",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "2016"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Sous Chef at the Saffron Hotel in Karachi since 2020.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Runs the evening kitchen shift with six cooks and keeps temperature records.",
+    "fact_ids": [
+     "f4",
+     "f5"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Run the evening shift in the kitchen with six cooks.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Check food safety and keep the temperature records.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "Sous Chef at the Saffron Hotel in Karachi since 2020.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Runs the evening kitchen shift with six cooks and keeps temperature records.",
+    "fact_ids": [
+     "f4",
+     "f5"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Run the evening shift in the kitchen with six cooks.",
+      "fact_ids": [
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Check food safety and keep the temperature records.",
+      "fact_ids": [
+       "f5"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Danish Iqbal",
+   "email": "danish.iqbal@example.com",
+   "phone": "+92 300 0000105",
+   "location": "Karachi, Pakistan",
+   "links": []
+  },
+  "summary": "Sous Chef at the Saffron Hotel in Karachi since 2020. Runs the evening kitchen shift with six cooks and keeps temperature records.",
+  "experience": [
+   {
+    "employer": "Saffron Hotel in Karachi",
+    "title": "Sous Chef",
+    "dates": "since 2020",
+    "bullets": [
+     "Run the evening shift in the kitchen with six cooks.",
+     "Check food safety and keep the temperature records."
+    ]
+   },
+   {
+    "employer": "Corner Lane Grill",
+    "title": "Line Cook",
+    "dates": "2017 to 2020",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "Diploma in Culinary Arts",
+    "institution": "Coastal Hotel School",
+    "dates": "2016",
+    "details": []
+   }
+  ],
+  "skills": [],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "education",
+   "projects",
+   "skills",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I am a Sous Chef at the Saffron Hotel in Karachi since 2020. I run the evening shift in the kitchen with six cooks. I check food safety and keep the temperature records. Before that I was a Line Cook at Corner Lane Grill from 2017 to 2020.",
+   "told": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "question": "What did you study? Please give the degree or certificate, the school or university, and the years.",
+   "answer": "I have a Diploma in Culinary Arts from the Coastal Hotel School, 2016.",
+   "told": [
+    6
+   ]
+  },
+  {
+   "question": "Have you worked in a security operations centre? Since when, and for how long did you do this work?",
+   "answer": "I am interested in computers but I have no training or work experience in IT. I have never used any security tool and I do not write code.",
+   "told": [
+    7,
+    8
+   ]
+  },
+  {
+   "question": "What have you done with networks and firewalls? Please tell me which firewalls or network tools you used, and where.",
+   "answer": "I have never used any security tool and I do not write code.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Which result from your work or studies are you most proud of? If you measured it, please give the number; if not, just describe it.",
+   "answer": "I am used to working at night and on weekends.",
+   "told": [
+    3
+   ]
+  },
+  {
+   "question": "What is one result at work or in your studies that you are proud of? For example, something you improved, finished or achieved, with a number if you have one.",
+   "answer": "I don't have that.",
+   "told": []
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2116,
+   "tokens_out": 433,
+   "latency_ms": 2269.249700009823,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1224,
+   "tokens_out": 333,
+   "latency_ms": 2834.6494999714196,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 854,
+   "tokens_out": 14,
+   "latency_ms": 1142.790700076148,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3409,
+   "tokens_out": 468,
+   "latency_ms": 3142.2850999515504,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 781,
+   "tokens_out": 14,
+   "latency_ms": 753.9973999373615,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3649,
+   "tokens_out": 183,
+   "latency_ms": 1984.9718001205474,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 787,
+   "tokens_out": 14,
+   "latency_ms": 800.4177999682724,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3769,
+   "tokens_out": 489,
+   "latency_ms": 4947.1199999097735,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 773,
+   "tokens_out": 14,
+   "latency_ms": 813.8064001686871,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3668,
+   "tokens_out": 49,
+   "latency_ms": 1350.3300999291241,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 773,
+   "tokens_out": 14,
+   "latency_ms": 1766.9027000665665,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3650,
+   "tokens_out": 90,
+   "latency_ms": 1810.199199942872,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 772,
+   "tokens_out": 14,
+   "latency_ms": 790.2136999182403,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3649,
+   "tokens_out": 92,
+   "latency_ms": 1742.329299915582,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3931,
+   "tokens_out": 274,
+   "latency_ms": 2454.2795000597835,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1764,
+   "tokens_out": 226,
+   "latency_ms": 2184.1168000828475,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 972,
+   "tokens_out": 24,
+   "latency_ms": 855.8286000043154,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 970,
+   "tokens_out": 15,
+   "latency_ms": 660.6291001662612,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 975,
+   "tokens_out": 18,
+   "latency_ms": 778.6079000215977,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 987,
+   "tokens_out": 15,
+   "latency_ms": 870.3109999187291,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 989,
+   "tokens_out": 15,
+   "latency_ms": 804.6566001139581,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 998,
+   "tokens_out": 13,
+   "latency_ms": 741.6513999924064,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 25.08915049955249
+}
