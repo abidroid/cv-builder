@@ -173,3 +173,5 @@ brackets: pasted logs, my email address and local paths. Dates are in UTC.
 | 30 Dec 04:20 | what will be the total cost for this phase ? |
 | 30 Dec 04:21 | will you also record the video ? |
 | 30 Dec 04:24 | yes |
+| 30 Dec 04:46 | answer these 3 questions for me |
+| 30 Dec 04:47 | export done |
