@@ -1,0 +1,15 @@
+Senior QA Engineer - Orbit Pay, Lahore
+
+You will own the quality of our payment app and lead a small test team.
+
+Required
+- 5+ years of experience in software testing
+- Strong test automation skills with Selenium or Playwright
+- Experience leading or mentoring testers
+- API testing with Postman
+- Writing test plans and test strategies
+
+Preferred
+- Performance testing with JMeter
+- ISTQB certification
+- Experience with payment systems
