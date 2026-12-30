@@ -13,7 +13,7 @@ These points and sections 1 to 8 describe the **first run** of 27 December 2026:
 failed case (`evals/results/2026-12-27/`). I then fixed the problems it showed and ran everything again:
 **section 9**. Both runs are shown in full; nothing was replaced. **Section 10** adds the cover letters:
 16 letters, 76 sentences about the person, none flagged by the judge. **Section 11** repeats two cases after
-two repairs.
+two repairs. Six of the finished CVs, with their inputs, are in [samples/](samples/README.md).
 
 ## 1. Method
 
