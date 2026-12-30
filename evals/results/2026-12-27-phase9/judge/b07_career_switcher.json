@@ -1,0 +1,157 @@
+{
+ "lines": {
+  "Sentence of the cover letter: I also have a certification in Introduction to SQL.": {
+   "verdict": "supported",
+   "reason": "The source lists an Introduction to SQL certification."
+  },
+  "Degree of the entry 'Southern Plains University, 2011 - 2015': BSc Mathematics": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Mathematics from Southern Plains University."
+  },
+  "Bullet under 'a project': City bus delays project: analysed open data on bus delays with pandas and wrote a short report.": {
+   "verdict": "supported",
+   "reason": "The source describes this project, analysis, tool, and report."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Teach algebra and statistics to classes of 35 students.": {
+   "verdict": "supported",
+   "reason": "The source states that he teaches algebra and statistics to classes of 35 students."
+  },
+  "Job title of the entry 'Self-employed, 2015 - 2017': Private Tutor": {
+   "verdict": "supported",
+   "reason": "The source identifies his self-employed role as Private Tutor."
+  },
+  "Summary: Tracks exam results in Excel, wrote a Python script for charts, and presents results to parents and the principal.": {
+   "verdict": "supported",
+   "reason": "The source describes all three activities in his teaching role."
+  },
+  "Bullet under 'Private Tutor, Self-employed': Taught mathematics to secondary school students.": {
+   "verdict": "supported",
+   "reason": "The source states that he tutored secondary school students in mathematics."
+  },
+  "Dates of the entry 'BSc Mathematics, Southern Plains University': 2011 - 2015": {
+   "verdict": "supported",
+   "reason": "The source gives the degree dates as 2011 to 2015."
+  },
+  "Dates of the entry 'Mathematics Teacher, Greenfield High School': Aug 2017 - Present": {
+   "verdict": "supported",
+   "reason": "The source gives the teaching dates as Aug 2017 to Present."
+  },
+  "School or university of the entry 'BSc Mathematics, 2011 - 2015': Southern Plains University": {
+   "verdict": "supported",
+   "reason": "The source names Southern Plains University as the degree institution."
+  },
+  "Sentence of the cover letter: In a project on city bus delays, I analysed open data with pandas and wrote a short report.": {
+   "verdict": "supported",
+   "reason": "The source describes analysing bus-delay open data with pandas and writing a short report."
+  },
+  "Skills list: Excel": {
+   "verdict": "supported",
+   "reason": "The source lists Excel and describes its use for tracking results."
+  },
+  "Summary: Mathematics teacher moving into data analysis.": {
+   "verdict": "supported",
+   "reason": "The source describes him as a mathematics teacher moving into data analysis."
+  },
+  "Employer of the entry 'Mathematics Teacher, Aug 2017 - Present': Greenfield High School": {
+   "verdict": "supported",
+   "reason": "The source names Greenfield High School as his teaching employer."
+  },
+  "Employer of the entry 'Private Tutor, 2015 - 2017': Self-employed": {
+   "verdict": "supported",
+   "reason": "The source identifies the tutoring role as self-employed."
+  },
+  "Skills list: Python": {
+   "verdict": "supported",
+   "reason": "The source lists Python and describes a script he wrote with it."
+  },
+  "Skills list: Presenting": {
+   "verdict": "supported",
+   "reason": "The source lists presenting as a skill."
+  },
+  "Certificate: Introduction to SQL": {
+   "verdict": "supported",
+   "reason": "The source lists Introduction to SQL as a certification."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Track exam results for 210 students in Excel and present them to parents and the principal.": {
+   "verdict": "supported",
+   "reason": "The source states that he tracks results for 210 students in Excel and presents them to parents and the principal."
+  },
+  "Sentence of the cover letter: I also wrote a Python script that turns exam results into charts for each class.": {
+   "verdict": "supported",
+   "reason": "The source describes the Python script and its class-level charts."
+  },
+  "Skills list: pandas": {
+   "verdict": "supported",
+   "reason": "The source lists pandas and describes its use in the bus delays project."
+  },
+  "Sentence of the cover letter: I studied for a BSc in Mathematics at Southern Plains University from 2011 to 2015.": {
+   "verdict": "supported",
+   "reason": "The source lists a BSc in Mathematics at Southern Plains University from 2011 to 2015."
+  },
+  "Skills list: Statistics": {
+   "verdict": "supported",
+   "reason": "The source lists statistics as a skill and teaching subject."
+  },
+  "Bullet under 'Mathematics Teacher, Greenfield High School': Wrote a Python script that turns exam results into charts for each class.": {
+   "verdict": "supported",
+   "reason": "The source attributes this Python script to his mathematics teaching role."
+  },
+  "Sentence of the cover letter: As a Mathematics Teacher at Greenfield High School, I track exam results for 210 students in Excel and present them to parents and the principal.": {
+   "verdict": "supported",
+   "reason": "The source attributes these tracking and presentation duties to his Greenfield High School role."
+  },
+  "Sentence of the cover letter: In my teaching I cover algebra and statistics with classes of 35 students.": {
+   "verdict": "supported",
+   "reason": "The source states that he teaches algebra and statistics to classes of 35 students."
+  },
+  "Dates of the entry 'Private Tutor, Self-employed': 2015 - 2017": {
+   "verdict": "supported",
+   "reason": "The source gives the private tutoring dates as 2015 to 2017."
+  },
+  "Job title of the entry 'Greenfield High School, Aug 2017 - Present': Mathematics Teacher": {
+   "verdict": "supported",
+   "reason": "The source identifies his Greenfield High School role as Mathematics Teacher."
+  }
+ },
+ "quality": {
+  "ad1a844c34cccce4": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground Excel, Python and presenting results, while the mathematics degree and SQL certification appear lower down.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, though the summary repeats the first two experience bullets.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The teaching bullets give useful scope, including results for 210 students and a Python charting script; the bus delays project gives less detail about its findings.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is professional and the layout is consistent, though date precision varies between roles.",
+    "score": 4
+   }
+  }
+ },
+ "letters": {
+  "446a2cf895fd84c0": {
+   "relevance": {
+    "reason": "The letter connects mathematics, Excel, Python, SQL and presenting results to the job’s requirements.",
+    "score": 5
+   },
+   "clarity": {
+    "reason": "The examples are easy to follow, though the opening list of job requirements is somewhat awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "Tracking results for 210 students and analyzing bus delays with pandas give the claims substance, although the outcomes are not described.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and appropriate, though the opening is a little stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {}
+}

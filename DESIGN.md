@@ -141,6 +141,8 @@ Interview efficiency is measured in the evaluation: questions asked, share of th
 Every line of the CV must point to a stored fact, and two independent layers check that it does. A claim that still fails after two rewrites is removed and reported, never kept.
 
 1. **Fact store:** every fact has an ID, a type (employer, title, date, degree, certification, skill, tool, metric, achievement), a value, its source (`cv_section`, `interview` or `profile_review`), the section or question ID, and the exact quote it came from. In Path B code copies the quote from the CV lines the model points to, and drops a fact whose value is not on those lines. When the user edits a fact at the profile review, the server marks it `profile_review` and stores the user’s own words as the quote; an unchanged fact keeps its original proof. The client cannot send a source, a quote or an unknown ID, so nobody can fake “from your CV”.
+   One line of a CV often holds title, employer and dates together. If the model puts all of it into the title, code cuts the other known values off its start or end, only at a separator such as a comma or a dash between spaces. The quote stays whole. This is a repair and not a guess: every part stands in the CV.
+   **Contradictions are asked, never decided.** A job or course has one title, one employer, one period. If two different values are stored, code cannot know which is true, so the review asks, and `generate` answers 409 until the user has chosen. “Both are right” joins the values into one. Capitals, spaces and dash styles do not count as a difference.
 2. **Writer cites facts:** every bullet, skill and summary sentence in the `CVDraft` lists the `fact_ids` it uses. A claim with no IDs is invalid output.
 3. **Layer 1 — code checks (no LLM):**
    - every cited fact ID exists in the confirmed profile;
@@ -159,7 +161,7 @@ Every line of the CV must point to a stored fact, and two independent layers che
 
 **The cover letter goes through the same loop.** Its sentences are handed to `check_draft` and `rewrite_claims` as if they were summary lines, so there is no second, weaker route for a lie. Two rules learned to read letters: “I” is not an invented name, and “March” is found in “Mar 2021”. If no sentence survives, the letter fails instead of being sent empty; the CV is not affected.
 
-**Known limits.** An invented name that is the first word of a sentence is left to layer 2. The check is strict on links: if “newsletter” and “Mailchimp” were stored as two facts, “newsletter with Mailchimp” is rejected even if the user said so. That loses a detail but never invents one.
+**Known limits.** An invented name that is the first word of a sentence is left to layer 2. The check is strict on links: if “newsletter” and “Mailchimp” were stored as two facts, “newsletter with Mailchimp” is rejected even if the user said so. That loses a detail but never invents one. The question about contradictions is sometimes unnecessary: “Mar 2021” and “March 2021” count as different, and so do a start and an end stored as two facts. That costs one click. An answer that names another *employer* usually becomes a second job, which the user can remove at the review.
 
 Tests plant fabrications (a fake employer, an invented percentage, an upgraded title) and require the Fact-Checker to reject each one. Fabrication rate is the first metric in EVAL.md, and any slip is reported there.
 
@@ -183,6 +185,7 @@ Tests plant fabrications (a fake employer, an invented percentage, an upgraded t
 | Same answer sent twice | Each answer names its `question_id`; an old one gets 409 | A double click must not answer the next question |
 | Model fails while reading an answer | 503; the same question stays open and the user can send a corrected answer | Nothing typed is lost, nothing is counted twice |
 | Server restarts while generating | After `GENERATION_TIMEOUT_S` (5 minutes) the session counts as failed | Otherwise it would hang in `generating` for ever. Rejected: a job queue (Celery, Redis), too much for one process |
+| Two different values for one job’s title, employer or dates | 409 until the user has chosen at the review | Writing both, or picking one, would be a guess |
 | Profile edited after a CV was made | Back to `review`, the old CV is removed | A CV must never disagree with its facts |
 | Profile edited or CV generated while a letter is written | 409 until the letter is ready (or counts as failed after 5 minutes). Afterwards both remove the letter | A late letter would otherwise bring back the state it started from |
 | Session deleted while a step runs | The step finds no row and deletes its checkpoints again | No personal data may stay behind |
@@ -198,7 +201,7 @@ A session-based REST API. Every session and CV route needs a JWT, and a user can
 | `GET /sessions/{id}` | State: stage, current question, profile, gap report, activity log, reports | 200 | 401, 404 |
 | `POST /sessions/{id}/answers` | Send an interview answer | 200 + next question or done | 409 not interviewing, 422 |
 | `PUT /sessions/{id}/profile` | Save the user’s edits to the profile | 200 | 409, 422 |
-| `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished, already running or no facts, 429 |
+| `POST /sessions/{id}/generate` | Start writing and checking | 202, then poll state | 409 interview not finished, already running, no facts or contradicting facts, 429 |
 | `GET /sessions/{id}/cv.pdf` and `cv.docx` | Download; `?template=classic` or `modern` | 200 file | 404 not generated, 409 still running |
 | `GET /sessions` | List own sessions | 200 | 401 |
 | `GET /auth/me` | Current user | 200 | 401 |
@@ -219,6 +222,8 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 - **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
 - **Privacy:** no CV text or contact details in logs or traces. Error messages are the hidden leak, because a failed validation quotes its input: our logs keep only the type of an error and its code lines, and database errors hide their values. A test runs a session that crashes and searches logs and traces for the sample data; sessions auto-delete after 7 days; samples in the repo are synthetic.
 - **Rate limits (429):** slowapi; per address: login 5/minute, signup 10/hour; per user: new session 10/hour, generate 10/hour, cover letter 10/hour, because each costs several model calls. The counters are in memory, which is enough for one API process. The visitor’s address comes from Cloudflare’s `CF-Connecting-IP` header: behind Render’s proxy all users would otherwise share one address, and `X-Forwarded-For` can be forged.
+
+**Edge cases:** `docs/evidence/README.md` lists 14 unusual situations and every guardrail, each with a test or a picture as proof.
 
 ### Frontend
 

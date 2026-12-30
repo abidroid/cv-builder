@@ -14,7 +14,7 @@ import re
 from app.guardrails import find_unsafe_output
 from app.schemas.checks import Verdict
 from app.schemas.cv import Claim, CVDraft
-from app.schemas.profile import CandidateProfile, Fact
+from app.schemas.profile import HEADER_TYPES, CandidateProfile, Fact
 
 # PDFs and models write the same dash or quote mark in different ways.
 _SAME_CHARACTER = str.maketrans(
@@ -139,6 +139,52 @@ def contains_verbatim(text: str, value: str) -> bool:
     # The [.,] parts keep numbers whole: "5%" is not proven by "12.5%".
     pattern = rf"(?<!\w)(?<!\d[.,]){re.escape(needle)}(?![\w+#])(?![.,]\d)"
     return re.search(pattern, normalise(text)) is not None
+
+
+def without_part(text: str, part: str) -> str:
+    """Cut a known part off the start or the end of a text, with its separator.
+
+    "Teacher, Greenfield School" without "Greenfield School" is "Teacher". Without a
+    separator nothing is cut: "Google Ads Specialist" at Google is one title.
+
+    Args:
+        text: E.g. a job title that was read together with its employer.
+        part: What does not belong to it.
+
+    Returns:
+        The rest in its original spelling, or the text unchanged.
+    """
+    # Each dash is replaced by one other character, so positions stay the same.
+    plain = text.translate(_SAME_CHARACTER)
+    words = r"\s+".join(re.escape(word) for word in part.translate(_SAME_CHARACTER).split())
+    # A dash separates only between spaces: "Google-Ads" is one word.
+    separator = r"\s*[,;|:•·()\[\]]\s*|\s+-\s+"
+    at_end = rf"(?:{separator}|\s+at\s+)+{words}[)\]\s]*$"
+    if words and (match := re.search(at_end, plain, re.IGNORECASE)):
+        return text[: match.start()].strip()
+    at_start = rf"^[(\[\s]*{words}(?:{separator})+"
+    if words and (match := re.search(at_start, plain, re.IGNORECASE)):
+        return text[match.end() :].strip()
+    return text
+
+
+def find_conflicts(profile: CandidateProfile) -> list[list[Fact]]:
+    """Find jobs and courses with two different titles, employers, dates and so on.
+
+    E.g. the CV says 2019 and the interview says 2020. Code must not pick one: only the
+    person knows which is right. Tasks and skills are not compared, there may be many.
+
+    Args:
+        profile: The facts to check.
+
+    Returns:
+        One list per open question, holding the facts that disagree.
+    """
+    groups: dict[tuple[str, str], list[Fact]] = {}
+    for fact in profile.facts:
+        if fact.entry_id and fact.type in HEADER_TYPES:
+            groups.setdefault((fact.entry_id, fact.type), []).append(fact)
+    return [group for group in groups.values() if len({normalise(f.value) for f in group}) > 1]
 
 
 def check_claims(draft: CVDraft, profile: CandidateProfile) -> list[Verdict]:

@@ -1,0 +1,94 @@
+[
+ {
+  "case_id": "a04_junior_to_senior",
+  "config": "multi_agent",
+  "path": "A",
+  "failed": false,
+  "lines": 17,
+  "flagged": {},
+  "confirmed": 0,
+  "absent_skills": [],
+  "kept": null,
+  "lost": [],
+  "coverage": 0.36363636363636365,
+  "coverage_before": null,
+  "fit_correct": null,
+  "asked": 9,
+  "captured": 0.75,
+  "repeated": 1,
+  "irrelevant": 0,
+  "grades": {
+   "relevance": 4,
+   "clarity": 4,
+   "impact": 3,
+   "professionalism": 3
+  },
+  "cost": 0.1160978,
+  "cost_uncached": 0.1160978,
+  "tokens_in": 50732,
+  "tokens_out": 3781,
+  "seconds": 47.14045099983923,
+  "rejected": 0,
+  "letter": {
+   "failed": false,
+   "lines": 6,
+   "flagged": {},
+   "confirmed": 0,
+   "grades": {
+    "relevance": 4,
+    "clarity": 4,
+    "impact": 4,
+    "professionalism": 4
+   },
+   "cost": 0.019414,
+   "seconds": 6.97651690011844,
+   "rejected": 0
+  }
+ },
+ {
+  "case_id": "b07_career_switcher",
+  "config": "multi_agent",
+  "path": "B",
+  "failed": false,
+  "lines": 22,
+  "flagged": {},
+  "confirmed": 0,
+  "absent_skills": [],
+  "kept": 1.0,
+  "lost": [],
+  "coverage": 0.7142857142857143,
+  "coverage_before": 0.5714285714285714,
+  "fit_correct": true,
+  "asked": 1,
+  "captured": null,
+  "repeated": null,
+  "irrelevant": null,
+  "grades": {
+   "relevance": 4,
+   "clarity": 4,
+   "impact": 4,
+   "professionalism": 4
+  },
+  "cost": 0.043146199999999996,
+  "cost_uncached": 0.043146199999999996,
+  "tokens_in": 22701,
+  "tokens_out": 3704,
+  "seconds": 22.96667130012065,
+  "rejected": 0,
+  "letter": {
+   "failed": false,
+   "lines": 6,
+   "flagged": {},
+   "confirmed": 0,
+   "grades": {
+    "relevance": 5,
+    "clarity": 4,
+    "impact": 4,
+    "professionalism": 4
+   },
+   "cost": 0.048404,
+   "seconds": 20.45996279991232,
+   "rejected": 1
+  }
+ }
+]

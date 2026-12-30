@@ -24,6 +24,9 @@ FactType = Literal[
     "language",
 ]
 
+# What stands in the header line of a job or course: one value of each kind per entry.
+HEADER_TYPES: tuple[FactType, ...] = ("title", "employer", "date", "degree", "institution")
+
 # Swagger examples, named here because larger schemas reuse them in their own examples.
 FACT_EXAMPLE: JsonDict = {
     "id": "f1",

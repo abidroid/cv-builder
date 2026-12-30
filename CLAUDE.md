@@ -100,7 +100,7 @@ app/
                           writer.py (write_cv, rewrite_claims, write_cover_letter), fact_checker.py
     prompts/              versioned prompt files per agent step: analyst_job.v1.md, analyst_cv.v1.md, analyst_gap.v1.md,
                           interviewer_questions.v1.md, interviewer_answer.v1.md, writer_cv.v1.md, writer_rewrite.v1.md, writer_letter.v1.md, writer_letter_rewrite.v1.md, fact_checker.v1.md, vision_transcribe.v1.md, guardrail_chat.v1.md (never edit a released version; add v2 and name it in `CURRENT_VERSIONS`; in use as v2: interviewer_questions, interviewer_answer, writer_cv, fact_checker)
-  truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, finished degrees, protected attributes)
+  truth.py                Fact-Checker layer 1: deterministic checks per claim (fact ids exist, own job only, numbers, names, rank words, skills copied from facts, finished degrees, protected attributes); find_conflicts, without_part
   graph.py                CVState wiring: nodes, router, conditional edges, loop counters, interrupt(), compile with checkpointer
   ats.py                  ATS scorer (pure functions)
   changelog.py            original facts vs final draft, linked by fact id, + Writer reasons
@@ -132,14 +132,14 @@ monitoring/
 notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker 05_rendering_ats 06_full_graph; resume_demo.py (interview survives a restart)
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
                           test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py,
-                          test_cover_letter.py, test_input_sources.py
+                          test_cover_letter.py, test_input_sources.py, test_edge_cases.py
 samples/                  3+ generated CVs per path (synthetic personas only) + their inputs
 frontend/                 Next.js app (static export)
   src/app/                pages: / login signup new sessions session (?id=)
   src/components/         ui/ (shadcn), layout/, start/, interview/, review/, results/, activity/
   src/hooks/              use-auth.ts (token, user), use-session.ts (query, polling, mutations)
   src/lib/                api.ts (every request), types.ts (mirrors app/schemas), and pure functions (diff.ts, proof.ts, ...) with lib.test.ts
-docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/, ai-logs/, AI_USAGE.md, LEARNING_LOG.md
+docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/ (README.md = proof of every edge case and guardrail), ai-logs/, AI_USAGE.md, LEARNING_LOG.md
 DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirements.txt
 ```
 
@@ -180,7 +180,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 | GET | /sessions/{id} | token, own only | 200 state (stage, question, profile, gap report, activity, ats, changelog) | 401, 404 |
 | POST | /sessions/{id}/answers (question_id, text) | token | 200 next question or interview done | 401, 404, 409 not interviewing / old question, 422, 503 |
 | PUT | /sessions/{id}/profile | token | 200 | 401, 404, 409, 422 |
-| POST | /sessions/{id}/generate (template) | token | 202, frontend polls GET | 401, 404, 409 interview not finished, 429 |
+| POST | /sessions/{id}/generate (template) | token | 202, frontend polls GET | 401, 404, 409 interview not finished or contradicting facts, 429 |
 | GET | /sessions/{id}/cv.pdf · /cv.docx (?template=classic\|modern) | token | 200 file | 401, 404 not generated, 409 still running |
 | POST | /sessions/{id}/cover-letter (B2) | token | 202, frontend polls GET | 401, 404, 409 no finished CV or already writing, 429 |
 | GET | /sessions/{id}/cover-letter.pdf · .docx (?template=) | token | 200 file | 401, 404 not written, 409 still writing |

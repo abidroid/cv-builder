@@ -139,6 +139,55 @@ export function emptiedRows(rows: FactRow[]): FactRow[] {
   return rows.filter((row) => row.original && !row.value.trim())
 }
 
+/** Facts of which a job or course has one, as in the backend's `HEADER_TYPES`. */
+const HEADER_TYPES: FactType[] = ["title", "employer", "date", "degree", "institution"]
+
+/** Remove differences that do not change meaning, with the same rules as the backend's `normalise`. */
+function normalise(text: string): string {
+  return text
+    .replace(/[–—‐‑−]/g, "-")
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase()
+}
+
+/**
+ * Find jobs and courses with two different titles, employers, dates and so on.
+ *
+ * Same rule as the backend's `find_conflicts`, but on the edited rows, so a question
+ * disappears as soon as it is settled.
+ *
+ * @returns One list per open question, holding one row for each different value.
+ */
+export function findConflicts(rows: FactRow[]): FactRow[][] {
+  const groups = new Map<string, Map<string, FactRow>>()
+  for (const row of rows) {
+    if (!row.entry_id || !HEADER_TYPES.includes(row.type) || !row.value.trim()) continue
+    const key = `${row.entry_id} ${row.type}`
+    const values = groups.get(key) ?? new Map<string, FactRow>()
+    if (!values.has(normalise(row.value))) values.set(normalise(row.value), row)
+    groups.set(key, values)
+  }
+  return [...groups.values()].filter((values) => values.size > 1).map((values) => [...values.values()])
+}
+
+/** Settle a conflict: the chosen row stays, every other row of that kind in that job goes. */
+export function keepOnly(rows: FactRow[], chosen: FactRow): FactRow[] {
+  return rows.filter(
+    (row) => row.key === chosen.key || row.entry_id !== chosen.entry_id || row.type !== chosen.type,
+  )
+}
+
+/** Settle a conflict when all values are right: they become one fact, "Junior Tester, Tester". */
+export function joinAll(rows: FactRow[], conflict: FactRow[]): FactRow[] {
+  const value = conflict.map((row) => row.value.trim()).join(", ")
+  return keepOnly(rows, conflict[0]).map((row) =>
+    row.key === conflict[0].key ? { ...row, value } : row,
+  )
+}
+
 /** Whether the form differs from the saved profile. */
 export function hasChanges(profile: CandidateProfile, contact: ContactInfo, rows: FactRow[]) {
   const saved = toUpdate(profile.contact, toRows(profile))

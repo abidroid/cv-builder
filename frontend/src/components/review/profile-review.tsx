@@ -5,6 +5,7 @@ import { useState } from "react"
 import { toast } from "sonner"
 
 import { ErrorNotice, Notice } from "@/components/layout/notice"
+import { ConflictNotice } from "@/components/review/conflict-notice"
 import { ContactForm } from "@/components/review/contact-form"
 import { FactGroup } from "@/components/review/fact-group"
 import { Button } from "@/components/ui/button"
@@ -12,8 +13,11 @@ import { useSessionActions } from "@/hooks/use-session"
 import { count } from "@/lib/format"
 import {
   emptiedRows,
+  findConflicts,
   groupRows,
   hasChanges,
+  joinAll,
+  keepOnly,
   newEntry,
   newRow,
   toRows,
@@ -50,6 +54,8 @@ function ProfileForm({ session, profile, onClose }: ProfileReviewProps & { profi
 
   const isDirty = hasChanges(profile, contact, rows)
   const emptied = emptiedRows(rows)
+  const groups = groupRows(rows)
+  const conflicts = findConflicts(rows)
   const factCount = rows.filter((row) => row.value.trim()).length
   const isBusy = save.isPending || generate.isPending
 
@@ -93,7 +99,16 @@ function ProfileForm({ session, profile, onClose }: ProfileReviewProps & { profi
       )}
 
       <ContactForm contact={contact} onChange={setContact} />
-      {groupRows(rows).map((group) => (
+      {conflicts.map((conflict) => (
+        <ConflictNotice
+          key={`${conflict[0].entry_id} ${conflict[0].type}`}
+          entry={groups.find((group) => group.entryId === conflict[0].entry_id)?.title ?? ""}
+          conflict={conflict}
+          onChoose={(row) => setRows(keepOnly(rows, row))}
+          onJoin={() => setRows(joinAll(rows, conflict))}
+        />
+      ))}
+      {groups.map((group) => (
         <FactGroup
           key={group.entryId ?? "general"}
           group={group}
@@ -123,7 +138,9 @@ function ProfileForm({ session, profile, onClose }: ProfileReviewProps & { profi
           <p className="mr-auto text-sm text-muted-foreground">
             {emptied.length > 0
               ? `${count(emptied.length, "fact")} left empty: fill in or remove`
-              : `${count(factCount, "fact")}${isDirty ? ", not saved yet" : ""}`}
+              : conflicts.length > 0
+                ? `${count(conflicts.length, "question")} above still open`
+                : `${count(factCount, "fact")}${isDirty ? ", not saved yet" : ""}`}
           </p>
           {onClose && (
             <Button type="button" variant="ghost" onClick={onClose} disabled={isBusy}>
@@ -138,7 +155,7 @@ function ProfileForm({ session, profile, onClose }: ProfileReviewProps & { profi
           >
             Save
           </Button>
-          <Button type="submit" size="lg" disabled={isBusy || emptied.length > 0 || factCount === 0}>
+          <Button type="submit" size="lg" disabled={isBusy || emptied.length > 0 || conflicts.length > 0 || factCount === 0}>
             {isBusy ? "One moment…" : "These are true, write my CV"} <ArrowRightIcon />
           </Button>
         </div>

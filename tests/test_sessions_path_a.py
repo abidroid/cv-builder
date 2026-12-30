@@ -26,6 +26,7 @@ from tests.builders import (
     make_draft,
     make_job,
     make_plan,
+    make_profile,
     reading,
     tool,
 )
@@ -326,8 +327,8 @@ async def make_row(db_sessionmaker: Sessions, **values: object) -> CVSession:
     """Save a session row without running the graph."""
     async with db_sessionmaker() as db:
         owner = await db.scalar(select(User.id))
-        facts = [{"id": "f1", "type": "tool", "value": "SQL", "entry_id": None}]
-        row = CVSession(owner_id=owner, path="A", profile={"facts": facts}, **values)
+        profile = make_profile().model_dump(mode="json")
+        row = CVSession(owner_id=owner, path="A", profile=profile, **values)
         db.add(row)
         await db.commit()
         return row

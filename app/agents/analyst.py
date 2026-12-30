@@ -15,8 +15,15 @@ from app.exceptions import LLMOutputError
 from app.llm import StructuredLLM
 from app.schemas.gap import GapReport
 from app.schemas.job import JobProfile
-from app.schemas.profile import CandidateProfile, ContactInfo, ExtractedCV, ExtractedFact, Fact
-from app.truth import contains_verbatim, normalise
+from app.schemas.profile import (
+    HEADER_TYPES,
+    CandidateProfile,
+    ContactInfo,
+    ExtractedCV,
+    ExtractedFact,
+    Fact,
+)
+from app.truth import contains_verbatim, normalise, without_part
 
 logger = logging.getLogger(__name__)
 
@@ -101,9 +108,9 @@ async def parse_cv(cv_text: str, llm: StructuredLLM) -> CandidateProfile:
     if len(proven) < len(answer.facts):
         # The number only: the facts themselves are private.
         logger.warning("Dropped %d unproven CV facts", len(answer.facts) - len(proven))
+    facts = [_to_fact(f"f{n}", fact, lines) for n, fact in enumerate(proven, start=1)]
     return CandidateProfile(
-        contact=_keep_real_contact(answer.contact, lines),
-        facts=[_to_fact(f"f{n}", fact, lines) for n, fact in enumerate(proven, start=1)],
+        contact=_keep_real_contact(answer.contact, lines), facts=_separate_header(facts)
     )
 
 
@@ -164,6 +171,50 @@ def _to_fact(fact_id: str, fact: ExtractedFact, lines: list[str]) -> Fact:
         source_ref=fact.section,
         quote=quote,
     )
+
+
+def _separate_header(facts: list[Fact]) -> list[Fact]:
+    """Take employer, dates and so on out of a title that was read together with them.
+
+    From "Teacher, Greenfield School, 2017 - 2020" the model sometimes takes the whole
+    line as the job title, and the CV would then show employer and dates twice. The
+    entry's other facts say what does not belong to it, so this needs no guess.
+
+    Args:
+        facts: Every fact of the CV.
+
+    Returns:
+        The same facts; only header values can be shorter. Quotes never change.
+    """
+    separated = []
+    for fact in facts:
+        others = [
+            other.value
+            for other in facts
+            if fact.entry_id
+            and other.entry_id == fact.entry_id
+            and other.type in HEADER_TYPES
+            and other.type != fact.type
+        ]
+        if fact.type in HEADER_TYPES and fact.type != "date":
+            value = _cut_all(fact.value, others)
+            if value != fact.value and contains_verbatim(fact.quote, value):
+                fact = fact.model_copy(update={"value": value})
+        separated.append(fact)
+    return separated
+
+
+def _cut_all(value: str, parts: list[str]) -> str:
+    """Cut parts off both ends until none is left; the longest first.
+
+    Repeated, because the employer reaches the end only after the dates are gone.
+    """
+    before = None
+    while value != before:
+        before = value
+        for part in sorted(parts, key=len, reverse=True):
+            value = without_part(value, part)
+    return value
 
 
 def _in_cv(value: str, lines: list[str]) -> bool:

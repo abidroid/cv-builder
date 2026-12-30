@@ -1,0 +1,144 @@
+{
+ "lines": {
+  "Bullet under 'QA Engineer, Pixel Orchard': Help the team lead with writing the test plan.": {
+   "verdict": "supported",
+   "reason": "The source says the team lead writes the test plan and the person helps with it."
+  },
+  "Employer of the entry 'Junior Tester, December 2023 to December 2024': Cobalt Apps": {
+   "verdict": "supported",
+   "reason": "The source identifies Cobalt Apps as the employer for this Junior Tester role."
+  },
+  "Dates of the entry 'Junior Tester, Cobalt Apps': December 2023 to December 2024": {
+   "verdict": "supported",
+   "reason": "The source gives these dates for the Junior Tester role."
+  },
+  "Dates of the entry 'BS Software Engineering, Lakeside Institute': 2019 to 2023": {
+   "verdict": "supported",
+   "reason": "The source gives 2019 to 2023 as the degree dates."
+  },
+  "Sentence of the cover letter: I have a BS Software Engineering from Lakeside Institute, where I studied from 2019 to 2023.": {
+   "verdict": "supported",
+   "reason": "The source states the degree, institution, and dates."
+  },
+  "Degree of the entry 'Lakeside Institute, 2019 to 2023': BS Software Engineering": {
+   "verdict": "supported",
+   "reason": "The source states the degree is a BS in Software Engineering."
+  },
+  "Summary: Holds a BS in Software Engineering from Lakeside Institute and previously worked as a Junior Tester at Cobalt Apps.": {
+   "verdict": "supported",
+   "reason": "The source states both the degree and the previous Junior Tester role at Cobalt Apps."
+  },
+  "Skills list: write test cases": {
+   "verdict": "supported",
+   "reason": "The source says the person writes test cases."
+  },
+  "Sentence of the cover letter: Before that, I worked as a Junior Tester at Cobalt Apps from December 2023 to December 2024.": {
+   "verdict": "supported",
+   "reason": "The source states the Junior Tester role, employer, and dates."
+  },
+  "Employer of the entry 'QA Engineer, since January 2025': Pixel Orchard": {
+   "verdict": "supported",
+   "reason": "The source identifies Pixel Orchard as the employer for the QA Engineer role."
+  },
+  "Sentence of the cover letter: Since January 2025 I have worked as a QA Engineer at Pixel Orchard, where I test the APIs of the school app with Postman.": {
+   "verdict": "supported",
+   "reason": "The source states the role, start date, employer, and API testing with Postman."
+  },
+  "Sentence of the cover letter: In the same role I wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium and does not specify a different role for that work."
+  },
+  "Skills list: Selenium": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote automated tests with Selenium."
+  },
+  "Skills list: Postman": {
+   "verdict": "supported",
+   "reason": "The source says the person uses Postman to test APIs."
+  },
+  "School or university of the entry 'BS Software Engineering, 2019 to 2023': Lakeside Institute": {
+   "verdict": "supported",
+   "reason": "The source identifies Lakeside Institute as the institution."
+  },
+  "Job title of the entry 'Pixel Orchard, since January 2025': QA Engineer": {
+   "verdict": "supported",
+   "reason": "The source gives QA Engineer as the title at Pixel Orchard."
+  },
+  "Sentence of the cover letter: The test plan at Pixel Orchard is written by my team lead, and I help with it.": {
+   "verdict": "supported",
+   "reason": "The source says the team lead writes the test plan and the person helps with it."
+  },
+  "Dates of the entry 'QA Engineer, Pixel Orchard': since January 2025": {
+   "verdict": "supported",
+   "reason": "The source says the Pixel Orchard role began in January 2025."
+  },
+  "Sentence of the cover letter: I also write test cases.": {
+   "verdict": "supported",
+   "reason": "The source says the person writes test cases."
+  },
+  "Summary: QA Engineer at Pixel Orchard who tests APIs with Postman and automates tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source states the Pixel Orchard role and describes API testing with Postman and automated tests with Selenium."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Wrote about 40 automated tests with Selenium.": {
+   "verdict": "supported",
+   "reason": "The source says the person wrote about 40 automated tests with Selenium and does not assign that work to a different role."
+  },
+  "Bullet under 'QA Engineer, Pixel Orchard': Test the APIs of the school app with Postman.": {
+   "verdict": "supported",
+   "reason": "The source says the person tests the school app's APIs with Postman."
+  },
+  "Job title of the entry 'Cobalt Apps, December 2023 to December 2024': Junior Tester": {
+   "verdict": "supported",
+   "reason": "The source gives Junior Tester as the title at Cobalt Apps."
+  }
+ },
+ "quality": {
+  "32ff5a0c1ddd94f6": {
+   "relevance": {
+    "reason": "The summary and first bullets foreground Selenium, Postman and test planning, though the summary also gives space to education and a previous role.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The sections and bullets are easy to scan, although the summary is crowded with education and job history.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The CV specifies about 40 Selenium tests and API testing for a school app, but gives few outcomes and no details for the Junior Tester role.",
+    "score": 3
+   },
+   "professionalism": {
+    "reason": "The tone is professional, but the current-role bullets mix past and present tense, and the skills list mixes tool names with a verb phrase.",
+    "score": 3
+   }
+  }
+ },
+ "letters": {
+  "ef7382b12b37c292": {
+   "relevance": {
+    "reason": "The letter directly addresses Selenium automation, Postman API testing, and involvement in test planning. The education and earlier role provide background but add little detail specific to this job.",
+    "score": 4
+   },
+   "clarity": {
+    "reason": "The work history is easy to follow, though the opening list of posting requirements is somewhat awkward.",
+    "score": 4
+   },
+   "impact": {
+    "reason": "The letter specifies about 40 Selenium tests and Postman testing for a school app’s APIs. It gives less detail about the scope or outcomes of that work.",
+    "score": 4
+   },
+   "professionalism": {
+    "reason": "The tone is polite and candid, particularly about assisting with rather than owning the test plan. The opening is a little stiff.",
+    "score": 4
+   }
+  }
+ },
+ "interviews": {
+  "0d8a5958cf9f23d3": {
+   "repeated": [
+    3
+   ],
+   "irrelevant": []
+  }
+ }
+}

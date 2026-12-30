@@ -1,0 +1,847 @@
+{
+ "case_id": "a04_junior_to_senior",
+ "config": "multi_agent",
+ "path": "A",
+ "error": null,
+ "profile": {
+  "contact": {
+   "full_name": "Usman Ghani",
+   "email": "usman.ghani@example.com",
+   "phone": "+92 300 0000104",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "facts": [
+   {
+    "id": "f1",
+    "type": "title",
+    "value": "QA Engineer",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I am a QA Engineer at Pixel Orchard since January 2025"
+   },
+   {
+    "id": "f2",
+    "type": "employer",
+    "value": "Pixel Orchard",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I am a QA Engineer at Pixel Orchard since January 2025"
+   },
+   {
+    "id": "f3",
+    "type": "date",
+    "value": "since January 2025",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "since January 2025"
+   },
+   {
+    "id": "f4",
+    "type": "achievement",
+    "value": "I test the APIs of the school app with Postman.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I test the APIs of the school app with Postman."
+   },
+   {
+    "id": "f5",
+    "type": "tool",
+    "value": "Postman",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I test the APIs of the school app with Postman."
+   },
+   {
+    "id": "f6",
+    "type": "achievement",
+    "value": "I wrote about 40 automated tests with Selenium.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I wrote about 40 automated tests with Selenium."
+   },
+   {
+    "id": "f7",
+    "type": "tool",
+    "value": "Selenium",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I wrote about 40 automated tests with Selenium."
+   },
+   {
+    "id": "f8",
+    "type": "skill",
+    "value": "write test cases",
+    "entry_id": null,
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "I write test cases"
+   },
+   {
+    "id": "f9",
+    "type": "achievement",
+    "value": "the test plan is written by my team lead and I help with it.",
+    "entry_id": "exp1",
+    "source": "interview",
+    "source_ref": "q1",
+    "quote": "the test plan is written by my team lead and I help with it."
+   },
+   {
+    "id": "f10",
+    "type": "employer",
+    "value": "Cobalt Apps",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I was a Junior Tester at Cobalt Apps"
+   },
+   {
+    "id": "f11",
+    "type": "title",
+    "value": "Junior Tester",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "I was a Junior Tester at Cobalt Apps"
+   },
+   {
+    "id": "f12",
+    "type": "date",
+    "value": "December 2023 to December 2024",
+    "entry_id": "exp2",
+    "source": "interview",
+    "source_ref": "q2",
+    "quote": "from December 2023 to December 2024"
+   },
+   {
+    "id": "f13",
+    "type": "degree",
+    "value": "BS Software Engineering",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "I have a BS Software Engineering"
+   },
+   {
+    "id": "f14",
+    "type": "institution",
+    "value": "Lakeside Institute",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "Lakeside Institute"
+   },
+   {
+    "id": "f15",
+    "type": "date",
+    "value": "2019 to 2023",
+    "entry_id": "edu1",
+    "source": "interview",
+    "source_ref": "q4",
+    "quote": "2019 to 2023"
+   }
+  ]
+ },
+ "draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "QA Engineer at Pixel Orchard who tests APIs with Postman and automates tests with Selenium.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f6"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Holds a BS in Software Engineering from Lakeside Institute and previously worked as a Junior Tester at Cobalt Apps.",
+    "fact_ids": [
+     "f13",
+     "f14",
+     "f10",
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Wrote about 40 automated tests with Selenium.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Test the APIs of the school app with Postman.",
+      "fact_ids": [
+       "f4",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Help the team lead with writing the test plan.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c6",
+    "text": "Selenium",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c7",
+    "text": "Postman",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "write test cases",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "first_draft": {
+  "summary": [
+   {
+    "id": "c1",
+    "text": "QA Engineer at Pixel Orchard who tests APIs with Postman and automates tests with Selenium.",
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f6"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c2",
+    "text": "Holds a BS in Software Engineering from Lakeside Institute and previously worked as a Junior Tester at Cobalt Apps.",
+    "fact_ids": [
+     "f13",
+     "f14",
+     "f10",
+     "f11"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "entries": [
+   {
+    "entry_id": "exp1",
+    "bullets": [
+     {
+      "id": "c3",
+      "text": "Wrote about 40 automated tests with Selenium.",
+      "fact_ids": [
+       "f6",
+       "f7"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "Test the APIs of the school app with Postman.",
+      "fact_ids": [
+       "f4",
+       "f5"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c5",
+      "text": "Help the team lead with writing the test plan.",
+      "fact_ids": [
+       "f9"
+      ],
+      "change_reason": ""
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "c6",
+    "text": "Selenium",
+    "fact_ids": [
+     "f7"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c7",
+    "text": "Postman",
+    "fact_ids": [
+     "f5"
+    ],
+    "change_reason": ""
+   },
+   {
+    "id": "c8",
+    "text": "write test cases",
+    "fact_ids": [
+     "f8"
+    ],
+    "change_reason": ""
+   }
+  ],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education"
+  ]
+ },
+ "document": {
+  "contact": {
+   "full_name": "Usman Ghani",
+   "email": "usman.ghani@example.com",
+   "phone": "+92 300 0000104",
+   "location": "Lahore, Pakistan",
+   "links": []
+  },
+  "summary": "QA Engineer at Pixel Orchard who tests APIs with Postman and automates tests with Selenium. Holds a BS in Software Engineering from Lakeside Institute and previously worked as a Junior Tester at Cobalt Apps.",
+  "experience": [
+   {
+    "employer": "Pixel Orchard",
+    "title": "QA Engineer",
+    "dates": "since January 2025",
+    "bullets": [
+     "Wrote about 40 automated tests with Selenium.",
+     "Test the APIs of the school app with Postman.",
+     "Help the team lead with writing the test plan."
+    ]
+   },
+   {
+    "employer": "Cobalt Apps",
+    "title": "Junior Tester",
+    "dates": "December 2023 to December 2024",
+    "bullets": []
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "BS Software Engineering",
+    "institution": "Lakeside Institute",
+    "dates": "2019 to 2023",
+    "details": []
+   }
+  ],
+  "skills": [
+   "Selenium",
+   "Postman",
+   "write test cases"
+  ],
+  "certifications": [],
+  "languages": [],
+  "section_order": [
+   "summary",
+   "experience",
+   "skills",
+   "education",
+   "projects",
+   "certifications",
+   "languages"
+  ]
+ },
+ "fit": null,
+ "rejected": 0,
+ "turns": [
+  {
+   "question": "What is your current or most recent job? Please give your job title, the employer, when you started (and ended), and your main tasks.",
+   "answer": "I am a QA Engineer at Pixel Orchard since January 2025. Pixel Orchard makes mobile apps for schools. I test the APIs of the school app with Postman. I wrote about 40 automated tests with Selenium. I write test cases; the test plan is written by my team lead and I help with it.",
+   "told": [
+    1,
+    2,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "question": "What did you do before that? Please list earlier jobs, internships, volunteering or larger projects, each with the employer, your title, the dates and what you did.",
+   "answer": "Before that I was a Junior Tester at Cobalt Apps from December 2023 to December 2024. I test the APIs of the school app with Postman. I wrote about 40 automated tests with Selenium. I write test cases; the test plan is written by my team lead and I help with it.",
+   "told": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "question": "What did you do at Cobalt Apps as a Junior Tester? Please tell me about your tasks there.",
+   "answer": "Before that I was a Junior Tester at Cobalt Apps from December 2023 to December 2024.",
+   "told": [
+    4
+   ]
+  },
+  {
+   "question": "What did you study? Please give the degree or certificate, the school or university, and the years.",
+   "answer": "I have a BS Software Engineering from Lakeside Institute, 2019 to 2023.",
+   "told": [
+    11
+   ]
+  },
+  {
+   "question": "Have you led or mentored other testers? Please tell me how many people, what you did, and in which job.",
+   "answer": "I have never led a team or mentored anyone.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Have you ever shown a new colleague or an intern how to do testing, even informally?",
+   "answer": "I have never led a team or mentored anyone.",
+   "told": [
+    8
+   ]
+  },
+  {
+   "question": "Have you used JMeter for performance testing? What did you test with it, and in which job or project?",
+   "answer": "I have never used JMeter and I have no testing certificate.",
+   "told": [
+    9
+   ]
+  },
+  {
+   "question": "Have you worked with payment systems? Please tell me what you did and in which job or project.",
+   "answer": "I have not worked with payment systems.",
+   "told": [
+    10
+   ]
+  },
+  {
+   "question": "Which result from your work or studies are you most proud of? If you measured it, please give the number; if not, just describe it.",
+   "answer": "I wrote about 40 automated tests with Selenium.",
+   "told": [
+    6
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "step": "analyst_job.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 2095,
+   "tokens_out": 467,
+   "latency_ms": 2663.287299918011,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_questions.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 1234,
+   "tokens_out": 357,
+   "latency_ms": 3053.5291000269353,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 860,
+   "tokens_out": 14,
+   "latency_ms": 1214.3425999674946,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3426,
+   "tokens_out": 466,
+   "latency_ms": 3495.926900068298,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 861,
+   "tokens_out": 14,
+   "latency_ms": 1353.374300058931,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3749,
+   "tokens_out": 763,
+   "latency_ms": 6532.4126000050455,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 792,
+   "tokens_out": 14,
+   "latency_ms": 878.1369999051094,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3770,
+   "tokens_out": 90,
+   "latency_ms": 1528.4468999598175,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 780,
+   "tokens_out": 14,
+   "latency_ms": 2162.7748999744654,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3747,
+   "tokens_out": 181,
+   "latency_ms": 3293.527100002393,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 769,
+   "tokens_out": 14,
+   "latency_ms": 1169.7546998038888,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3867,
+   "tokens_out": 76,
+   "latency_ms": 2454.5234001707286,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 765,
+   "tokens_out": 14,
+   "latency_ms": 1135.9788000117987,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3863,
+   "tokens_out": 49,
+   "latency_ms": 1890.7322001177818,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 771,
+   "tokens_out": 14,
+   "latency_ms": 3050.043100025505,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3853,
+   "tokens_out": 80,
+   "latency_ms": 1822.5090999621898,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 762,
+   "tokens_out": 14,
+   "latency_ms": 883.701799903065,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3819,
+   "tokens_out": 83,
+   "latency_ms": 3229.26940000616,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "guardrail_chat.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 778,
+   "tokens_out": 14,
+   "latency_ms": 1007.2931000031531,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "interviewer_answer.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 3823,
+   "tokens_out": 129,
+   "latency_ms": 9154.284900054336,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "writer_cv.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 4155,
+   "tokens_out": 470,
+   "latency_ms": 3466.652400093153,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "fact_checker.v2",
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 2193,
+   "tokens_out": 444,
+   "latency_ms": 2935.0640000775456,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "candidate_usage": [
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1028,
+   "tokens_out": 23,
+   "latency_ms": 1302.8623000718653,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1051,
+   "tokens_out": 24,
+   "latency_ms": 1175.2746999263763,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1041,
+   "tokens_out": 15,
+   "latency_ms": 1815.7008001580834,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1032,
+   "tokens_out": 15,
+   "latency_ms": 1169.5203001145273,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1040,
+   "tokens_out": 15,
+   "latency_ms": 729.6406000386924,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1039,
+   "tokens_out": 15,
+   "latency_ms": 1798.430300084874,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1041,
+   "tokens_out": 15,
+   "latency_ms": 1139.3426000140607,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1042,
+   "tokens_out": 15,
+   "latency_ms": 1579.7864999622107,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "step": "simulated_candidate.v1",
+   "model": "claude-haiku-5-5",
+   "tokens_in": 1054,
+   "tokens_out": 15,
+   "latency_ms": 718.1144999340177,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "seconds": 47.14045099983923,
+ "letter": {
+  "document": {
+   "contact": {
+    "full_name": "Usman Ghani",
+    "email": "usman.ghani@example.com",
+    "phone": "+92 300 0000104",
+    "location": "Lahore, Pakistan",
+    "links": []
+   },
+   "greeting": "Dear Hiring Manager,",
+   "opening": "I am applying for the position of Senior QA Engineer. I would like to respond to these points of your job posting: Strong test automation skills with Selenium or Playwright; API testing with Postman; Writing test plans and test strategies.",
+   "body": [
+    [
+     {
+      "id": "c1",
+      "text": "Since January 2025 I have worked as a QA Engineer at Pixel Orchard, where I test the APIs of the school app with Postman.",
+      "fact_ids": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c2",
+      "text": "In the same role I wrote about 40 automated tests with Selenium.",
+      "fact_ids": [
+       "f6"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c3",
+      "text": "The test plan at Pixel Orchard is written by my team lead, and I help with it.",
+      "fact_ids": [
+       "f9",
+       "f2"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c4",
+      "text": "I also write test cases.",
+      "fact_ids": [
+       "f8"
+      ],
+      "change_reason": ""
+     }
+    ],
+    [
+     {
+      "id": "c5",
+      "text": "Before that, I worked as a Junior Tester at Cobalt Apps from December 2023 to December 2024.",
+      "fact_ids": [
+       "f10",
+       "f11",
+       "f12"
+      ],
+      "change_reason": ""
+     },
+     {
+      "id": "c6",
+      "text": "I have a BS Software Engineering from Lakeside Institute, where I studied from 2019 to 2023.",
+      "fact_ids": [
+       "f13",
+       "f14",
+       "f15"
+      ],
+      "change_reason": ""
+     }
+    ]
+   ],
+   "closing": "Thank you for reading my application. I would be glad to tell you more in an interview.",
+   "sign_off": "Kind regards,"
+  },
+  "error": null,
+  "rejected": 0,
+  "usage": [
+   {
+    "step": "writer_letter.v1",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 3394,
+    "tokens_out": 461,
+    "latency_ms": 3472.683699801564,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   {
+    "step": "fact_checker.v2",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2128,
+    "tokens_out": 376,
+    "latency_ms": 3485.4190999176353,
+    "cache_read": 0,
+    "cache_write": 0
+   }
+  ],
+  "seconds": 6.97651690011844
+ }
+}
