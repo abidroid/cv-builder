@@ -14,6 +14,8 @@ the CV: missing information becomes a question, never a guess.
   CV with a change log and the ATS score before and after.
 - Both give PDF and DOCX in two templates, an optional cover letter, and a log of what every agent did.
 
+![A finished CV with its reports and the agent activity](docs/evidence/result-page.png)
+
 **More:** [design and reasons](DESIGN.md) · [evaluation](EVAL.md) · [six sample CVs](samples/README.md) ·
 [evidence for guardrails and edge cases](docs/evidence/README.md) · [AI usage](docs/AI_USAGE.md)
 
@@ -164,6 +166,8 @@ docs/           evidence, AI usage, requirements, plan, learning log
 
 - Zero fabrication is the target, not a guarantee: 0.3% to 0.6% of the lines were flagged in our runs. The user can
   click each line to see the fact behind it.
+- The ATS score of an existing CV rises little, because a missing skill stays missing. It can even fall
+  ([EVAL.md](EVAL.md), section 12).
 - CVs and questions are in English. Urdu and Arabic script cannot be printed.
 - Text inside Word text boxes is not read, and job pages that need JavaScript must be pasted as text.
 - Sessions are deleted after 7 days.

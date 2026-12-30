@@ -13,7 +13,7 @@ These points and sections 1 to 8 describe the **first run** of 27 December 2026:
 failed case (`evals/results/2026-12-27/`). I then fixed the problems it showed and ran everything again:
 **section 9**. Both runs are shown in full; nothing was replaced. **Section 10** adds the cover letters:
 16 letters, 76 sentences about the person, none flagged by the judge. **Section 11** repeats two cases after
-two repairs. Six of the finished CVs, with their inputs, are in [samples/](samples/README.md).
+two repairs, and **section 12** looks at the keyword score. Six of the finished CVs, with their inputs, are in [samples/](samples/README.md).
 
 ## 1. Method
 
@@ -339,3 +339,22 @@ None of the 12 letter sentences was flagged; our Fact-Checker had stopped one be
   to "Mathematics Teacher", and nothing else.
 - The evaluation talks to the graph directly. The new question about contradicting facts belongs to the API and
   the website, so it is proven by a test and a picture (`docs/evidence/`), not by this run.
+
+## 12. Does Path B really raise the keyword score?
+
+Only a little, and not always. This is the average share of must-have keywords for the 8 Path B cases of
+`multi_agent`, before and after:
+
+| Run | Before | After |
+| --- | ---: | ---: |
+| First | 53.1% | 58.0% |
+| Second | 51.3% | 52.9% |
+| Third | 51.3% | 51.3% |
+
+- A keyword that the person cannot prove is never added, and most missing keywords are of that kind. That is the
+  price of the golden rule.
+- **The score can even fall.** When I tried b07 by hand on 30 December, it went from 61.2 to 55.0: the Writer replaced
+  "moving into data analysis" with "analyse and present exam results", so the keyword "data analysis" was lost, although
+  the CV had it before. The Writer does not know which words of the old CV are keywords that it should keep.
+- Not repaired. The fix would be to name the matched keywords in the Writer's prompt. That needs a new prompt version
+  and a new full evaluation, because the numbers above would no longer describe the product.
