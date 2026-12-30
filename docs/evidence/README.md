@@ -2,7 +2,7 @@
 
 Every row says what happens, what the app does, and where to see it. A **test** runs without real models
 (`uv run pytest -v`). A **picture** shows the running app with real models, taken on
-27 December 2026. All people are invented.
+27 December 2026 (the successful calls on 30 December). All people are invented.
 
 ## Edge cases from the brief
 
@@ -50,8 +50,26 @@ Every row says what happens, what the app does, and where to see it. A **test** 
 | Sessions disappear after 7 days | `test_sessions_path_a.py::test_expired_sessions_disappear` |
 | Deleting the account deletes its sessions and interviews | `test_auth.py::test_delete_account_removes_sessions_and_interviews` |
 
+## Successful API calls in Swagger
+
+One complete session of an invented marketing officer, from the account to the deletion. The error codes are in
+the tables above.
+
+| Call | Code | Picture |
+| --- | --- | --- |
+| All endpoints | | [overview](swagger-overview.png) |
+| `POST /auth/signup` | 201 | [picture](201-signup.png) |
+| `POST /auth/login` | 200 | [picture](200-login.png) |
+| `POST /sessions` | 201 | [picture](201-start-session.png) |
+| `POST /sessions/{id}/answers` | 200 | [picture](200-answer.png) |
+| `POST /sessions/{id}/generate` | 202 | [picture](202-generate.png) |
+| `GET /sessions/{id}`, stage `done` | 200 | [picture](200-session-done.png) |
+| `GET /sessions/{id}/cv.pdf` | 200 | [picture](200-download-pdf.png) |
+| `DELETE /sessions/{id}` | 204 | [picture](204-delete-session.png) |
+
 ## Monitoring
 
 [Report](monitoring-report.md) · [dashboard](monitoring-dashboard.png) · [one trace](monitoring-trace.png)
 
 In the API pictures Swagger's block with the request is hidden, because it shows the login token.
+In the login picture the token itself is replaced by `(hidden)`.
