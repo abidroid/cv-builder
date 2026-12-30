@@ -111,6 +111,7 @@ alembic/  alembic.ini
 evals/
   golden.py               golden case models (GoldenCase, FactSheet) and loaders
   cases/                  golden cases: path_a/*.json (JD + hidden fact sheet), path_b/*.json (+ synthetic CV files)
+  make_samples.py         writes samples/ from saved results, without a model call
   make_sample_cvs.py      generates the synthetic CV files in cases/path_b/files/
   simulated_candidate.py  answers only from the hidden fact sheet
   metrics.py              fabrication rate, fact preservation, keyword coverage, interview efficiency (pure, unit tested)
@@ -133,13 +134,13 @@ notebooks/                01_parsing 02_analyst 03_interviewer 04_writer_checker
 tests/                    conftest.py, unit/, test_auth.py, test_sessions_path_a.py, test_sessions_path_b.py,
                           test_graph_routing.py, test_loop_limits.py, test_fact_checker.py, test_rendering.py, test_guardrails.py,
                           test_cover_letter.py, test_input_sources.py, test_edge_cases.py
-samples/                  3+ generated CVs per path (synthetic personas only) + their inputs
+samples/                  6 checked CVs (3 per path, synthetic personas only) + their inputs, reports and letters
 frontend/                 Next.js app (static export)
   src/app/                pages: / login signup new sessions session (?id=)
   src/components/         ui/ (shadcn), layout/, start/, interview/, review/, results/, activity/
   src/hooks/              use-auth.ts (token, user), use-session.ts (query, polling, mutations)
   src/lib/                api.ts (every request), types.ts (mirrors app/schemas), and pure functions (diff.ts, proof.ts, ...) with lib.test.ts
-docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/ (README.md = proof of every edge case and guardrail), ai-logs/, AI_USAGE.md, LEARNING_LOG.md
+docs/                     REQUIREMENTS.md, DEVELOPMENT_PLAN.md, brief/, evidence/ (README.md = proof of every edge case and guardrail), ai-logs/, AI_USAGE.md, PROMPTS.md (every prompt I typed), LEARNING_LOG.md
 DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirements.txt
 ```
 
@@ -230,7 +231,7 @@ DESIGN.md  EVAL.md  README.md  CLAUDE.md  render.yaml  .env.example  requirement
 - Never commit directly to main except the initial scaffold.
 - One branch per phase (see docs/DEVELOPMENT_PLAN.md), Conventional Commits, 3–8 small commits per branch.
 - Before the last commit on a branch: ruff check, ruff format, pytest.
-- Merge via `gh pr create --fill`, merge commit (not squash), delete branch.
+- Merge via `gh pr create --fill`, merge commit (not squash), keep the branch.
 - Never commit `.env`, real CVs, uploads, `.venv/`, `node_modules/`, `frontend/out/`.
 
 ## Teaching mode (the developer is learning; this is required)

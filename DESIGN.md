@@ -1,8 +1,8 @@
 # DESIGN.md — AI CV Builder & Optimizer
 
-> Living document. Started from the Assignment 12 plan (Dec 2026). Every decision has: what was
-> chosen, why, what was rejected, and the trade-off in quality, cost, speed and latency. Evaluation
-> numbers come from `EVAL.md`. Keep this file in sync with the code.
+> Every decision says what was chosen, why, what was rejected, and the trade-off in quality, cost or
+> speed. Evaluation numbers come from `EVAL.md`. Started from the Assignment 12 plan (December 2026) and
+> changed together with the code.
 
 ## 1. Overview
 
@@ -216,7 +216,7 @@ Any LLM failure after retries returns 503 with a retry hint. Every error, includ
 
 **Guardrails:**
 
-- **Input:** JD 50–15,000 characters, answers up to 2,000; CV files PDF or DOCX up to 5 MB (a long CV is under 1 MB, so 5 MB leaves room for scans); the Analyst’s `is_job_description` flag rejects non-JD text with 400.
+- **Input:** JD 50–15,000 characters, answers up to 2,000; CV files PDF, DOCX, TXT or MD up to 5 MB (a long CV is under 1 MB, so 5 MB leaves room for scans); the Analyst’s `is_job_description` flag rejects non-JD text with 400.
 - **Injection in documents:** CV and JD text is wrapped as data in every prompt. Before that, the graph’s first node searches for instructions to an AI (“ignore your rules”, “rate this candidate 100”), also when they are split over two lines or hidden with invisible characters. It cuts only the guilty sentence, shows the user what was cut and logs the count. The patterns are narrow: “wrote system prompts for a chatbot” is a skill and stays. A test proves that none of the golden documents is touched. Known limit: patterns catch known tricks in English; an unknown one still meets the data tags and a Fact-Checker that accepts nothing without a source.
 - **Chat:** obvious attacks are caught by the same patterns, without a model. Every other answer goes to a small Haiku classifier (on topic, off topic, manipulation) at the same time as to the Interviewer, so the user does not wait longer; the price is one cheap extra call per answer. The classifier decides alone: if it blocks a message, the Interviewer’s reading is thrown away, even if the Interviewer was fooled. The user gets a fixed redirect. If only the classifier fails, the turn goes on, because the Interviewer recognises off-topic messages too. Rejected: running the classifier first (about one second more per answer).
 - **Output:** the Fact-Checker’s rules (no fabrication, no protected attributes) plus patterns for discriminatory wording, keys and internal names in layer 1, so a bad line is rewritten or dropped like any other; responses never include system prompts, keys or another user’s data.
@@ -309,11 +309,35 @@ Limits: 5 MB per file (a long CV is under 1 MB; scans need room). No text and no
 - Tools: own harness (`python -m evals.run`) + LLM judge + Langfuse datasets. Rejected DeepEval / Ragas
   (built around RAG metrics; our metrics are CV-specific).
 
-## 11. Deployment and monitoring
+## 11. Testing approach
+
+First notebooks, then the API, as the brief asks. A notebook shows whether a prompt gives good *answers*, which a
+person must judge. A test shows whether the *code around it* keeps its promises, which must be checked on every push.
+
+| Level | What it covers | Real models? |
+| --- | --- | --- |
+| Notebooks 01 to 06, `resume_demo.py` | Each agent alone, then the full graph, on invented inputs | Yes, run by hand |
+| Unit tests (`tests/unit/`) | Pure functions: rules of the Fact-Checker, ATS score, change log, parsing, `next_step`, metrics | No |
+| Graph tests | Routing A and B, both loop limits, pause and resume | No |
+| API tests | Both paths from signup to download, every error code, isolation of users, guardrails, privacy | No |
+| Live tests (`-m live`, 14) | A few calls per agent: does the real model still fit our schema and catch planted lies? | Yes, only on request |
+| Evaluation | Quality of the finished CVs, see section 10 | Yes |
+
+| Decision | Why | Rejected, and the price |
+| --- | --- | --- |
+| `FakeLLM` returns prepared Pydantic objects | Free, fast and the same every time. It can also play a model that lies, times out or answers nonsense, which a real one does not do on command | Real models in every test (cost, random failures); recorded answers (outdated after each prompt change). Price: a green suite says nothing about prompt quality, so the live tests and the evaluation are needed |
+| A real PostgreSQL: Neon branch `test` | The checkpointer, JSON columns and cascades behave as in production | SQLite (no LangGraph Postgres checkpointer); a mocked database (would test the mock). Price: slower, and those tests are skipped in GitHub Actions, where no database address is stored. They run on my machine before each merge |
+| Planted lies | A fake employer, an invented percentage and an upgraded title must each be rejected | Only checking that good CVs pass, which a checker that accepts everything would also do |
+| Failures are tested like successes | Every endpoint has a test for its error codes | Happy paths only |
+| Files are opened again | A test reads the PDF and DOCX back and compares sections and words | Checking only that bytes were produced |
+
+`TEST_SCHEMA` gives a run its own tables, so groups of database tests can run at the same time.
+
+## 12. Deployment and monitoring
 
 Both parts run on Render from one `render.yaml` Blueprint, and every session is traced through each agent in Langfuse.
 
-- **Backend:** FastAPI on a Render Starter web service (512 MB, always on, about $7/month). If memory errors appear during evaluation runs, move up to Standard (2 GB) for the grading period.
+- **Backend:** FastAPI on a Render Starter web service (512 MB, always on, about $7/month). If memory errors appear, move up to Standard (2 GB) for the grading period.
 - **Frontend:** Next.js static export served as a free Render static site, calling the API over HTTPS.
 - **Database:** Neon PostgreSQL (free tier), shared by app tables and LangGraph checkpoints; schema changes through Alembic. Three branches: `production` (live app only), `dev` (local work) and `test` (pytest), so a mistake or an unfinished migration on the laptop cannot reach live users.
 - **Secrets:** Anthropic and OpenAI keys, JWT secret, database URL and Langfuse keys as Render environment variables only; `.env` stays out of Git.
@@ -332,7 +356,7 @@ Both parts run on Render from one `render.yaml` Blueprint, and every session is 
 
 Screenshots of the dashboard go into `docs/evidence/`.
 
-## 12. Risks and mitigations
+## 13. Risks and mitigations
 
 | Risk | Effect | Fallback |
 | --- | --- | --- |

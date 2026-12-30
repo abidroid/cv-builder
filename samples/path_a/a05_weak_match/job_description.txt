@@ -1,0 +1,15 @@
+Cyber Security Analyst - Ironwood Bank, Karachi
+
+Our security operations centre watches the bank's systems day and night. You will investigate alerts and respond to incidents.
+
+Essential
+- 3 years of experience in a security operations centre
+- Experience with a SIEM such as Splunk
+- Good knowledge of networks and firewalls
+- Incident response
+- Degree in Computer Science or Information Security
+
+Desirable
+- CEH or Security+ certification
+- Scripting in Python
+- Ready to work night shifts

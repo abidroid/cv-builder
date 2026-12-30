@@ -1,0 +1,14 @@
+Data Analyst - Larkspur Retail, Lahore
+
+Larkspur Retail runs 40 shops. You will turn sales data into reports that shop managers can use.
+
+Must have
+- 3+ years of experience as a data analyst
+- Strong SQL
+- Power BI dashboards
+- Advanced Excel
+
+Nice to have
+- Python
+- Experience in retail
+- Tableau
