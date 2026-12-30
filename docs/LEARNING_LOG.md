@@ -247,3 +247,27 @@ One graph serves everybody, but every session has its own id. LangGraph saves an
 (`thread_id`), like a table number on an order in a restaurant. Every request also looks for a session with this
 id and this owner; otherwise the answer is 404. A test runs three interviews at the same moment and checks that
 no fact lands in the wrong one.
+
+## Phase 10 — Submission
+
+> Prepared answers, written by the AI assistant and not in my own words yet. I will learn them and then
+> rewrite them myself.
+
+**1. Why do the samples come from the evaluation instead of new runs?**
+Because those CVs are already checked. In the evaluation the judge compared every line with the source, and no line of
+these six CVs was flagged. A new CV would be unchecked, and an invented line in a sample that `EVAL.md` does not
+report costs the most marks. It is also free: the script only turns saved results into PDF and DOCX. The price: they
+are chosen by hand, so they do not show the average. The samples README says so.
+
+**2. The single agent wins by my own rule. Why does the product still use four agents?**
+It won by one line: 1 of 231 against 2 of 338. That is too little to prove anything. Three reasons are outside the
+rule. The check must be independent, so the Writer cannot approve its own work. The four agents kept 100% of the
+original employers, titles, dates and degrees, the single agent only 83%, because our code copies them. And each step
+can be tested and traced alone. The price is about one cent more per CV, more questions and a longer wait. I did not
+change the rule after seeing the result.
+
+**3. What does the fresh-clone test prove that my own folder cannot?**
+My folder has things that are not in Git: `.env`, installed packages, built files. So a missing file or a missing step
+in the README would not be noticed there. A fresh clone has only what the instructor gets. Following the README there
+showed that the installation, the migrations, both servers and all 457 tests work. It does not prove everything: it
+ran on my own Windows computer and with my own keys.
