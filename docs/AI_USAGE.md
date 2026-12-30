@@ -52,6 +52,7 @@ for the live app.
 | 7 — Evaluation | [phase-07.md](ai-logs/phase-07.md) |
 | 8 — Monitoring and bonuses | [phase-08.md](ai-logs/phase-08.md) |
 | 9 — Edge cases and evidence | [phase-09.md](ai-logs/phase-09.md) |
+| 10 — Submission | [phase-10.md](ai-logs/phase-10.md) |
 
 ## Prompts inside the product
 
