@@ -224,3 +224,26 @@ A template is only a set of values: font sizes, colour, spacing and a line under
 style the same list of blocks, so the words, their order, the standard headings and the single column cannot
 change. The line is a drawing, not text, so a parser does not read it. A test reads both PDFs back with our own
 parser and gets the same ATS score as for the original text.
+
+## Phase 9 — Edge cases and evidence
+
+> Prepared answers, written by the AI assistant and not in my own words yet. I will learn them and then
+> rewrite them myself.
+
+**1. Why does code repair the b07 title, but ask about a contradiction?**
+In b07 the right answer stands in the CV: "Mathematics Teacher, Greenfield High School, Aug 2017". Employer and
+dates were also stored as facts of their own, so code only cuts them off the title. That is no guess. In a
+contradiction the CV says one date and the interview another. Both come from the user, and only the user knows
+which is true. Picking one would break the never-invent rule. The price of asking is one click.
+
+**2. What happens to an answer when the model times out during the interview?**
+A model call may take 60 seconds and is retried twice. Then the API answers 503. The answer is not lost: the node
+`wait_for_answer` receives it and LangGraph saves it, before the next node `read_answer` calls the model. The website
+also keeps the text in the box. The same question stays open. The next try replaces the saved answer and goes on
+at `read_answer`, and the failed try does not count as a question.
+
+**3. How does the app keep the interviews of several users apart?**
+One graph serves everybody, but every session has its own id. LangGraph saves and loads the state under this id
+(`thread_id`), like a table number on an order in a restaurant. Every request also looks for a session with this
+id and this owner; otherwise the answer is 404. A test runs three interviews at the same moment and checks that
+no fact lands in the wrong one.
